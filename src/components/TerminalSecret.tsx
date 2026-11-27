@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { githubData } from '../data/github.ts'
+import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
@@ -81,16 +81,13 @@ export default function TerminalSecret() {
         print('out', [
           'fabi — developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v5 — "papel preto".',
+          'fabi.xd v6 — uma página só.',
         ])
         break
       case 'projetos':
         print('out', [
-          `${githubData.username} — ${githubData.stats.repos} repos, ${githubData.stats.commits} commits (mock local)`,
-          ...githubData.pinned.map(
-            (r) => `${r.name.padEnd(14)} ${r.description} [${r.language}] ★${r.stars}`,
-          ),
-          'detalhes na seção github do site.',
+          ...projects.map((p) => `${p.name.padEnd(14)} ${p.description}`),
+          'tudo em github.com/OFabiano1',
         ])
         break
       case 'stack':

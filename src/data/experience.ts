@@ -21,10 +21,10 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'FarmaScale',
-    role: 'Developer',
-    status: 'active',
-    period: '2025 — now',
-    description: 'Front-end work: interfaces, flows and product tooling.',
+    role: 'ex-programador',
+    status: 'paused',
+    period: '2025 — 2026',
+    description: 'Front-end: interfaces, fluxos e ferramentas do produto. A empresa fechou as portas em 2026.',
     tech: ['React', 'PHP'],
   },
 ]

@@ -10,10 +10,6 @@
   /* shell fora do provider: espelha --background/--text-primary do Prism */
   --shell-bg: #09090d;
   --shell-text: #f0f0f4;
-
-  /* layout de página */
-  --nav-h: 68px;
-  --wrap: 1120px;
 }
 
 [data-theme="light"] {

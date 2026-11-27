@@ -9,13 +9,6 @@ export interface SocialLink {
   href: string
 }
 
-export interface GithubMock {
-  username: string
-  stats: { repos: number; commits: number; contributions: number; stars: number }
-  pinned: { name: string; description: string; language: string; stars: number; forks: number }[]
-  isMocked: boolean
-}
-
 export interface ExperienceItem {
   company: string
   role: string

@@ -1,7 +1,5 @@
 import { Suspense, lazy } from 'react'
 import { ThemeProvider } from './hooks/useTheme.tsx'
-import Navbar from './components/Navbar.tsx'
-import Footer from './components/Footer.tsx'
 import TerminalSecret from './components/TerminalSecret.tsx'
 import SecretRoom from './components/SecretRoom.tsx'
 import Home from './pages/Home.tsx'
@@ -13,9 +11,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <SoundFeedback />
-      <Navbar />
       <Home />
-      <Footer />
       <SecretRoom />
       <TerminalSecret />
       <Suspense fallback={null}>
