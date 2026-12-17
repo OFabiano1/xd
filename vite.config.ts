@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/xd/',
+  base: '/',
   server: {
     port: 5173,
     open: true,

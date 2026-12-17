@@ -5,7 +5,7 @@
 # hello world welcome to my site!
 
 Site pessoal do **fabi**: quem eu sou, o que eu uso, o que tô ouvindo e o que ando
-construindo. No ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
+construindo. No ar em [fabi.is-a.dev](https://fabi.is-a.dev).
 
 ## O que tem
 
@@ -56,4 +56,4 @@ Tudo que muda fica em `src/data/`:
 O `.github/workflows/deploy.yml` publica o `dist/` no GitHub Pages a cada push e uma vez
 por dia (12:00 UTC). Antes do build, o `scripts/fetch-spotify.mjs` atualiza o `spotify.json` com os
 secrets `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN`. Sem eles,
-o JSON atual fica. O `vite.config.ts` usa `base: '/xd/'`.
+o JSON atual fica. O `vite.config.ts` usa `base: '/'` (domínio próprio em `public/CNAME`).
