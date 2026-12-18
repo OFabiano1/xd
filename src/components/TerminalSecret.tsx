@@ -13,7 +13,7 @@ type Line = { kind: 'in' | 'out' | 'sys'; text: string }
 export default function TerminalSecret() {
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal — papel preto v5.0' },
+    { kind: 'sys', text: 'fabi.xd terminal · papel preto v6' },
     { kind: 'sys', text: 'digite "help" para ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -117,7 +117,7 @@ export default function TerminalSecret() {
         break
       }
       case 'caos':
-        print('sys', 'o caos chegou — 8 segundos de bug benigno.')
+        print('sys', 'o caos chegou por 8 segundos. bug benigno.')
         document.body.classList.add('chaos')
         window.setTimeout(() => document.body.classList.remove('chaos'), 8000)
         break
@@ -143,7 +143,7 @@ export default function TerminalSecret() {
         setOpen(false)
         break
       default:
-        print('out', `comando não encontrado: ${name} — tente "help"`)
+        print('out', `comando não encontrado: ${name}. tenta "help"`)
     }
   }
 

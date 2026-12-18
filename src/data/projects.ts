@@ -28,7 +28,7 @@ export const projects: Project[] = [
   },
   {
     name: 'f.r.i.d.a.y.',
-    description: 'organiza, indexa e arquiva arquivos locais sozinho.',
+    description: 'organiza, indexa e arquiva sozinho os arquivos do computador.',
     href: 'https://github.com/OFabiano1/F.R.I.D.A.Y.',
   },
 ]

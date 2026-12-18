@@ -12,7 +12,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     company: 'Axolotl BR',
-    role: 'Founder & Developer',
+    role: 'fundador e dev',
     status: 'active',
     period: '2020 — now',
     description: 'Community, projects and ecosystem development. Discord, bots, web hub and the SMP.',

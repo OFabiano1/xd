@@ -151,7 +151,7 @@ export default function Home() {
             </li>
           </ul>
           <p className="note">
-            vai mandar mensagem? manda a pergunta junto, sem só "oi" e esperar.{' '}
+            vai mandar mensagem? manda a pergunta junto, não só um "oi".{' '}
             <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
           </p>
         </Section>
