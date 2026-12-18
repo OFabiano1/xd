@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTheme } from '../hooks/useTheme.tsx'
 import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
@@ -10,9 +11,11 @@ import '../styles/terminal.css'
 type Line = { kind: 'in' | 'out' | 'sys'; text: string }
 
 export default function TerminalSecret() {
+  const { theme, toggleTheme } = useTheme()
+  const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal · papel preto v6' },
+    { kind: 'sys', text: 'fabi.xd terminal · papel preto / shell' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -39,7 +42,10 @@ export default function TerminalSecret() {
   }, [])
 
   useEffect(() => {
-    if (open) inputRef.current?.focus()
+    if (open) {
+      dialog.current?.showModal()
+      inputRef.current?.focus()
+    }
   }, [open])
 
   useEffect(() => {
@@ -66,6 +72,7 @@ export default function TerminalSecret() {
           'whoami      quem eu sou, versão curta',
           'projetos    meus projetos',
           'stack       o que eu uso no dia a dia',
+          'ir <seção>  navega para projetos, trabalho, agora, stack, ouvindo ou contato',
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
@@ -80,7 +87,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v6, uma página só.',
+          'fabi.xd · feito para a internet.',
         ])
         break
       case 'projetos':
@@ -102,9 +109,8 @@ export default function TerminalSecret() {
         )
         break
       case 'tema': {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-        document.documentElement.setAttribute('data-theme', next)
-        window.localStorage.setItem('fabi:theme', next)
+        const next = theme === 'dark' ? 'light' : 'dark'
+        toggleTheme()
         print('sys', `tema → ${next === 'dark' ? 'escuro' : 'claro'}`)
         break
       }
@@ -113,6 +119,14 @@ export default function TerminalSecret() {
         setSoundEnabled(next)
         if (next) play('blip')
         print('sys', `som → ${next ? 'ligado' : 'desligado'}`)
+        break
+      }
+      case 'ir': {
+        const target = cmd.split(/\s+/)[1]
+        if (['projetos', 'trabalho', 'agora', 'stack', 'ouvindo', 'contato'].includes(target)) {
+          close()
+          window.location.hash = target
+        } else print('sys', 'uso: ir projetos | trabalho | agora | stack | ouvindo | contato')
         break
       }
       case 'caos':
@@ -153,6 +167,31 @@ export default function TerminalSecret() {
       run(value)
       setValue('')
       setHistIdx(-1)
+    } else if (e.key === 'Tab' && !e.shiftKey && value.trim()) {
+      const choices = [
+        'help',
+        'whoami',
+        'projetos',
+        'stack',
+        'social',
+        'tema',
+        'som',
+        'lab',
+        'sala',
+        'caos',
+        'clear',
+        'exit',
+        'ir projetos',
+        'ir trabalho',
+        'ir agora',
+        'ir stack',
+        'ir ouvindo',
+        'ir contato',
+      ].filter((c) => c.startsWith(value.toLowerCase()))
+      if (choices.length === 1 && choices[0] !== value) {
+        e.preventDefault()
+        setValue(choices[0])
+      }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       if (!history.length) return
@@ -176,18 +215,13 @@ export default function TerminalSecret() {
   if (!open) return null
 
   return (
-    <div className="terminal" role="dialog" aria-label="Terminal secreto do fabi.xd">
+    <dialog ref={dialog} className="terminal" aria-label="Terminal do fabi.xd" onCancel={close}>
       <div className="terminal-frame">
-        <button
-          className="terminal-close"
-          onClick={close}
-          aria-label="Fechar terminal"
-          title="esc"
-        >
+        <button className="terminal-close" onClick={close} aria-label="Fechar terminal" title="esc">
           ✕
         </button>
 
-        <div className="terminal-body" ref={bodyRef}>
+        <div className="terminal-body" ref={bodyRef} role="log" aria-live="polite">
           {lines.map((line, i) => (
             <div key={i} className={`terminal-line terminal-line-${line.kind} mono`}>
               {line.text}
@@ -209,6 +243,6 @@ export default function TerminalSecret() {
           />
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

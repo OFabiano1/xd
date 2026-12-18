@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Play, X } from 'lucide-react'
 import '../styles/secret-room.css'
 
@@ -7,6 +7,7 @@ const LOFI_STREAM_ID = 'jfKfPfyJRdk'
 
 /** Código ctrl + alt + shift + w — ou `sala --abrir` no terminal secreto. */
 export default function SecretRoom() {
+  const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
 
@@ -28,7 +29,9 @@ export default function SecretRoom() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('locked', open)
+    const el = dialog.current
+    if (open) el?.showModal()
+    return () => el?.close()
   }, [open])
 
   return (
@@ -41,7 +44,12 @@ export default function SecretRoom() {
         onClick={() => setOpen(true)}
       />
       {open && (
-        <div className="room" role="dialog" aria-label="sala secreta papel preto">
+        <dialog
+          ref={dialog}
+          className="room"
+          aria-label="sala secreta papel preto"
+          onCancel={() => setOpen(false)}
+        >
           <div className="room-backdrop" aria-hidden="true">
             <img src={`${base}assets/graffiti.png`} alt="" loading="eager" />
           </div>
@@ -57,9 +65,7 @@ export default function SecretRoom() {
               <br />
               PRETO<span className="room-title-dot">.</span>
             </h2>
-            <p className="room-note mono">
-              lofi 24/7, fita nº 05.
-            </p>
+            <p className="room-note mono">lofi 24/7, fita nº 05.</p>
 
             {playing ? (
               <iframe
@@ -80,7 +86,7 @@ export default function SecretRoom() {
               esc fecha · código de entrada: ctrl + alt + shift + w
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   )
