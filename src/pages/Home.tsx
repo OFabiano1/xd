@@ -24,12 +24,14 @@ import type { SpotifyData } from '../types'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
+// só mostra o "ouvindo" com dado de verdade; o mock local não vira conteúdo
+const hasTracks = !spotify.isMocked && spotify.tracks.length > 0
 const navigation = [
   ['projetos', 'projetos'],
   ['trabalho', 'trabalho'],
-  ['agora', 'agora'],
-  ['stack', 'ferramentas'],
-  ['contato', 'contato'],
+  ['stack', 'o que eu uso'],
+  ...(hasTracks ? ([['ouvindo', 'ouvindo']] as const) : []),
+  ['contato', 'onde me achar'],
   ['lab', 'lab'],
 ] as const
 const kinds: Record<string, string> = {
@@ -79,9 +81,9 @@ function ProjectArt({ name }: { name: string }) {
         </div>
       ) : name === 'type' ? (
         <div className="editor-art">
-          <span>untitled.txt</span>
+          <span>sem título</span>
           <b>
-            just write<span className="caret">_</span>
+            comece a escrever...<span className="caret">_</span>
           </b>
         </div>
       ) : name === 'comet' ? (
@@ -153,7 +155,7 @@ export default function Home() {
     })),
     { label: 'terminal', action: terminal },
     { label: 'trocar tema', action: toggleTheme },
-    { label: 'alternar som', action: toggleSound },
+    { label: 'ligar ou desligar o som', action: toggleSound },
   ]
   const matches = commands.filter((c) => c.label.includes(query.trim().toLowerCase()))
   const run = (action: () => void) => {
@@ -163,9 +165,9 @@ export default function Home() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(contactEmail)
-      setCopied('email copiado!')
+      setCopied('email copiado.')
     } catch {
-      setCopied('não foi possível copiar; use o link de email.')
+      setCopied('não deu pra copiar. usa o link do email.')
     }
   }
   const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
@@ -182,7 +184,7 @@ export default function Home() {
         </a>
         <nav className="top-nav" aria-label="navegação principal">
           {navigation
-            .filter(([id]) => ['projetos', 'agora', 'lab', 'contato'].includes(id))
+            .filter(([id]) => ['projetos', 'trabalho', 'contato', 'lab'].includes(id))
             .map(([id, label]) => (
               <a key={id} href={`#${id}`}>
                 {label}
@@ -215,21 +217,22 @@ export default function Home() {
         <section className="intro" aria-labelledby="intro-title">
           <div className="intro-copy">
             <span className="eyebrow">
-              <i /> independente · brasil
+              <i /> dev e criador
             </span>
             <h1 id="intro-title">
               oi, eu sou
               <br />o <em>fabi.</em>
             </h1>
-            <p className="lead">faço coisas pra internet.</p>
-            <p>
-              sou dev e criador. sites, bots, ferramentas e experimentos que quase sempre começam
-              com um “e se?”. gosto de software rápido, interfaces que fazem sentido e detalhes que
-              quase ninguém percebe.
+            <p className="lead">
+              faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
             </p>
             <p>
-              desde 2020, construo o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-              comunidade que fundei e cuido até hoje.
+              tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
+              que acontece quando alguém clica onde não devia.
+            </p>
+            <p>
+              boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
+              comunidade que eu fundei em 2020 e cuido até hoje.
             </p>
             <div className="hero-actions">
               <a className="action action-primary" href="#projetos">
@@ -249,12 +252,12 @@ export default function Home() {
               fetchPriority="high"
             />
             <figcaption>
-              <span>autor do próprio canto da internet.</span>
+              <span>fabi, em tinta roxa.</span>
               <span>✳</span>
             </figcaption>
           </figure>
         </section>
-        <Section id="projetos" title="coisas que construí.">
+        <Section id="projetos" title="projetos.">
           <div className="project-grid">
             {featured.map((p) => (
               <article key={p.name} className="project">
@@ -272,6 +275,14 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <a className="lab-link" href="#lab">
+            <FlaskConical size={22} />
+            <span>
+              <b>entrar no lab</b>
+              <small>partículas, pong e objeto 3d</small>
+            </span>
+            <ArrowUpRight size={20} />
+          </a>
           <p className="more">
             <Out href="https://github.com/OFabiano1?tab=repositories">
               o resto tá no github <ArrowUpRight size={16} aria-hidden="true" />
@@ -284,7 +295,6 @@ export default function Home() {
               <article className="work-item" key={e.company}>
                 <span className="eyebrow">
                   {e.period}
-                  {e.status === 'paused' ? ' · operações encerradas' : ''}
                 </span>
                 <h3>
                   {e.href ? (
@@ -306,67 +316,31 @@ export default function Home() {
             ))}
           </div>
         </Section>
-        <div className="split">
-          <Section id="agora" title="agora.">
-            <p className="section-lead">um pouco do que existe fora dos repositórios.</p>
-            <ul className="simple-list">
-              <li>
-                <b>construindo</b>
-                <span>axolotl br, ferramentas próprias e este site.</span>
-              </li>
-              <li>
-                <b>explorando</b>
-                <span>elixir, interfaces e experimentos na web.</span>
-              </li>
-              <li>
-                <b>fora do código</b>
-                <span>música, jogos e cultura da internet.</span>
-              </li>
+        {hasTracks && (
+          <Section id="ouvindo" title="ouvindo.">
+            <p className="section-lead">tocadas por último no meu spotify.</p>
+            <ul className="track-list">
+              {spotify.tracks.slice(0, 3).map((t, i) => (
+                <li key={`${t.name}-${i}`}>
+                  <Out href={t.url}>
+                    {t.image && <img src={t.image} alt="" width={48} height={48} loading="lazy" />}
+                    <span>
+                      <b>{t.name.toLowerCase()}</b>
+                      <small>{t.artist.toLowerCase()}</small>
+                    </span>
+                    <ArrowUpRight size={17} />
+                  </Out>
+                </li>
+              ))}
             </ul>
-            <a className="lab-link" href="#lab">
-              <FlaskConical size={22} />
-              <span>
-                <b>entrar no lab</b>
-                <small>partículas, pong e objeto 3d</small>
-              </span>
-              <ArrowUpRight size={20} />
-            </a>
-          </Section>
-          <Section id="ouvindo" title="fabi.fm.">
-            <p className="section-lead">
-              {!spotify.isMocked && spotify.tracks.length > 0
-                ? 'tocadas recentemente no spotify.'
-                : 'música faz parte do processo.'}
-            </p>
-            {!spotify.isMocked && spotify.tracks.length > 0 ? (
-              <ul className="track-list">
-                {spotify.tracks.slice(0, 3).map((t, i) => (
-                  <li key={`${t.name}-${i}`}>
-                    <Out href={t.url}>
-                      {t.image && (
-                        <img src={t.image} alt="" width={48} height={48} loading="lazy" />
-                      )}
-                      <span>
-                        <b>{t.name.toLowerCase()}</b>
-                        <small>{t.artist.toLowerCase()}</small>
-                      </span>
-                      <ArrowUpRight size={17} />
-                    </Out>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="muted">a lista aparece quando o spotify atualizar os dados.</p>
-            )}
             <p className="more">
               <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:room:open'))}>
                 sintonizar papel preto <ArrowUpRight size={16} />
               </button>
             </p>
           </Section>
-        </div>
-        <Section id="stack" title="ferramentas do ofício.">
-          <p className="section-lead">a ferramenta muda. a curiosidade continua.</p>
+        )}
+        <Section id="stack" title="o que eu uso.">
           <ul className="stack-grid">
             {stack.map((s) => (
               <li key={s.name}>
@@ -376,12 +350,11 @@ export default function Home() {
             ))}
           </ul>
         </Section>
-        <Section id="contato" title="pela internet.">
+        <Section id="contato" title="onde me achar.">
           <div className="contact-grid">
             <div>
-              <p className="contact-intro">vamos conversar.</p>
               <p className="note">
-                se for mandar mensagem, manda a pergunta junto, não só um “oi”. o{' '}
+                se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
                 <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
               </p>
               <div className="email">
@@ -409,7 +382,7 @@ export default function Home() {
         </Section>
       </main>
       <footer className="foot">
-        <span>© {new Date().getFullYear()} fabi.xd · feito para a internet</span>
+        <span>© {new Date().getFullYear()} fabi.xd</span>
         <div>
           <button onClick={openPalette}>ctrl + k</button>
           <button onClick={terminal}>ctrl + `</button>

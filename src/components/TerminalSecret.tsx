@@ -15,7 +15,7 @@ export default function TerminalSecret() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal · papel preto / shell' },
+    { kind: 'sys', text: 'fabi.xd terminal · papel preto v6' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -72,7 +72,7 @@ export default function TerminalSecret() {
           'whoami      quem eu sou, versão curta',
           'projetos    meus projetos',
           'stack       o que eu uso no dia a dia',
-          'ir <seção>  navega para projetos, trabalho, agora, stack, ouvindo ou contato',
+          'ir <seção>  vai pra projetos, trabalho, stack, ouvindo ou contato',
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
@@ -87,7 +87,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd · feito para a internet.',
+          'fabi.xd v6, uma página só.',
         ])
         break
       case 'projetos':
@@ -123,10 +123,14 @@ export default function TerminalSecret() {
       }
       case 'ir': {
         const target = cmd.split(/\s+/)[1]
-        if (['projetos', 'trabalho', 'agora', 'stack', 'ouvindo', 'contato'].includes(target)) {
+        if (!['projetos', 'trabalho', 'stack', 'ouvindo', 'contato'].includes(target)) {
+          print('sys', 'uso: ir projetos | trabalho | stack | ouvindo | contato')
+        } else if (!document.getElementById(target)) {
+          print('sys', `${target} não tá na página agora.`)
+        } else {
           close()
           window.location.hash = target
-        } else print('sys', 'uso: ir projetos | trabalho | agora | stack | ouvindo | contato')
+        }
         break
       }
       case 'caos':
@@ -183,7 +187,6 @@ export default function TerminalSecret() {
         'exit',
         'ir projetos',
         'ir trabalho',
-        'ir agora',
         'ir stack',
         'ir ouvindo',
         'ir contato',

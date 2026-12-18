@@ -8,22 +8,22 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'alt',
-    description: 'o motor por trás do discord do axolotl br.',
+    description: 'o bot que faz o discord do axolotl br funcionar.',
     href: 'https://github.com/OFabiano1/AltX',
   },
   {
     name: 'prism',
-    description: 'identidade transformada em código. o design system deste site e do axolotl br.',
+    description: 'o design system do axolotl br. este site é feito com ele.',
     href: 'https://github.com/OFabiano1/prism',
   },
   {
     name: 'type',
-    description: 'um editor de texto que sai do seu caminho, feito para windows.',
+    description: 'um editor de texto quieto pra windows, em kotlin e compose desktop.',
     href: 'https://github.com/OFabiano1/type',
   },
   {
     name: 'comet',
-    description: 'baixe mídia da internet sem sair do terminal.',
+    description: 'baixa vídeo do youtube, x e tiktok, no terminal ou numa janela.',
     href: 'https://github.com/OFabiano1/comet',
   },
   {
