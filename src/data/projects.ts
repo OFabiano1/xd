@@ -8,7 +8,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'alt',
-    description: 'o bot do discord que roda a comunidade do axolotl br.',
+    description: 'o bot que faz o discord do axolotl br funcionar.',
     href: 'https://github.com/OFabiano1/AltX',
   },
   {
@@ -28,7 +28,7 @@ export const projects: Project[] = [
   },
   {
     name: 'f.r.i.d.a.y.',
-    description: 'organiza, indexa e arquiva arquivos locais sozinho.',
+    description: 'organiza, indexa e arquiva sozinho os arquivos do computador.',
     href: 'https://github.com/OFabiano1/F.R.I.D.A.Y.',
   },
 ]

@@ -48,7 +48,7 @@ export default function Home() {
         <a href="#" className="top-name">fabi.xd</a>
         <div className="top-ctl">
           <button onClick={toggleSound} aria-pressed={sound}>
-            som: {sound ? 'on' : 'off'}
+            som: {sound ? 'ligado' : 'desligado'}
           </button>
           <button onClick={toggleTheme} aria-label={`tema ${theme === 'dark' ? 'escuro' : 'claro'}, trocar`}>
             tema: {theme === 'dark' ? 'escuro' : 'claro'}
@@ -67,13 +67,13 @@ export default function Home() {
           />
           <h1>oi, eu sou o fabi.</h1>
           <p>
-            dev e criador. faço sites, bots, ferramentas e uns experimentos que quase sempre
-            começam por curiosidade. reparo nas coisas pequenas: quanto a página demora, como
-            fica no escuro, o que acontece quando alguém clica onde não devia.
+            sou dev e criador. faço site, bot, ferramenta e uns experimentos que quase sempre
+            nascem de curiosidade. tenho mania de detalhe: quanto a página demora pra abrir, como
+            ela fica no escuro, o que acontece quando alguém clica onde não devia.
           </p>
           <p className="muted">
-            também cuido do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade
-            onde boa parte disso nasce.
+            boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
+            comunidade que eu fundei em 2020 e cuido até hoje.
           </p>
         </section>
 
@@ -86,8 +86,8 @@ export default function Home() {
                   <span className="muted"> · {e.role.toLowerCase()}</span>
                 </span>
                 <span className="row-side">
-                  {e.period.replace('now', 'hoje')}
-                  {e.status === 'paused' && ' · fechou'}
+                  {e.period}
+                  {e.status === 'paused' && ' · a empresa fechou'}
                 </span>
               </li>
             ))}
@@ -99,12 +99,12 @@ export default function Home() {
             {projects.map((p) => (
               <li key={p.name}>
                 <Out href={p.href}>{p.name}</Out>
-                <span className="muted"> — {p.description}</span>
+                <span className="muted"> · {p.description}</span>
               </li>
             ))}
           </ul>
           <p className="more">
-            <Out href="https://github.com/OFabiano1?tab=repositories">tudo no github →</Out>
+            <Out href="https://github.com/OFabiano1?tab=repositories">o resto tá no github →</Out>
           </p>
         </Section>
 
@@ -113,7 +113,7 @@ export default function Home() {
             {stack.map((s) => (
               <li key={s.name}>
                 {s.name.toLowerCase()}
-                <span className="muted"> — {s.note}</span>
+                <span className="muted"> · {s.note}</span>
               </li>
             ))}
           </ul>
@@ -126,7 +126,7 @@ export default function Home() {
               {spotify.tracks.slice(0, 3).map((t, i) => (
                 <li key={`${t.name}-${i}`}>
                   <Out href={t.url}>{t.name.toLowerCase()}</Out>
-                  <span className="muted"> — {t.artist.toLowerCase()}</span>
+                  <span className="muted"> · {t.artist.toLowerCase()}</span>
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ export default function Home() {
             </li>
           </ul>
           <p className="note">
-            vai mandar mensagem? manda a pergunta junto, sem só "oi" e esperar.{' '}
+            se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
             <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
           </p>
         </Section>

@@ -3,8 +3,8 @@ import { play } from '../lib/sounds.ts'
 
 /**
  * Feedback sonoro global (base bero.land): um "tick" quando você clica em
- * qualquer coisa interativa, um tick fininho no hover e um "blip" em navegação
- * (menu / lab). Silencioso por padrão — liga no botão SOM da barra.
+ * qualquer coisa interativa, um tick fininho no hover e um "blip" nas abas do
+ * lab. Silencioso por padrão: liga no botão de som do topo.
  */
 export default function SoundFeedback() {
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function SoundFeedback() {
       const t = e.target as HTMLElement | null
       if (!t?.closest) return
       if (t.closest('input, textarea, select, [contenteditable="true"]')) return
-      if (t.closest('.nav-menu a, .lab-tab, .marquee-item')) play('blip')
+      if (t.closest('.lab-tab')) play('blip')
       else if (t.closest('a, button, [role="button"], [data-cursor]')) play('tap')
     }
 

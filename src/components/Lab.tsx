@@ -40,9 +40,9 @@ export default function Lab() {
   if (!open) return null
 
   return (
-    <div className="lab" role="dialog" aria-label="Lab do fabi.xd — playground">
+    <div className="lab" role="dialog" aria-label="lab do fabi.xd">
       <header className="lab-head">
-        <span className="lab-tag mono">lab::00 — papel preto</span>
+        <span className="lab-tag mono">lab::00 · papel preto</span>
 
         <nav className="lab-tabs" aria-label="Brinquedos do lab">
           {tabs.map((t) => (
