@@ -1,9 +1,9 @@
 {
   "eyebrow": "fabi.xd · developer & creator",
   "titulo": "fabi",
-  "lede": "meu canto na internet: quem eu sou, o que eu uso, o que tô ouvindo e o que ando construindo.",
+  "lede": "meu canto na internet: quem eu sou, onde trabalho, o que ando construindo e o que tô ouvindo.",
   "tags": ["react 18", "typescript", "vite 5", "prism"],
   "motivo": "avatar",
-  "avatar": "../../public/assets/chibi.png",
+  "avatar": "../../public/assets/perfil.jpg",
   "legenda": "fabi@papelpreto:~$"
 }

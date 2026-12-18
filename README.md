@@ -9,6 +9,17 @@ o que tô ouvindo. Uma página só, de texto, em uma coluna.
 
 No ar em **[ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/)**.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: apresentação, trabalho e projetos em uma coluna de texto" width="72%">
+  </picture>
+  &nbsp;
+  <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
+</p>
+
+<p align="center"><sub>o print segue o tema do seu GitHub: escuro ou claro.</sub></p>
+
 ## O que tem na página
 
 | seção | o que mostra |
