@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/readme/banner.png" alt="fabi.xd — developer & creator" width="100%">
+  <img src=".github/readme/banner-v6.png" alt="fabi.xd — developer & creator" width="100%">
 </p>
 
 # fabi.xd
