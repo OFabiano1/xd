@@ -71,11 +71,9 @@ O texto da página sai dos arquivos em `src/data/`:
 
 ## Deploy
 
-O `.github/workflows/deploy.yml` builda e publica o `dist/` no GitHub Pages. Ele roda:
-
-- a cada push na `main`;
-- todo dia às 12:00 UTC (9h de Brasília), pra atualizar o "ouvindo" sem precisar de commit;
-- quando alguém clica em *Run workflow* no Actions.
+O `.github/workflows/deploy.yml` builda e publica o `dist/` no GitHub Pages. Ele roda a
+cada push na `main`, todo dia às 12:00 UTC (9h de Brasília) pra atualizar o "ouvindo" sem
+commit, e quando alguém clica em *Run workflow* no Actions.
 
 Antes do build, o `scripts/fetch-spotify.mjs` pega as últimas músicas usando os secrets
 `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` (com o scope
@@ -85,6 +83,4 @@ como tá e o deploy continua.
 O site fica em `/xd/`, por isso o `vite.config.ts` tem `base: '/xd/'`. Se o repositório
 mudar de nome, troca ali e no `public/404.html`.
 
-## Licença
-
-[MIT](LICENSE).
+Licença [MIT](LICENSE).
