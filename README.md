@@ -1,13 +1,13 @@
 <p align="center">
-  <img src=".github/readme/banner-v6.png" alt="fabi.xd — developer & creator" width="100%">
+  <img src=".github/readme/banner-v6.png" alt="banner do fabi.xd: developer & creator" width="100%">
 </p>
 
 # fabi.xd
 
-Meu canto na internet: quem eu sou, onde trabalho, o que ando construindo, o que eu uso e
-o que tô ouvindo. Uma página só, de texto, em uma coluna.
+Meu site pessoal. É uma página só, em texto: quem eu sou, onde trabalho, o que ando fazendo,
+o que eu uso e o que tô ouvindo.
 
-No ar em **[ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/)**.
+Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
 
 <p align="center">
   <picture>
@@ -18,31 +18,32 @@ No ar em **[ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/)**.
   <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
 </p>
 
-<p align="center"><sub>o print segue o tema do seu GitHub: escuro ou claro.</sub></p>
+<p align="center"><sub>o print muda junto com o tema do seu GitHub (escuro ou claro).</sub></p>
 
 ## O que tem na página
 
 | seção | o que mostra |
 | --- | --- |
 | apresentação | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
-| 01. trabalho | onde trabalho e por onde passei |
-| 02. projetos | meus repositórios no GitHub |
-| 03. o que eu uso | a stack do dia a dia |
-| 04. ouvindo | as últimas 3 que tocaram no Spotify (só aparece com dado real) |
-| 05. onde me achar | redes e e-mail (vira 04 quando o "ouvindo" não aparece) |
+| 01. trabalho | onde trabalho e onde já trabalhei |
+| 02. projetos | o que eu tenho no GitHub |
+| 03. o que eu uso | linguagens e ferramentas do dia a dia |
+| 04. ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
+| 05. onde me achar | redes e e-mail; vira 04 quando o "ouvindo" some |
 
-No topo dá pra ligar o som e trocar entre tema escuro e claro.
+No topo tem botão pra ligar o som e pra trocar o tema.
 
-Tem uns segredos pelo caminho: o terminal (`` ctrl + ` ``), o lab (`#lab`, fecha no `esc`) e
-mais um que fica pra você achar.
+Também escondi umas coisas: o terminal (`` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
+mais uma que eu não vou contar.
 
 ## Stack
 
-- React 18 + TypeScript + Vite 5
-- [Prism](https://github.com/OFabiano1/prism), vendorizado em `vendor/`: tokens,
-  componentes, Inter + JetBrains Mono, tema escuro e claro
-- CSS puro em `src/styles/` (`home.css` é a página)
-- Lucide Icons
+- React 18, TypeScript e Vite 5
+- [Prism](https://github.com/OFabiano1/prism), o design system do axolotl br, empacotado em
+  `vendor/`. Dele vêm os tokens, os componentes, as fontes (Inter e JetBrains Mono) e os
+  dois temas
+- CSS puro em `src/styles/`; a página inteira tá no `home.css`
+- ícones do Lucide
 
 ## Rodando local
 
@@ -53,36 +54,36 @@ npm run build     # tsc --noEmit && vite build
 npm run preview
 ```
 
-O Vite quebra em caminho com `#` (tipo `#Projetos`). Se acontecer, roda de uma cópia em
-outro lugar.
+Se o caminho da pasta tiver `#` (tipo `#Projetos`), o Vite quebra. Aí é só copiar o projeto
+pra outra pasta e rodar de lá.
 
 ## Editando o conteúdo
 
-Tudo que muda na página fica em `src/data/`:
+O texto da página sai dos arquivos em `src/data/`:
 
-| arquivo | o que é |
+| arquivo | o que tem |
 | --- | --- |
-| `experience.ts` | trabalho (`status: 'paused'` marca o que já acabou) |
+| `experience.ts` | trabalhos; `status: 'paused'` marca os que já acabaram |
 | `projects.ts` | projetos |
-| `stack.ts` | tecnologias, cada uma com uma nota curta |
+| `stack.ts` | linguagens e ferramentas, cada uma com uma nota curta |
 | `socials.ts` | redes e e-mail |
-| `spotify.json` | gerado no deploy, não edita na mão |
+| `spotify.json` | o deploy gera sozinho, não mexe na mão |
 
 ## Deploy
 
-O `.github/workflows/deploy.yml` publica o `dist/` no GitHub Pages:
+O `.github/workflows/deploy.yml` builda e publica o `dist/` no GitHub Pages. Ele roda:
 
 - a cada push na `main`;
-- uma vez por dia, às 12:00 UTC (9h em Brasília), pra atualizar o "ouvindo" sem commit;
-- na mão, pelo botão *Run workflow* no Actions.
+- todo dia às 12:00 UTC (9h de Brasília), pra atualizar o "ouvindo" sem precisar de commit;
+- quando alguém clica em *Run workflow* no Actions.
 
-Antes do build, o `scripts/fetch-spotify.mjs` busca as últimas faixas com os secrets
-`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` (scope
-`user-read-recently-played`). Sem secret ou com erro na API, ele mantém o JSON atual e o
-deploy segue.
+Antes do build, o `scripts/fetch-spotify.mjs` pega as últimas músicas usando os secrets
+`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` (com o scope
+`user-read-recently-played`). Se faltar secret ou a API der erro, o script deixa o JSON
+como tá e o deploy continua.
 
-O site mora em `/xd/`, então o `vite.config.ts` usa `base: '/xd/'`. Se o repositório mudar
-de nome, muda ali também (e no `public/404.html`).
+O site fica em `/xd/`, por isso o `vite.config.ts` tem `base: '/xd/'`. Se o repositório
+mudar de nome, troca ali e no `public/404.html`.
 
 ## Licença
 
