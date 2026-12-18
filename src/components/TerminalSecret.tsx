@@ -5,8 +5,7 @@ import { socials, contactEmail } from '../data/socials.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
-/** Abrir o terminal de fora: botão do footer ou evento fabi:terminal:open. */
-export const TERMINAL_SHORTCUT = 'Ctrl + `'
+// Abre com ctrl + `, pelo botão do footer ou pelo evento fabi:terminal:open.
 
 type Line = { kind: 'in' | 'out' | 'sys'; text: string }
 

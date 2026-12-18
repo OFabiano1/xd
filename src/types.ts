@@ -1,22 +1,7 @@
-export interface StackItem {
-  name: string
-  note: string
-}
-
 export interface SocialLink {
   label: string
   handle: string
   href: string
-}
-
-export interface ExperienceItem {
-  company: string
-  role: string
-  status: 'active' | 'paused'
-  period: string
-  description: string
-  tech: string[]
-  href?: string
 }
 
 export interface SpotifyTrack {
