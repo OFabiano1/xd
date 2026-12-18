@@ -2,38 +2,53 @@
   <img src=".github/readme/banner.png" alt="fabi.xd — developer & creator" width="100%">
 </p>
 
-# hello world welcome to my site!
+# fabi.xd
 
-Site pessoal do **fabi**: quem eu sou, o que eu uso, o que tô ouvindo e o que ando
-construindo. No ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
+Meu canto na internet: quem eu sou, onde trabalho, o que ando construindo, o que eu uso e
+o que tô ouvindo. Uma página só, de texto, em uma coluna.
 
-## O que tem
+No ar em **[ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/)**.
 
-Uma página só, de texto, em uma coluna:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: apresentação, trabalho e projetos em uma coluna de texto" width="72%">
+  </picture>
+  &nbsp;
+  <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
+</p>
+
+<p align="center"><sub>o print segue o tema do seu GitHub: escuro ou claro.</sub></p>
+
+## O que tem na página
 
 | seção | o que mostra |
 | --- | --- |
-| apresentação | quem eu sou |
+| apresentação | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
 | 01. trabalho | onde trabalho e por onde passei |
 | 02. projetos | meus repositórios no GitHub |
 | 03. o que eu uso | a stack do dia a dia |
-| 04. ouvindo | as últimas que eu ouvi no Spotify (só aparece com dado real) |
-| onde me achar | redes e e-mail |
+| 04. ouvindo | as últimas 3 que tocaram no Spotify (só aparece com dado real) |
+| 05. onde me achar | redes e e-mail (vira 04 quando o "ouvindo" não aparece) |
 
-E uns segredos escondidos pelo caminho: terminal (ctrl + \`), lab (`#lab`) e mais um.
+No topo dá pra ligar o som e trocar entre tema escuro e claro.
+
+Tem uns segredos pelo caminho: o terminal (`` ctrl + ` ``), o lab (`#lab`, fecha no `esc`) e
+mais um que fica pra você achar.
 
 ## Stack
 
 - React 18 + TypeScript + Vite 5
-- [Prism](https://github.com/OFabiano1/prism): tokens, componentes, Inter + JetBrains Mono, tema escuro e claro
+- [Prism](https://github.com/OFabiano1/prism), vendorizado em `vendor/`: tokens,
+  componentes, Inter + JetBrains Mono, tema escuro e claro
 - CSS puro em `src/styles/` (`home.css` é a página)
 - Lucide Icons
 
-## Rodando
+## Rodando local
 
 ```bash
 npm install
-npm run dev       # localhost:5173
+npm run dev       # localhost:5173/xd/
 npm run build     # tsc --noEmit && vite build
 npm run preview
 ```
@@ -41,19 +56,34 @@ npm run preview
 O Vite quebra em caminho com `#` (tipo `#Projetos`). Se acontecer, roda de uma cópia em
 outro lugar.
 
-## Editar conteúdo
+## Editando o conteúdo
 
-Tudo que muda fica em `src/data/`:
+Tudo que muda na página fica em `src/data/`:
 
-- `experience.ts`: trabalho (`status: 'paused'` marca o que já acabou)
-- `projects.ts`: projetos
-- `stack.ts`: tecnologias
-- `socials.ts`: redes e e-mail
-- `spotify.json`: gerado no deploy, não edita na mão
+| arquivo | o que é |
+| --- | --- |
+| `experience.ts` | trabalho (`status: 'paused'` marca o que já acabou) |
+| `projects.ts` | projetos |
+| `stack.ts` | tecnologias, cada uma com uma nota curta |
+| `socials.ts` | redes e e-mail |
+| `spotify.json` | gerado no deploy, não edita na mão |
 
 ## Deploy
 
-O `.github/workflows/deploy.yml` publica o `dist/` no GitHub Pages a cada push e uma vez
-por dia (12:00 UTC). Antes do build, o `scripts/fetch-spotify.mjs` atualiza o `spotify.json` com os
-secrets `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN`. Sem eles,
-o JSON atual fica. O `vite.config.ts` usa `base: '/xd/'`.
+O `.github/workflows/deploy.yml` publica o `dist/` no GitHub Pages:
+
+- a cada push na `main`;
+- uma vez por dia, às 12:00 UTC (9h em Brasília), pra atualizar o "ouvindo" sem commit;
+- na mão, pelo botão *Run workflow* no Actions.
+
+Antes do build, o `scripts/fetch-spotify.mjs` busca as últimas faixas com os secrets
+`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` (scope
+`user-read-recently-played`). Sem secret ou com erro na API, ele mantém o JSON atual e o
+deploy segue.
+
+O site mora em `/xd/`, então o `vite.config.ts` usa `base: '/xd/'`. Se o repositório mudar
+de nome, muda ali também (e no `public/404.html`).
+
+## Licença
+
+[MIT](LICENSE).
