@@ -36,12 +36,12 @@ export default function SecretRoom() {
       <button
         className="room-dot"
         data-cursor
-        aria-label="Papel preto — sala secreta"
+        aria-label="papel preto, a sala secreta"
         title="papel preto"
         onClick={() => setOpen(true)}
       />
       {open && (
-        <div className="room" role="dialog" aria-label="Sala secreta — papel preto">
+        <div className="room" role="dialog" aria-label="sala secreta papel preto">
           <div className="room-backdrop" aria-hidden="true">
             <img src={`${base}assets/graffiti.png`} alt="" loading="eager" />
           </div>
@@ -58,13 +58,13 @@ export default function SecretRoom() {
               PRETO<span className="room-title-dot">.</span>
             </h2>
             <p className="room-note mono">
-              24/7 lofi — fita nº 05. nenhum shortcut, só a vibe.
+              lofi 24/7, fita nº 05.
             </p>
 
             {playing ? (
               <iframe
                 className="room-player"
-                title="lofi hip hop radio — papel preto fm"
+                title="rádio lofi da sala papel preto"
                 src={`https://www.youtube.com/embed/${LOFI_STREAM_ID}?rel=0`}
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen

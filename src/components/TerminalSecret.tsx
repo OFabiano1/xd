@@ -5,7 +5,7 @@ import { socials, contactEmail } from '../data/socials.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
-/** Abrir o terminal de fora: footer sectarian ou evento fabi:terminal:open. */
+/** Abrir o terminal de fora: botão do footer ou evento fabi:terminal:open. */
 export const TERMINAL_SHORTCUT = 'Ctrl + `'
 
 type Line = { kind: 'in' | 'out' | 'sys'; text: string }
@@ -14,7 +14,7 @@ export default function TerminalSecret() {
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
     { kind: 'sys', text: 'fabi.xd terminal · papel preto v6' },
-    { kind: 'sys', text: 'digite "help" para ver os comandos.' },
+    { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
   const [history, setHistory] = useState<string[]>([])
@@ -63,31 +63,31 @@ export default function TerminalSecret() {
     switch (name) {
       case 'help':
         print('out', [
-          'help        — este menu',
-          'whoami      — quem eu sou (versão curta)',
-          'projetos    — lista dos projetos',
-          'stack       — ferramentas do dia a dia',
-          'social      — onde me achar (' + contactEmail + ')',
-          'tema        — alterna dark / light',
-          'som         — liga / desliga o som do site',
-          'lab         — abre o lab (partículas · pong · objeto 3d)',
-          'sala        — a sala secreta (dica: ctrl + alt + shift + w)',
-          'caos        — não me pergunte, digite',
-          'clear       — limpa a tela',
-          'exit        — fecha o terminal',
+          'help        este menu',
+          'whoami      quem eu sou, versão curta',
+          'projetos    meus projetos',
+          'stack       o que eu uso no dia a dia',
+          'social      onde me achar (' + contactEmail + ')',
+          'tema        troca entre escuro e claro',
+          'som         liga e desliga o som do site',
+          'lab         abre o lab (partículas, pong, objeto 3d)',
+          'sala        a sala secreta (dica: ctrl + alt + shift + w)',
+          'caos        não pergunta, só digita',
+          'clear       limpa a tela',
+          'exit        fecha o terminal',
         ])
         break
       case 'whoami':
         print('out', [
-          'fabi — developer & creator.',
+          'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v6 — uma página só.',
+          'fabi.xd v6, uma página só.',
         ])
         break
       case 'projetos':
         print('out', [
           ...projects.map((p) => `${p.name.padEnd(14)} ${p.description}`),
-          'tudo em github.com/OFabiano1',
+          'o resto tá em github.com/OFabiano1',
         ])
         break
       case 'stack':
@@ -106,7 +106,7 @@ export default function TerminalSecret() {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
         document.documentElement.setAttribute('data-theme', next)
         window.localStorage.setItem('fabi:theme', next)
-        print('sys', `tema → ${next}`)
+        print('sys', `tema → ${next === 'dark' ? 'escuro' : 'claro'}`)
         break
       }
       case 'som': {
@@ -129,7 +129,7 @@ export default function TerminalSecret() {
       case 'sala':
         print('sys', [
           'a sala abre com ctrl + alt + shift + w.',
-          '…ou apenas deixe que eu abra: sala --abrir',
+          'ou digita sala --abrir que eu abro pra você.',
         ])
         if (cmd.startsWith('sala --abrir')) {
           close()

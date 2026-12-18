@@ -8,23 +8,23 @@ export interface ExperienceItem {
   href?: string
 }
 
-// Editable experience list — real, no CV- Corporate vibes.
+// Trabalhos de verdade, do jeito que eu falaria, sem cara de currículo.
 export const experience: ExperienceItem[] = [
   {
     company: 'Axolotl BR',
     role: 'fundador e dev',
     status: 'active',
-    period: '2020 — now',
-    description: 'Community, projects and ecosystem development. Discord, bots, web hub and the SMP.',
+    period: 'desde 2020',
+    description: 'a comunidade e o que roda nela: o discord, os bots, o hub na web e o SMP.',
     tech: ['Python', 'C#', 'Kotlin'],
     href: 'https://dsc.gg/axolotlbr',
   },
   {
     company: 'FarmaScale',
-    role: 'ex-programador',
+    role: 'programador',
     status: 'paused',
-    period: '2025 — 2026',
-    description: 'Front-end: interfaces, fluxos e ferramentas do produto. A empresa fechou as portas em 2026.',
+    period: '2025 a 2026',
+    description: 'front-end: as telas, os fluxos e as ferramentas do produto. a empresa fechou em 2026.',
     tech: ['React', 'PHP'],
   },
 ]

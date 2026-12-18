@@ -205,13 +205,13 @@ export default function Pong() {
 
   return (
     <div className="lab-toy">
-      <canvas ref={canvasRef} className="lab-canvas pong" width={640} height={400} aria-label="Pong — mini game" />
+      <canvas ref={canvasRef} className="lab-canvas pong" width={640} height={400} aria-label="pong contra o computador" />
 
       <div className="lab-controls">
         <span className="lab-chip mono on">
           você {score[0]} × {score[1]} cpu
         </span>
-        <span className="lab-chip mono">{over === 1 ? 'ganhou — r reinicia' : over === 2 ? 'cpu levou essa — r reinicia' : 'w/s · setas · mouse'}</span>
+        <span className="lab-chip mono">{over === 1 ? 'você ganhou. r reinicia' : over === 2 ? 'a cpu levou essa. r reinicia' : 'w/s · setas · mouse'}</span>
       </div>
 
       <span className="lab-caption mono">primeiro a 7 leva o shake</span>
