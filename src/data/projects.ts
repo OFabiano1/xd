@@ -22,6 +22,11 @@ export const projects: Project[] = [
     href: 'https://github.com/OFabiano1/type',
   },
   {
+    name: 'comet',
+    description: 'baixa vídeo do youtube, x e tiktok, no terminal ou numa janela.',
+    href: 'https://github.com/OFabiano1/comet',
+  },
+  {
     name: 'axolotl',
     description: '"axolotl" escrito em tudo que é linguagem de programação.',
     href: 'https://github.com/OFabiano1/Axolotl',

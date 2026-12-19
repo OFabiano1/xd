@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import ParticlePlayground from './lab/ParticlePlayground.tsx'
 import Pong from './lab/Pong.tsx'
@@ -15,6 +15,7 @@ export type LabTab = (typeof tabs)[number]['id']
 
 /** lab — rota #lab. abre por link, pelo terminal (`lab`) ou pelo menu. */
 export default function Lab() {
+  const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(() => window.location.hash === '#lab')
   const [tab, setTab] = useState<LabTab>('particles')
 
@@ -26,7 +27,15 @@ export default function Lab() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('locked', open)
-    if (open) window.scrollTo({ top: 0 })
+    const el = dialog.current
+    if (open) {
+      el?.showModal()
+      window.scrollTo({ top: 0 })
+    }
+    return () => {
+      el?.close()
+      document.documentElement.classList.remove('locked')
+    }
   }, [open])
 
   useEffect(() => {
@@ -40,7 +49,7 @@ export default function Lab() {
   if (!open) return null
 
   return (
-    <div className="lab" role="dialog" aria-label="lab do fabi.xd">
+    <dialog ref={dialog} className="lab" aria-label="lab do fabi.xd" onCancel={closeLab}>
       <header className="lab-head">
         <span className="lab-tag mono">lab::00 · papel preto</span>
 
@@ -49,6 +58,7 @@ export default function Lab() {
             <button
               key={t.id}
               className={`lab-tab mono${tab === t.id ? ' active' : ''}`}
+              aria-pressed={tab === t.id}
               onClick={() => setTab(t.id)}
             >
               {t.label}
@@ -68,7 +78,7 @@ export default function Lab() {
       </div>
 
       <footer className="lab-foot mono">feito em casa · sem dependências · esc fecha</footer>
-    </div>
+    </dialog>
   )
 }
 

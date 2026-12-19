@@ -42,7 +42,9 @@
   font-size: 0.8rem;
   padding: 6px 9px;
   border-radius: var(--radius-sm);
-  transition: color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    background var(--motion-fast) var(--ease-standard);
 }
 
 .terminal-close:hover {
@@ -114,4 +116,23 @@
   .terminal {
     padding: 16px 10px 10px;
   }
+}
+
+.terminal {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: var(--text-primary);
+}
+.terminal::backdrop {
+  background: transparent;
+}
+.terminal-input {
+  min-width: 0;
+}
+.terminal-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
 }

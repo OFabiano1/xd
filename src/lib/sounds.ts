@@ -14,6 +14,7 @@ export function setSoundEnabled(on: boolean): void {
   } catch {
     /* localStorage pode estar bloqueado; segue sem persistir */
   }
+  window.dispatchEvent(new Event('fabi:sound:change'))
 }
 
 let audioCtx: AudioContext | null = null
@@ -22,7 +23,9 @@ export function play(kind: 'tap' | 'blip' | 'hover'): void {
   if (!soundEnabled()) return
 
   const ResolvedCtx: typeof AudioContext | null =
-    window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext ?? null
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext ??
+    null
   if (!ResolvedCtx) return
 
   audioCtx = audioCtx ?? new ResolvedCtx()

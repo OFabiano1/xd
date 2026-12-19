@@ -1,5 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Command,
+  Copy,
+  FlaskConical,
+  Moon,
+  Sun,
+  Terminal,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
@@ -11,161 +24,401 @@ import type { SpotifyData } from '../types'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
+// só mostra o "ouvindo" com dado de verdade; o mock local não vira conteúdo
+const hasTracks = !spotify.isMocked && spotify.tracks.length > 0
+const navigation = [
+  ['projetos', 'projetos'],
+  ['trabalho', 'trabalho'],
+  ['stack', 'o que eu uso'],
+  ...(hasTracks ? ([['ouvindo', 'ouvindo']] as const) : []),
+  ['contato', 'onde me achar'],
+  ['lab', 'lab'],
+] as const
+const kinds: Record<string, string> = {
+  alt: 'python / discord',
+  prism: 'design system / react',
+  type: 'kotlin / desktop',
+  comet: 'rust / terminal',
+  axolotl: 'linguagens / experimento',
+  'f.r.i.d.a.y.': 'automação / arquivos',
+}
 
-function Section({ n, id, title, children }: { n: string; id: string; title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="block" aria-labelledby={`${id}-t`}>
       <h2 id={`${id}-t`} className="block-title">
-        <span className="block-n" aria-hidden="true">{n}.</span> {title}
+        {title}
+        <ArrowDownRight aria-hidden="true" size={24} />
       </h2>
       {children}
     </section>
   )
 }
-
-function Out({ href, children }: { href: string; children: ReactNode }) {
+function Out({
+  href,
+  children,
+  className,
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
+  )
+}
+function ProjectArt({ name }: { name: string }) {
+  return (
+    <div className={`project-art art-${name.replace(/[^a-z]/g, '')}`} aria-hidden="true">
+      {name === 'prism' ? (
+        <div className="swatches">
+          {[950, 800, 600, 500, 300, 100].map((n) => (
+            <i key={n} style={{ background: `var(--prism-purple-${n})` }} />
+          ))}
+        </div>
+      ) : name === 'type' ? (
+        <div className="editor-art">
+          <span>sem título</span>
+          <b>
+            comece a escrever...<span className="caret">_</span>
+          </b>
+        </div>
+      ) : name === 'comet' ? (
+        <div className="code-art">
+          <span>~/comet</span>
+          <b>
+            download <span>↗</span>
+          </b>
+          <i />
+        </div>
+      ) : name === 'alt' ? (
+        <span className="art-logo">
+          [ alt<span>_</span> ]
+        </span>
+      ) : name === 'axolotl' ? (
+        <span className="art-code">
+          print(<b>"axolotl"</b>)
+        </span>
+      ) : (
+        <span className="art-code">
+          ~/files/
+          <br />
+          <b>└ organized</b>
+        </span>
+      )}
+    </div>
   )
 }
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
-
-  const toggleSound = () => {
-    setSoundEnabled(!sound)
-    setSound(!sound)
-    if (!sound) play('blip')
+  const [query, setQuery] = useState('')
+  const [copied, setCopied] = useState('')
+  const palette = useRef<HTMLDialogElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  const terminal = () => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))
+  const openPalette = () => {
+    setQuery('')
+    if (!palette.current?.open) palette.current?.showModal()
+    search.current?.focus()
   }
-
+  const toggleSound = () => {
+    const next = !soundEnabled()
+    setSoundEnabled(next)
+    if (next) play('blip')
+  }
+  useEffect(() => {
+    const sync = () => setSound(soundEnabled())
+    const key = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        openPalette()
+      }
+    }
+    window.addEventListener('fabi:sound:change', sync)
+    window.addEventListener('keydown', key)
+    return () => {
+      window.removeEventListener('fabi:sound:change', sync)
+      window.removeEventListener('keydown', key)
+    }
+  }, [])
+  const commands = [
+    ...navigation.map(([id, label]) => ({
+      label,
+      action: () => {
+        window.location.hash = id
+      },
+    })),
+    { label: 'terminal', action: terminal },
+    { label: 'trocar tema', action: toggleTheme },
+    { label: 'ligar ou desligar o som', action: toggleSound },
+  ]
+  const matches = commands.filter((c) => c.label.includes(query.trim().toLowerCase()))
+  const run = (action: () => void) => {
+    palette.current?.close()
+    action()
+  }
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail)
+      setCopied('email copiado.')
+    } catch {
+      setCopied('não deu pra copiar. usa o link do email.')
+    }
+  }
+  const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
+    .map((name) => projects.find((p) => p.name === name))
+    .filter((p): p is NonNullable<typeof p> => !!p)
   return (
     <div className="page">
+      <a className="skip-link" href="#main">
+        pular para o conteúdo
+      </a>
       <header className="top">
-        <a href="#" className="top-name">fabi.xd</a>
+        <a href="#" className="top-name">
+          fabi<span>.xd</span>
+        </a>
+        <nav className="top-nav" aria-label="navegação principal">
+          {navigation
+            .filter(([id]) => ['projetos', 'trabalho', 'contato', 'lab'].includes(id))
+            .map(([id, label]) => (
+              <a key={id} href={`#${id}`}>
+                {label}
+              </a>
+            ))}
+        </nav>
         <div className="top-ctl">
-          <button onClick={toggleSound} aria-pressed={sound}>
-            som: {sound ? 'ligado' : 'desligado'}
+          <button onClick={openPalette} aria-label="buscar e navegar (Ctrl + K)" title="Ctrl + K">
+            <Command size={17} />
+            <span className="key-text">K</span>
           </button>
-          <button onClick={toggleTheme} aria-label={`tema ${theme === 'dark' ? 'escuro' : 'claro'}, trocar`}>
-            tema: {theme === 'dark' ? 'escuro' : 'claro'}
+          <button
+            onClick={toggleSound}
+            aria-pressed={sound}
+            aria-label="som"
+            title={`som: ${sound ? 'ligado' : 'desligado'}`}
+          >
+            {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
+          </button>
+          <button
+            onClick={toggleTheme}
+            aria-label={`tema ${theme === 'dark' ? 'escuro' : 'claro'}, trocar`}
+            title="trocar tema"
+          >
+            {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
           </button>
         </div>
       </header>
-
-      <main>
-        <section className="intro">
-          <img
-            className="intro-pic"
-            src={`${import.meta.env.BASE_URL}assets/perfil.jpg`}
-            alt="retrato do fabi em tinta roxa"
-            width={64}
-            height={64}
-          />
-          <h1>oi, eu sou o fabi.</h1>
-          <p>
-            sou dev e criador. faço site, bot, ferramenta e uns experimentos que quase sempre
-            nascem de curiosidade. tenho mania de detalhe: quanto a página demora pra abrir, como
-            ela fica no escuro, o que acontece quando alguém clica onde não devia.
-          </p>
-          <p className="muted">
-            boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-            comunidade que eu fundei em 2020 e cuido até hoje.
-          </p>
+      <main id="main">
+        <section className="intro" aria-labelledby="intro-title">
+          <div className="intro-copy">
+            <span className="eyebrow">
+              <i /> dev e criador
+            </span>
+            <h1 id="intro-title">
+              oi, eu sou
+              <br />o <em>fabi.</em>
+            </h1>
+            <p className="lead">
+              faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
+            </p>
+            <p>
+              tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
+              que acontece quando alguém clica onde não devia.
+            </p>
+            <p>
+              boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
+              comunidade que eu fundei em 2020 e cuido até hoje.
+            </p>
+            <div className="hero-actions">
+              <a className="action action-primary" href="#projetos">
+                explorar projetos <ArrowDownRight size={18} />
+              </a>
+              <button className="action" onClick={terminal}>
+                <Terminal size={17} /> terminal
+              </button>
+            </div>
+          </div>
+          <figure className="portrait">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/perfil.webp`}
+              alt="retrato do fabi em tinta roxa"
+              width={540}
+              height={540}
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span>fabi, em tinta roxa.</span>
+              <span>✳</span>
+            </figcaption>
+          </figure>
         </section>
-
-        <Section n="01" id="trabalho" title="trabalho">
-          <ul className="rows">
-            {experience.map((e) => (
-              <li key={e.company}>
-                <span className="row-main">
-                  {e.href ? <Out href={e.href}>{e.company.toLowerCase()}</Out> : e.company.toLowerCase()}
-                  <span className="muted"> · {e.role.toLowerCase()}</span>
-                </span>
-                <span className="row-side">
-                  {e.period}
-                  {e.status === 'paused' && ' · a empresa fechou'}
-                </span>
-              </li>
+        <Section id="projetos" title="projetos.">
+          <div className="project-grid">
+            {featured.map((p) => (
+              <article key={p.name} className="project">
+                <Out className="project-link" href={p.href}>
+                  <ProjectArt name={p.name} />
+                  <div className="project-info">
+                    <span className="eyebrow">{kinds[p.name]}</span>
+                    <h3>
+                      {p.name}
+                      <ArrowUpRight aria-hidden="true" size={22} />
+                    </h3>
+                    <p>{p.description}</p>
+                  </div>
+                </Out>
+              </article>
             ))}
-          </ul>
-        </Section>
-
-        <Section n="02" id="projetos" title="projetos">
-          <ul className="list">
-            {projects.map((p) => (
-              <li key={p.name}>
-                <Out href={p.href}>{p.name}</Out>
-                <span className="muted"> · {p.description}</span>
-              </li>
-            ))}
-          </ul>
+          </div>
+          <a className="lab-link" href="#lab">
+            <FlaskConical size={22} />
+            <span>
+              <b>entrar no lab</b>
+              <small>partículas, pong e objeto 3d</small>
+            </span>
+            <ArrowUpRight size={20} />
+          </a>
           <p className="more">
-            <Out href="https://github.com/OFabiano1?tab=repositories">o resto tá no github →</Out>
+            <Out href="https://github.com/OFabiano1?tab=repositories">
+              o resto tá no github <ArrowUpRight size={16} aria-hidden="true" />
+            </Out>
           </p>
         </Section>
-
-        <Section n="03" id="stack" title="o que eu uso">
-          <ul className="list">
-            {stack.map((s) => (
-              <li key={s.name}>
-                {s.name.toLowerCase()}
-                <span className="muted"> · {s.note}</span>
-              </li>
+        <Section id="trabalho" title="trabalho.">
+          <div className="work-grid">
+            {experience.map((e) => (
+              <article className="work-item" key={e.company}>
+                <span className="eyebrow">
+                  {e.period}
+                </span>
+                <h3>
+                  {e.href ? (
+                    <Out href={e.href}>
+                      {e.company.toLowerCase()} <ArrowUpRight size={18} />
+                    </Out>
+                  ) : (
+                    e.company.toLowerCase()
+                  )}
+                </h3>
+                <p className="work-role">{e.role}</p>
+                <p>{e.description}</p>
+                <div className="tags">
+                  {e.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </article>
             ))}
-          </ul>
+          </div>
         </Section>
-
-        {/* só aparece com dado real; o mock local não vira conteúdo */}
-        {!spotify.isMocked && spotify.tracks.length > 0 && (
-          <Section n="04" id="ouvindo" title="ouvindo">
-            <ul className="list">
+        {hasTracks && (
+          <Section id="ouvindo" title="ouvindo.">
+            <p className="section-lead">tocadas por último no meu spotify.</p>
+            <ul className="track-list">
               {spotify.tracks.slice(0, 3).map((t, i) => (
                 <li key={`${t.name}-${i}`}>
-                  <Out href={t.url}>{t.name.toLowerCase()}</Out>
-                  <span className="muted"> · {t.artist.toLowerCase()}</span>
+                  <Out href={t.url}>
+                    {t.image && <img src={t.image} alt="" width={48} height={48} loading="lazy" />}
+                    <span>
+                      <b>{t.name.toLowerCase()}</b>
+                      <small>{t.artist.toLowerCase()}</small>
+                    </span>
+                    <ArrowUpRight size={17} />
+                  </Out>
                 </li>
               ))}
             </ul>
+            <p className="more">
+              <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:room:open'))}>
+                sintonizar papel preto <ArrowUpRight size={16} />
+              </button>
+            </p>
           </Section>
         )}
-
-        <Section n={spotify.isMocked ? '04' : '05'} id="contato" title="onde me achar">
-          <ul className="rows">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <span className="row-main">
-                  <Out href={s.href}>{s.label}</Out>
-                </span>
-                <span className="row-side">{s.handle}</span>
+        <Section id="stack" title="o que eu uso.">
+          <ul className="stack-grid">
+            {stack.map((s) => (
+              <li key={s.name}>
+                <b>{s.name.toLowerCase()}</b>
+                <span>{s.note}</span>
               </li>
             ))}
-            <li>
-              <span className="row-main">
-                <a href={`mailto:${contactEmail}`}>email</a>
-              </span>
-              <span className="row-side">{contactEmail}</span>
-            </li>
           </ul>
-          <p className="note">
-            se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
-            <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
-          </p>
+        </Section>
+        <Section id="contato" title="onde me achar.">
+          <div className="contact-grid">
+            <div>
+              <p className="note">
+                se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
+                <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
+              </p>
+              <div className="email">
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                <button onClick={copy} aria-label="copiar email" title="copiar email">
+                  <Copy size={18} />
+                </button>
+              </div>
+              <p className="copy-status" role="status">
+                {copied}
+              </p>
+            </div>
+            <ul className="rows">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <Out href={s.href}>
+                    <b>{s.label}</b>
+                    <span>{s.handle}</span>
+                    <ArrowUpRight size={18} />
+                  </Out>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       </main>
-
       <footer className="foot">
         <span>© {new Date().getFullYear()} fabi.xd</span>
-        <span aria-hidden="true">·</span>
-        <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))}>
-          ctrl + ` abre o terminal
-        </button>
-        <span aria-hidden="true">·</span>
-        <a href="#lab">lab</a>
+        <div>
+          <button onClick={openPalette}>ctrl + k</button>
+          <button onClick={terminal}>ctrl + `</button>
+          <a href="#lab">lab</a>
+          <Out href="https://github.com/OFabiano1/xd">código</Out>
+        </div>
       </footer>
+      <dialog ref={palette} className="palette" aria-labelledby="palette-title">
+        <div className="palette-head">
+          <h2 id="palette-title">ir para...</h2>
+          <button onClick={() => palette.current?.close()} aria-label="fechar busca">
+            <X size={20} />
+          </button>
+        </div>
+        <input
+          ref={search}
+          aria-label="buscar comando"
+          placeholder="projetos, lab, tema..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && matches[0]) run(matches[0].action)
+          }}
+        />
+        <ul>
+          {matches.map((c) => (
+            <li key={c.label}>
+              <button onClick={() => run(c.action)}>
+                {c.label}
+                <ArrowUpRight size={17} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {!matches.length && <p>nenhum resultado.</p>}
+      </dialog>
     </div>
   )
 }
