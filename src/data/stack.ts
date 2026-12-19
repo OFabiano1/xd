@@ -12,7 +12,7 @@ export const stack: StackItem[] = [
   { name: 'Elixir', note: 'curiosidade séria de 2026' },
   { name: 'TypeScript', note: 'este site inteiro' },
   { name: 'JavaScript', note: 'o dia a dia antes do TS' },
-  { name: 'React', note: 'o front deste site e da farmascale' },
+  { name: 'React', note: 'o prism é feito nele' },
   { name: 'HTML', note: 'o que sobra quando o css não carrega' },
   { name: 'CSS', note: 'papel preto mora aqui' },
   { name: 'Git', note: 'commit com o número da versão na frente' },
