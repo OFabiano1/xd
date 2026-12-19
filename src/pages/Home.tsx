@@ -48,7 +48,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
     <section id={id} className="block" aria-labelledby={`${id}-t`}>
       <h2 id={`${id}-t`} className="block-title">
         {title}
-        <ArrowDownRight aria-hidden="true" size={24} />
       </h2>
       {children}
     </section>
@@ -70,49 +69,6 @@ function Out({
     </a>
   )
 }
-function ProjectArt({ name }: { name: string }) {
-  return (
-    <div className={`project-art art-${name.replace(/[^a-z]/g, '')}`} aria-hidden="true">
-      {name === 'prism' ? (
-        <div className="swatches">
-          {[950, 800, 600, 500, 300, 100].map((n) => (
-            <i key={n} style={{ background: `var(--prism-purple-${n})` }} />
-          ))}
-        </div>
-      ) : name === 'type' ? (
-        <div className="editor-art">
-          <span>sem título</span>
-          <b>
-            comece a escrever...<span className="caret">_</span>
-          </b>
-        </div>
-      ) : name === 'comet' ? (
-        <div className="code-art">
-          <span>~/comet</span>
-          <b>
-            download <span>↗</span>
-          </b>
-          <i />
-        </div>
-      ) : name === 'alt' ? (
-        <span className="art-logo">
-          [ alt<span>_</span> ]
-        </span>
-      ) : name === 'axolotl' ? (
-        <span className="art-code">
-          print(<b>"axolotl"</b>)
-        </span>
-      ) : (
-        <span className="art-code">
-          ~/files/
-          <br />
-          <b>└ organized</b>
-        </span>
-      )}
-    </div>
-  )
-}
-
 export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
@@ -215,13 +171,13 @@ export default function Home() {
       </header>
       <main id="main">
         <section className="intro" aria-labelledby="intro-title">
+          <div className="intro-label" aria-hidden="true">sobre</div>
           <div className="intro-copy">
             <span className="eyebrow">
-              <i /> dev e criador
+              dev e criador
             </span>
             <h1 id="intro-title">
-              oi, eu sou
-              <br />o <em>fabi.</em>
+              oi, eu sou o <em>fabi.</em>
             </h1>
             <p className="lead">
               faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
@@ -251,10 +207,6 @@ export default function Home() {
               height={540}
               fetchPriority="high"
             />
-            <figcaption>
-              <span>fabi, em tinta roxa.</span>
-              <span>✳</span>
-            </figcaption>
           </figure>
         </section>
         <Section id="projetos" title="projetos.">
@@ -262,15 +214,14 @@ export default function Home() {
             {featured.map((p) => (
               <article key={p.name} className="project">
                 <Out className="project-link" href={p.href}>
-                  <ProjectArt name={p.name} />
                   <div className="project-info">
-                    <span className="eyebrow">{kinds[p.name]}</span>
-                    <h3>
-                      {p.name}
-                      <ArrowUpRight aria-hidden="true" size={22} />
-                    </h3>
+                    <div className="project-title">
+                      <h3>{p.name}</h3>
+                      <span className="eyebrow">{kinds[p.name]}</span>
+                    </div>
                     <p>{p.description}</p>
                   </div>
+                  <ArrowUpRight aria-hidden="true" size={16} />
                 </Out>
               </article>
             ))}
