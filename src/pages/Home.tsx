@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -69,11 +69,74 @@ function Out({
     </a>
   )
 }
+function ProjectArt({ name }: { name: string }) {
+  return (
+    <div className={`project-art art-${name.replace(/[^a-z]/g, '')}`} aria-hidden="true">
+      {name === 'prism' ? (
+        <div className="swatches">
+          {[950, 800, 600, 500, 300, 100].map((n) => (
+            <i key={n} style={{ background: `var(--prism-purple-${n})` }} />
+          ))}
+        </div>
+      ) : name === 'type' ? (
+        <div className="editor-art">
+          <span>sem título</span>
+          <b>
+            comece a escrever...<span className="caret">_</span>
+          </b>
+        </div>
+      ) : name === 'comet' ? (
+        <div className="code-art">
+          <span>~/comet</span>
+          <b>
+            download <span>↗</span>
+          </b>
+          <i />
+        </div>
+      ) : name === 'alt' ? (
+        <span className="art-logo">
+          [ alt<span>_</span> ]
+        </span>
+      ) : name === 'axolotl' ? (
+        <span className="art-code">
+          print(<b>"axolotl"</b>)
+        </span>
+      ) : (
+        <span className="art-code">
+          ~/files/
+          <br />
+          <b>└ organized</b>
+        </span>
+      )}
+    </div>
+  )
+}
+
+function moveSceneLight(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const scene = event.currentTarget
+  const { left, top, width, height } = scene.getBoundingClientRect()
+  scene.style.setProperty('--light-x', `${((event.clientX - left) / width) * 100}%`)
+  scene.style.setProperty('--light-y', `${((event.clientY - top) / height) * 100}%`)
+}
+
+function resetSceneLight(event: PointerEvent<HTMLElement>) {
+  event.currentTarget.style.removeProperty('--light-x')
+  event.currentTarget.style.removeProperty('--light-y')
+}
+
+const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
+  .map((name) => projects.find((project) => project.name === name))
+  .filter((project): project is NonNullable<typeof project> => !!project)
+
 export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState('')
+  const [selectedProject, setSelectedProject] = useState(featured[0]?.name)
+  const activeProject = featured.find((project) => project.name === selectedProject)
   const palette = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const terminal = () => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))
@@ -126,9 +189,6 @@ export default function Home() {
       setCopied('não deu pra copiar. usa o link do email.')
     }
   }
-  const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
-    .map((name) => projects.find((p) => p.name === name))
-    .filter((p): p is NonNullable<typeof p> => !!p)
   return (
     <div className="page">
       <a className="skip-link" href="#main">
@@ -170,36 +230,13 @@ export default function Home() {
         </div>
       </header>
       <main id="main">
-        <section className="intro" aria-labelledby="intro-title">
-          <div className="intro-label" aria-hidden="true">sobre</div>
-          <div className="intro-copy">
-            <span className="eyebrow">
-              dev e criador
-            </span>
-            <h1 id="intro-title">
-              oi, eu sou o <em>fabi.</em>
-            </h1>
-            <p className="lead">
-              faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
-            </p>
-            <p>
-              tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
-              que acontece quando alguém clica onde não devia.
-            </p>
-            <p>
-              boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-              comunidade que eu fundei em 2020 e cuido até hoje.
-            </p>
-            <div className="hero-actions">
-              <a className="action action-primary" href="#projetos">
-                explorar projetos <ArrowDownRight size={18} />
-              </a>
-              <button className="action" onClick={terminal}>
-                <Terminal size={17} /> terminal
-              </button>
-            </div>
-          </div>
-          <figure className="portrait">
+        <section
+          className="intro scene"
+          aria-labelledby="intro-title"
+          onPointerMove={moveSceneLight}
+          onPointerLeave={resetSceneLight}
+        >
+          <div className="scene-image">
             <img
               src={`${import.meta.env.BASE_URL}assets/perfil.webp`}
               alt="retrato do fabi em tinta roxa"
@@ -207,25 +244,66 @@ export default function Home() {
               height={540}
               fetchPriority="high"
             />
-          </figure>
+          </div>
+          <div className="scene-light" aria-hidden="true" />
+          <div className="scene-copy">
+            <p className="scene-role">dev e criador</p>
+            <h1 id="intro-title">
+              oi, eu sou
+              <br />o <em>fabi.</em>
+            </h1>
+            <p className="lead">
+              faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
+            </p>
+            <p className="scene-community">
+              fundei o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out> em 2020 e cuido dele até hoje.
+            </p>
+            <div className="hero-actions">
+              <a className="action action-primary" href="#projetos">
+                ver projetos <ArrowDownRight aria-hidden="true" size={18} />
+              </a>
+              <button className="action" onClick={terminal}>
+                <Terminal aria-hidden="true" size={17} /> abrir terminal
+              </button>
+            </div>
+          </div>
         </section>
         <Section id="projetos" title="projetos.">
-          <div className="project-grid">
-            {featured.map((p) => (
-              <article key={p.name} className="project">
-                <Out className="project-link" href={p.href}>
-                  <div className="project-info">
-                    <div className="project-title">
-                      <h3>{p.name}</h3>
-                      <span className="eyebrow">{kinds[p.name]}</span>
-                    </div>
-                    <p>{p.description}</p>
+          {activeProject && (
+            <div className="project-browser">
+              <fieldset className="project-selector">
+                <legend className="sr-only">escolher projeto</legend>
+                {featured.map((project) => (
+                  <label key={project.name} className="project-choice">
+                    <input
+                      type="radio"
+                      name="portfolio-project"
+                      value={project.name}
+                      checked={selectedProject === project.name}
+                      onChange={() => setSelectedProject(project.name)}
+                    />
+                    <span>
+                      <b>{project.name}</b>
+                      <small>{kinds[project.name]}</small>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              <article className="project-stage" key={activeProject.name}>
+                <ProjectArt name={activeProject.name} />
+                <div className="project-details">
+                  <div>
+                    <h3>{activeProject.name}</h3>
+                    <p>{activeProject.description}</p>
                   </div>
-                  <ArrowUpRight aria-hidden="true" size={16} />
-                </Out>
+                  <Out className="project-repo" href={activeProject.href}>
+                    código de {activeProject.name}
+                    <ArrowUpRight aria-hidden="true" size={17} />
+                  </Out>
+                </div>
               </article>
-            ))}
-          </div>
+            </div>
+          )}
           <a className="lab-link" href="#lab">
             <FlaskConical size={22} />
             <span>
