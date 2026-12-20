@@ -38,7 +38,6 @@ const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="block slam" aria-labelledby={`${id}-t`}>
-      <Paint />
       <h2 id={`${id}-t`} className="block-title">
         <span>{title}</span>
         <svg className="swoosh" viewBox="0 0 300 24" aria-hidden="true" preserveAspectRatio="none">
@@ -108,6 +107,7 @@ export default function Home() {
 
   return (
     <div className="page">
+      <Paint />
       <a className="skip-link" href="#main">
         pular para o conteúdo
       </a>
@@ -149,7 +149,6 @@ export default function Home() {
 
       <main id="main">
         <section className="intro" aria-labelledby="intro-title">
-          <Paint free />
           <h1 id="intro-title" className="intro-name">
             fabi
           </h1>
@@ -168,8 +167,7 @@ export default function Home() {
               height={540}
               fetchPriority="high"
             />
-            <i className="tape tape-a" aria-hidden="true" />
-            <i className="tape tape-b" aria-hidden="true" />
+            <i className="tape" aria-hidden="true" />
           </figure>
           <div className="intro-note">
             <p className="intro-lead">
@@ -180,14 +178,11 @@ export default function Home() {
               fundei em 2020 e cuido até hoje.
             </p>
           </div>
-          <span className="sticker sticker-online" aria-hidden="true">
-            tá online
-          </span>
           <button className="sticker sticker-term mono" onClick={terminal}>
             ctrl + ` → terminal
           </button>
           <p className="intro-hint mono" aria-hidden="true">
-            arrasta o mouse no muro · S liga o spray
+            arrasta o mouse em qualquer lugar do muro · S liga o spray
           </p>
         </section>
 
@@ -228,11 +223,7 @@ export default function Home() {
                   {e.role} · {e.period}
                 </p>
                 <p className="stencil-desc">{e.description}</p>
-                <ul className="mini-tags mono" aria-label="tecnologias">
-                  {e.tech.map((t) => (
-                    <li key={t}>{t.toLowerCase()}</li>
-                  ))}
-                </ul>
+                <p className="stencil-tech mono">{e.tech.join(' · ').toLowerCase()}</p>
                 {e.status === 'paused' && (
                   <span className="stamp mono" aria-hidden="true">
                     fechou
@@ -266,9 +257,9 @@ export default function Home() {
         )}
 
         <Section id="stack" title="o que eu uso.">
-          <ul className="slaps">
+          <ul className="uses">
             {stack.map((s) => (
-              <li key={s.name} className="slap">
+              <li key={s.name}>
                 <b>{s.name.toLowerCase()}</b>
                 <span>{s.note}</span>
               </li>

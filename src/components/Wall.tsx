@@ -5,20 +5,52 @@ import type { SprayColor } from '../lib/spray.ts'
 import { play, sprayStart, sprayStop } from '../lib/sounds.ts'
 
 const STICKERS = ['fabi.xd', 'axolotl br', 'tá online', '★', 'ctrl + `', 'de pé no muro', 'f.']
-const SKIP = 'a, button, input, textarea, label, p, li'
+const SKIP = 'a, label, p, li, h3, img'
 
 function cssVar(el: Element, name: string) {
   return getComputedStyle(el).getPropertyValue(name).trim()
 }
 
+const RADIUS = 24
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function spray(ctx: CanvasRenderingContext2D, x: number, y: number) {
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 70; i++) {
     const a = Math.random() * Math.PI * 2
-    const d = Math.random() ** 1.7 * 16
-    ctx.globalAlpha = 0.3 + Math.random() * 0.55
-    ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 1.8, 1.8)
+    const d = Math.random() ** 2 * RADIUS
+    ctx.globalAlpha = 0.35 + Math.random() * 0.6
+    ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.2, 2.2)
   }
   ctx.globalAlpha = 1
+}
+
+// tinta escorrendo: uma linha que desce devagar e termina numa gotinha
+function drip(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
+  const w = 2.5 + Math.random() * 2.5
+  let left = 25 + Math.random() * 90
+  let cy = y
+  const end = () => {
+    ctx.beginPath()
+    ctx.arc(x, cy, w * 0.85, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.fillStyle = color
+  if (calm()) {
+    ctx.fillRect(x - w / 2, y, w, left)
+    cy += left
+    end()
+    return
+  }
+  const step = () => {
+    const d = Math.min(left, 1.4)
+    ctx.fillStyle = color
+    ctx.fillRect(x - w / 2, cy, w, d + 0.5)
+    cy += d
+    left -= d
+    if (left > 0) requestAnimationFrame(step)
+    else end()
+  }
+  requestAnimationFrame(step)
 }
 
 function sticker(ctx: CanvasRenderingContext2D, el: Element, x: number, y: number) {
@@ -57,8 +89,8 @@ function sticker(ctx: CanvasRenderingContext2D, el: Element, x: number, y: numbe
   ctx.restore()
 }
 
-/** Camada de tinta de uma seção. O pai precisa de position: relative. */
-export function Paint({ free = false }: { free?: boolean }) {
+/** Camada de tinta do site inteiro. O pai precisa de position: relative. */
+export function Paint() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -69,6 +101,7 @@ export function Paint({ free = false }: { free?: boolean }) {
 
     const fit = () => {
       // redimensionar limpa a tinta; a pintura não é salva mesmo
+      // shortcut: um canvas do tamanho da página; se a página passar de ~16M px (limite do safari), partir em pedaços
       if (cv.width !== host.clientWidth || cv.height !== host.clientHeight) {
         cv.width = host.clientWidth
         cv.height = host.clientHeight
@@ -79,6 +112,8 @@ export function Paint({ free = false }: { free?: boolean }) {
     fit()
 
     let last: { x: number; y: number } | null = null
+    let color = ''
+    let still = 0
     const point = (e: PointerEvent) => {
       const r = cv.getBoundingClientRect()
       return { x: e.clientX - r.left, y: e.clientY - r.top }
@@ -86,9 +121,10 @@ export function Paint({ free = false }: { free?: boolean }) {
     const down = (e: PointerEvent) => {
       const s = getSpray()
       const target = e.target as Element
-      const freeMouse = free && e.pointerType === 'mouse' && e.button === 0 && !target.closest(SKIP)
+      if (target.closest('button, input, textarea, .top, .spray-tools')) return
+      // sem o modo spray, só o mouse pinta (no toque a rolagem fica livre) e nunca começando em texto ou link
+      const freeMouse = e.pointerType === 'mouse' && e.button === 0 && !target.closest(SKIP)
       if (!s.on && !freeMouse) return
-      if (target.closest('.spray-tools')) return
       e.preventDefault()
       const p = point(e)
       if (s.on && s.tool === 'sticker') {
@@ -96,8 +132,10 @@ export function Paint({ free = false }: { free?: boolean }) {
         play('can')
         return
       }
-      ctx.fillStyle = cssVar(host, sprayVars[s.on ? s.color : 'roxo'])
+      color = cssVar(host, sprayVars[s.on ? s.color : 'roxo'])
+      ctx.fillStyle = color
       last = p
+      still = 0
       spray(ctx, p.x, p.y)
       sprayStart()
       host.setPointerCapture(e.pointerId)
@@ -107,19 +145,27 @@ export function Paint({ free = false }: { free?: boolean }) {
       const p = point(e)
       const dist = Math.hypot(p.x - last.x, p.y - last.y)
       const steps = Math.max(1, Math.ceil(dist / 5))
+      ctx.fillStyle = color
       for (let i = 1; i <= steps; i++) {
         spray(ctx, last.x + ((p.x - last.x) * i) / steps, last.y + ((p.y - last.y) * i) / steps)
+      }
+      // segurou quase parado: acumula tinta e escorre
+      still = dist < 4 ? still + 1 : 0
+      if (still > 8) {
+        drip(ctx, p.x + (Math.random() - 0.5) * RADIUS, p.y + RADIUS * 0.4, color)
+        still = 0
       }
       last = p
     }
     const up = () => {
       if (!last) return
+      if (Math.random() < 0.4) drip(ctx, last.x + (Math.random() - 0.5) * RADIUS, last.y + RADIUS * 0.4, color)
       last = null
       sprayStop()
     }
     // no modo spray, clicar no muro pinta em vez de abrir link
     const click = (e: MouseEvent) => {
-      if (getSpray().on) e.preventDefault()
+      if (getSpray().on && !(e.target as Element).closest('button, .top')) e.preventDefault()
     }
     const clear = () => ctx.clearRect(0, 0, cv.width, cv.height)
 
@@ -139,7 +185,7 @@ export function Paint({ free = false }: { free?: boolean }) {
       window.removeEventListener('fabi:spray:clear', clear)
       sprayStop()
     }
-  }, [free])
+  }, [])
 
   return <canvas ref={ref} className="paint" aria-hidden="true" />
 }
