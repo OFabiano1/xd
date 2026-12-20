@@ -15,7 +15,7 @@ export default function TerminalSecret() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal · papel preto v6' },
+    { kind: 'sys', text: 'fabi.xd terminal v7' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -60,7 +60,7 @@ export default function TerminalSecret() {
 
   const run = (raw: string) => {
     const cmd = raw.trim().toLowerCase()
-    print('in', `fabi@papelpreto:~$ ${cmd}`)
+    print('in', `fabi@xd:~$ ${cmd}`)
     if (!cmd) return
     setHistory((h) => [...h, cmd])
 
@@ -233,7 +233,7 @@ export default function TerminalSecret() {
         </div>
 
         <div className="terminal-input-row">
-          <span className="terminal-prompt mono">fabi@papelpreto:~$</span>
+          <span className="terminal-prompt mono">fabi@xd:~$</span>
           <input
             ref={inputRef}
             className="terminal-input mono"

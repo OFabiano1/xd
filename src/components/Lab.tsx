@@ -51,7 +51,7 @@ export default function Lab() {
   return (
     <dialog ref={dialog} className="lab" aria-label="lab do fabi.xd" onCancel={closeLab}>
       <header className="lab-head">
-        <span className="lab-tag mono">lab::00 · papel preto</span>
+        <span className="lab-tag mono">lab::00</span>
 
         <nav className="lab-tabs" aria-label="Brinquedos do lab">
           {tabs.map((t) => (

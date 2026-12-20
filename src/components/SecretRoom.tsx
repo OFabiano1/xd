@@ -39,15 +39,15 @@ export default function SecretRoom() {
       <button
         className="room-dot"
         data-cursor
-        aria-label="papel preto, a sala secreta"
-        title="papel preto"
+        aria-label="sala secreta"
+        title="sala secreta"
         onClick={() => setOpen(true)}
       />
       {open && (
         <dialog
           ref={dialog}
           className="room"
-          aria-label="sala secreta papel preto"
+          aria-label="sala secreta"
           onCancel={() => setOpen(false)}
         >
           <div className="room-backdrop" aria-hidden="true">
@@ -70,7 +70,7 @@ export default function SecretRoom() {
             {playing ? (
               <iframe
                 className="room-player"
-                title="rádio lofi da sala papel preto"
+                title="rádio lofi da sala secreta"
                 src={`https://www.youtube.com/embed/${LOFI_STREAM_ID}?rel=0`}
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
