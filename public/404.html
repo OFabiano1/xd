@@ -3,119 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050208" />
+    <meta name="theme-color" content="#120d18" />
     <link rel="icon" type="image/svg+xml" href="/xd/favicon.svg" />
     <title>404 · fabi.xd</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <style>
+      /* standalone: não carrega o variables.css, então a paleta do muro se repete aqui */
       :root {
         color-scheme: dark;
-        --accent: #9645f4;
-        --accent-2: #c26bff;
-        --ink: #ececf6;
-        --muted: #9a94b5;
-        --graffiti: url("/xd/assets/graffiti.png");
+        --wall: #120d18;
+        --text: #f0f0f4;
+        --muted: #b9b0c6;
+        --spray: #8f00ff;
+        --ink: #000000;
+        --paper: #ffffff;
+        --paper-text: #0b0b10;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { height: 100%; }
+      html, body { min-height: 100%; }
       body {
-        font-family: "JetBrains Mono", monospace;
-        background: #050208;
-        color: var(--ink);
-        overflow: hidden;
-      }
-      .art {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-      }
-      .art::before {
-        content: "";
-        position: absolute;
-        inset: -20%;
-        background: var(--graffiti) right bottom / 70% auto no-repeat;
-        opacity: 0.18;
-        mix-blend-mode: screen;
-      }
-      .veil {
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(72% 60% at 42% 44%, transparent 20%, #050208 86%);
-      }
-      .stage {
-        position: relative;
-        height: 100%;
+        min-height: 100vh;
         display: grid;
         place-content: center;
-        gap: 22px;
-        text-align: left;
-        padding: 0 24px;
+        padding: 24px;
+        overflow-x: hidden;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--text);
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='1' fill='white' fill-opacity='.07'/%3E%3C/svg%3E"),
+          var(--wall);
       }
-      .tag {
-        font-size: 0.72rem;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
+      main { position: relative; display: grid; gap: 28px; max-width: 640px; }
+      .tag { font-size: 0.8rem; color: var(--muted); }
+      .big { position: relative; }
       h1 {
         font-family: "Inter", sans-serif;
         font-weight: 900;
-        font-size: clamp(4rem, 16vw, 11rem);
-        line-height: 0.9;
-        letter-spacing: -0.03em;
-        text-shadow: 0 0 90px rgba(150, 69, 244, 0.5);
+        font-size: clamp(7rem, 30vw, 15rem);
+        line-height: 0.8;
+        letter-spacing: -0.06em;
+        color: var(--paper);
+        -webkit-text-stroke: 6px var(--ink);
+        paint-order: stroke fill;
+        transform: rotate(-4deg);
+        filter: drop-shadow(10px 10px 0 var(--ink));
       }
-      h1 em {
-        font-style: normal;
-        color: var(--accent-2);
+      svg {
+        position: absolute;
+        left: 4%;
+        top: 8%;
+        width: 92%;
+        fill: none;
+        stroke: var(--spray);
+        stroke-width: 18;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: none;
       }
+      svg path { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 1s 0.2s ease forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
       p {
         max-width: 42ch;
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.7;
+        padding: 14px 18px;
+        background: var(--paper);
+        color: var(--paper-text);
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        line-height: 1.4;
+        box-shadow: 8px 8px 0 var(--ink);
+        transform: rotate(1.5deg);
       }
-      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
       a.btn {
         display: inline-flex;
-        padding: 13px 24px;
-        border-radius: 999px;
+        padding: 10px 18px;
+        font-weight: 700;
         text-decoration: none;
-        font-size: 0.8rem;
-        letter-spacing: 0.1em;
-        color: #170224;
-        background: var(--accent);
-        box-shadow: 0 0 40px -6px rgba(150, 69, 244, 0.6);
-        transition: transform 0.2s ease, background 0.2s ease;
+        color: var(--paper);
+        background: var(--spray);
+        border: 3px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+        transform: rotate(-3deg);
       }
-      a.btn:hover { background: var(--accent-2); transform: translateY(-2px); }
-      a.ghost {
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.76rem;
-      }
-      a.ghost:hover { color: var(--accent); }
-      .whisper {
-        font-size: 0.68rem;
-        letter-spacing: 0.16em;
-        color: rgba(154, 148, 181, 0.55);
-      }
-      @media (max-width: 640px) {
-        .art::before { background-size: 120% auto; opacity: 0.12; }
+      a.btn:hover { transform: rotate(0); }
+      a.ghost { color: var(--muted); }
+      a.ghost:hover { color: var(--text); }
+      a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+      .whisper { font-size: 0.72rem; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) {
+        svg path { animation: none; stroke-dashoffset: 0; }
       }
     </style>
   </head>
   <body>
-    <div class="art" aria-hidden="true"></div>
-    <div class="veil" aria-hidden="true"></div>
-
-    <main class="stage">
-      <span class="tag">erro::404 · papel preto</span>
-      <h1>4<em>0</em>4</h1>
-      <p>essa página não existe, ou se perdeu no papel preto. em 12 segundos você volta pro site.</p>
+    <main>
+      <span class="tag">erro::404</span>
+      <div class="big">
+        <h1>404</h1>
+        <svg viewBox="0 0 520 260" aria-hidden="true">
+          <path d="M40 200 C 80 60, 140 40, 120 150 S 200 230, 230 120 C 250 50, 300 60, 280 170 C 270 220, 340 210, 360 120 C 380 60, 420 80, 400 160 C 390 200, 450 190, 500 60" />
+        </svg>
+      </div>
+      <p>essa página não existe, ou se perdeu no muro. em 12 segundos você volta pro site.</p>
       <div class="row">
         <a class="btn" href="/xd/">voltar pro site</a>
         <a class="ghost" href="/xd/#lab">lab &rarr;</a>
@@ -125,7 +117,7 @@
 
     <script>
       setTimeout(function () {
-        if (!document.hidden || true) window.location.replace("/xd/")
+        window.location.replace("/xd/")
       }, 12000)
     </script>
   </body>
