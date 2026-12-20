@@ -38,6 +38,9 @@ const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="block slam" aria-labelledby={`${id}-t`}>
+      <p className="block-path mono" aria-hidden="true">
+        ~/{id}
+      </p>
       <h2 id={`${id}-t`} className="block-title">
         <span>{title}</span>
         <svg className="swoosh" viewBox="0 0 300 24" aria-hidden="true" preserveAspectRatio="none">
@@ -149,12 +152,14 @@ export default function Home() {
 
       <main id="main">
         <section className="intro" aria-labelledby="intro-title">
+          <p className="intro-prompt mono" aria-hidden="true">
+            <span>fabi@xd:~$</span> whoami
+          </p>
           <h1 id="intro-title" className="intro-name">
             fabi
           </h1>
           <svg className="intro-tag" viewBox="0 0 520 260" aria-hidden="true">
             <path
-             
               d="M40 200 C 80 60, 140 40, 120 150 S 200 230, 230 120 C 250 50, 300 60, 280 170 C 270 220, 340 210, 360 120 C 380 60, 420 80, 400 160 C 390 200, 450 190, 500 60"
             />
             <path className="thin" d="M60 230 L 470 210" />
@@ -167,7 +172,6 @@ export default function Home() {
               height={540}
               fetchPriority="high"
             />
-            <i className="tape" aria-hidden="true" />
           </figure>
           <div className="intro-note">
             <p className="intro-lead">
@@ -178,32 +182,35 @@ export default function Home() {
               fundei em 2020 e cuido até hoje.
             </p>
           </div>
-          <button className="sticker sticker-term mono" onClick={terminal}>
-            ctrl + ` → terminal
-          </button>
-          <p className="intro-hint mono" aria-hidden="true">
-            arrasta o mouse em qualquer lugar do muro · S liga o spray
+          <p className="intro-keys mono">
+            <button onClick={terminal}>
+              <kbd>ctrl + `</kbd> terminal
+            </button>
+            <span>
+              <kbd>S</kbd> spray
+            </span>
+            <span className="intro-mouse">arrasta o mouse pra pintar o muro</span>
           </p>
         </section>
 
         <Section id="projetos" title="projetos.">
-          <ul className="posters">
+          <ul className="repos">
             {featured.map((p) => (
-              <li key={p.name} className="poster">
+              <li key={p.name}>
                 <Out href={p.href}>
-                  <span className="poster-kind mono">{kinds[p.name]}</span>
-                  <b className="poster-name">{p.name}</b>
-                  <span className="poster-desc">{p.description}</span>
-                  <ArrowUpRight className="poster-arrow" aria-hidden="true" size={22} />
+                  <b className="repo-name">{p.name}</b>
+                  <span className="repo-desc">{p.description}</span>
+                  <span className="repo-kind mono">{kinds[p.name]}</span>
+                  <ArrowUpRight className="repo-arrow" aria-hidden="true" size={20} />
                 </Out>
               </li>
             ))}
-            <li className="poster poster-lab">
+            <li className="repo-lab">
               <a href="#lab">
-                <span className="poster-kind mono">lab</span>
-                <b className="poster-name">entrar no lab</b>
-                <span className="poster-desc">partículas, pong e objeto 3d.</span>
-                <ArrowUpRight className="poster-arrow" aria-hidden="true" size={22} />
+                <b className="repo-name">lab</b>
+                <span className="repo-desc">partículas, pong e objeto 3d.</span>
+                <span className="repo-kind mono">#lab</span>
+                <ArrowUpRight className="repo-arrow" aria-hidden="true" size={20} />
               </a>
             </li>
           </ul>
@@ -219,7 +226,7 @@ export default function Home() {
                 <h3 className="stencil-name">
                   {e.href ? <Out href={e.href}>{e.company.toLowerCase()} ↗</Out> : e.company.toLowerCase()}
                 </h3>
-                <p className="stencil-tape mono">
+                <p className="stencil-meta mono">
                   {e.role} · {e.period}
                 </p>
                 <p className="stencil-desc">{e.description}</p>

@@ -111,21 +111,19 @@ body.spraying .page {
   place-items: center;
   width: 40px;
   height: 40px;
-  background: var(--paper);
-  color: var(--paper-text);
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  color: var(--wall-text);
+  border: 2px solid currentColor;
+  transition: color 120ms ease, background 120ms ease;
 }
 
 .top-ctl button:hover,
 .email button:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--spray-text);
 }
 
 .top-ctl button[aria-pressed='true'] {
   background: var(--spray);
+  border-color: var(--spray);
   color: var(--paper);
 }
 
@@ -135,12 +133,25 @@ body.spraying .page {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   grid-template-areas:
+    'prompt pic'
     'name pic'
-    'note pic';
+    'note pic'
+    'keys pic';
   align-items: start;
-  gap: 32px 40px;
+  align-content: start;
+  gap: 28px 40px;
   min-height: min(860px, max(560px, 86svh));
   padding-block: 40px 110px;
+}
+
+.intro-prompt {
+  grid-area: prompt;
+  font-size: 14px;
+  color: var(--wall-muted);
+}
+
+.intro-prompt span {
+  color: var(--spray-text);
 }
 
 .intro-name {
@@ -161,7 +172,7 @@ body.spraying .page {
 .intro-tag {
   position: absolute;
   z-index: 3;
-  top: 30px;
+  top: 84px;
   left: 9%;
   width: min(50%, 620px);
   pointer-events: none;
@@ -193,9 +204,9 @@ body.spraying .page {
 .intro-pic {
   grid-area: pic;
   justify-self: end;
-  width: min(100%, 390px);
-  margin-top: 40px;
-  transform: rotate(5deg);
+  width: min(100%, 360px);
+  margin-top: 56px;
+  transform: rotate(4deg);
 }
 
 .intro-pic img {
@@ -207,31 +218,18 @@ body.spraying .page {
   box-shadow: 12px 12px 0 var(--ink);
 }
 
-.tape {
-  position: absolute;
-  top: -14px;
-  left: 30%;
-  width: 110px;
-  height: 28px;
-  background: var(--tape);
-  transform: rotate(-8deg);
-}
-
 .intro-note {
   grid-area: note;
-  max-width: 34rem;
-  padding: 18px 22px;
-  background: var(--paper);
-  color: var(--paper-text);
-  box-shadow: var(--hard);
-  transform: rotate(1.5deg);
+  max-width: 36rem;
+  color: var(--wall-muted);
 }
 
 .intro-lead {
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: clamp(21px, 2.3vw, 28px);
   font-weight: 800;
   line-height: 1.2;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  color: var(--wall-text);
 }
 
 .intro-note a,
@@ -243,45 +241,33 @@ body.spraying .page {
 }
 
 .intro-note a {
-  color: var(--prism-purple-600);
+  color: var(--spray-text);
 }
 
-.sticker {
-  position: absolute;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  border: 3px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-}
-
-.sticker-term {
-  right: 22%;
-  bottom: 40px;
-  padding: 6px 14px;
-  background: var(--paper);
-  color: var(--paper-text);
-  font-size: 15px;
-  transform: rotate(-6deg);
-  transition: transform 120ms ease;
-}
-
-.sticker-term:hover {
-  transform: rotate(-2deg) scale(1.04);
-}
-
-.intro-hint {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  bottom: 24px;
-  font-size: 12px;
+.intro-keys {
+  grid-area: keys;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: 13px;
   color: var(--wall-muted);
 }
 
+.intro-keys button:hover {
+  color: var(--spray-text);
+}
+
+kbd {
+  margin-right: 6px;
+  padding: 2px 7px;
+  font: inherit;
+  color: var(--wall-text);
+  border: 2px solid currentColor;
+}
+
 @media (pointer: coarse) {
-  .intro-hint {
+  .intro-mouse {
     display: none;
   }
 }
@@ -290,6 +276,12 @@ body.spraying .page {
 .block {
   position: relative;
   padding-top: clamp(72px, 11vw, 140px);
+}
+
+.block-path {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--spray-text);
 }
 
 .block-title {
@@ -382,75 +374,50 @@ body.spraying .page {
   color: var(--spray-text);
 }
 
-/* projetos: cartazes colados */
-.posters {
+/* projetos: lista seca, cara de repositório */
+.repos {
   list-style: none;
+  border-bottom: 2px solid var(--wall-text);
+}
+
+.repos a {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 36px 30px;
+  grid-template-columns: minmax(140px, 0.7fr) minmax(0, 1.6fr) minmax(0, 0.9fr) 20px;
+  align-items: baseline;
+  gap: 8px 28px;
+  padding-block: 20px;
+  border-top: 2px solid var(--wall-text);
 }
 
-.poster {
-  --r: -1.5deg;
-}
-
-.poster:nth-child(even) {
-  --r: 1.2deg;
-}
-
-.poster:nth-child(3n) {
-  --r: -0.6deg;
-}
-
-.poster > a {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  height: 100%;
-  padding: 24px 22px 26px;
-  background: var(--paper);
-  color: var(--paper-text);
-  box-shadow: var(--hard);
-  transform: rotate(var(--r));
-  transition: transform 150ms ease, box-shadow 150ms ease;
-}
-
-.poster > a:hover,
-.poster > a:focus-visible {
-  transform: translate(-3px, -3px);
-  box-shadow: 13px 13px 0 var(--ink);
-}
-
-.poster-kind {
-  font-size: 12px;
-  color: color-mix(in srgb, var(--paper-text) 72%, var(--paper));
-}
-
-.poster-name {
-  font-size: clamp(30px, 3vw, 40px);
+.repo-name {
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.03em;
+  transition: color 120ms ease;
 }
 
-.poster-desc {
-  font-size: 15px;
+.repo-desc {
+  color: var(--wall-muted);
 }
 
-.poster-arrow {
-  position: absolute;
-  top: 18px;
-  right: 16px;
+.repo-kind {
+  font-size: 13px;
+  color: var(--wall-muted);
 }
 
-.poster-lab > a {
-  background: var(--spray);
-  color: var(--paper);
+.repo-arrow {
+  transition: transform 120ms ease;
 }
 
-.poster-lab .poster-kind {
-  color: var(--paper);
+.repos a:hover .repo-name,
+.repos a:focus-visible .repo-name,
+.repo-lab .repo-name {
+  color: var(--spray-text);
+}
+
+.repos a:hover .repo-arrow {
+  transform: translate(3px, -3px);
 }
 
 /* trabalho: estêncil */
@@ -476,18 +443,10 @@ body.spraying .page {
   color: var(--spray-text);
 }
 
-.stencil-tape {
-  display: inline-block;
+.stencil-meta {
   margin-bottom: 14px;
-  padding: 4px 12px;
-  background: var(--ink);
-  color: var(--paper);
   font-size: 13px;
-  transform: rotate(-1deg);
-}
-
-[data-theme='dark'] .stencil-tape {
-  outline: 2px solid var(--wall-muted);
+  color: var(--spray-text);
 }
 
 .stencil-desc {
@@ -750,9 +709,11 @@ body.spraying .page {
   .intro {
     grid-template-columns: 1fr;
     grid-template-areas:
+      'prompt'
       'name'
       'pic'
-      'note';
+      'note'
+      'keys';
     min-height: 0;
     gap: 28px;
     padding-block: 28px 32px;
@@ -762,8 +723,22 @@ body.spraying .page {
     font-size: 36vw;
   }
 
+  .repos a {
+    grid-template-columns: minmax(0, 1fr) 20px;
+  }
+
+  .repo-desc,
+  .repo-kind {
+    grid-column: 1;
+  }
+
+  .repo-arrow {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
   .intro-tag {
-    top: 24px;
+    top: 64px;
     left: 4%;
     width: 86%;
   }
@@ -772,16 +747,6 @@ body.spraying .page {
     width: 64%;
     margin-top: 0;
   }
-
-  .sticker {
-    position: relative;
-  }
-
-  .sticker-term {
-    right: auto;
-    bottom: auto;
-    justify-self: start;
-  }
 }
 
 @media (max-width: 420px) {
@@ -789,12 +754,7 @@ body.spraying .page {
     display: none;
   }
 
-  .stencil-tech {
-  font-size: 13px;
-  color: var(--wall-muted);
-}
-
-.stamp {
+  .stamp {
     top: -18px;
     right: 0;
     font-size: 18px;
