@@ -199,9 +199,9 @@ export default function Home() {
         </div>
       </header>
       <main id="main">
-        <Window id="sobre" title="sobre." className="win-sobre">
+        <Window id="sobre" title="sobre." className="win-sobre" labelledBy="sobre-t">
           <p className="role">dev e criador</p>
-          <h1>
+          <h1 id="sobre-t">
             oi, eu sou
             <br />o <em>fabi.</em>
           </h1>

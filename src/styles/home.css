@@ -1,4 +1,10 @@
 /* home em janelas sobre o céu: cores da janela em --fx-, roxos do Prism */
+
+/* âncoras e o link de pular param abaixo do topo fixo */
+html {
+  scroll-padding-top: 88px;
+}
+
 .page {
   --fx-ink: #d7adff;
   --fx-paper: #1a0030;
@@ -99,7 +105,7 @@
   justify-content: center;
   gap: 4px;
   min-width: 44px;
-  min-height: 40px;
+  min-height: 44px;
   color: var(--fx-ink);
 }
 
@@ -128,7 +134,6 @@
   background: var(--fx-paper);
   box-shadow: 6px 6px 0 var(--fx-ink);
   border-radius: 0;
-  scroll-margin-top: 64px;
   min-width: 0;
 }
 
@@ -142,7 +147,7 @@
   background-clip: content-box;
 }
 
-.win-bar h2 {
+.win-bar :is(h2, .win-title) {
   margin-left: 10px;
   padding: 0 8px;
   background: var(--fx-paper);
@@ -228,10 +233,6 @@
 .page .action-primary:hover {
   background: var(--fx-ink);
   color: var(--fx-paper);
-}
-
-.page .action-primary:hover {
-  box-shadow: 3px 3px 0 var(--fx-pink);
 }
 
 /* projetos */
@@ -689,7 +690,6 @@
   color: var(--fx-ink);
   padding: 20px;
   box-shadow: 6px 6px 0 var(--fx-ink);
-  font-family: inherit;
 }
 .palette::backdrop {
   background: #000a;
@@ -762,6 +762,10 @@
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
   .page,
   .top {
     width: calc(100% - 32px);

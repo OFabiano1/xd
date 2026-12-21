@@ -6,9 +6,9 @@
   padding: 0;
 }
 
+/* o scroll-padding-top mora no home.css, junto da altura do topo fixo */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
 }
 
 html,
