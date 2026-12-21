@@ -60,7 +60,12 @@ export function ditherLevel(v: number, x: number, y: number, levels: number): nu
   return Math.min(levels - 1, level)
 }
 
-// preenche RGBA w*h*4; gradiente vertical deixa o topo vazio e a base densa
+const GRADIENT = 0.45
+const CONTRAST = 2.4
+const OFFSET = -0.03
+
+// preenche RGBA w*h*4; gradiente vertical deixa o topo vazio e a base densa.
+// zoom: quantas células de 4 px CSS cabem numa célula do buffer (nuvem mantém o tamanho na tela)
 export function renderSky(
   out: Uint8ClampedArray,
   w: number,
@@ -68,15 +73,19 @@ export function renderSky(
   t: number,
   palette: readonly RGB[],
   seed: number,
+  zoom = 1,
 ): void {
-  const scale = 0.035
+  // escala maior em y que em x: nuvem esticada na horizontal, em faixas
+  const sx = 0.014 * zoom
+  const sy = 0.05 * zoom
+  const levels = palette.length
   for (let y = 0; y < h; y++) {
-    const gradient = h > 1 ? (y / (h - 1)) * 0.9 : 0
+    const gradient = h > 1 ? (y / (h - 1)) * GRADIENT : 0
     for (let x = 0; x < w; x++) {
       // o fbm fica perto de 0.5: estica o contraste pra sobrar céu limpo no topo
-      const cloud = (cloudField(x * scale, y * scale, t, seed) - 0.5) * 3.1 - 0.1
+      const cloud = (cloudField(x * sx, y * sy, t, seed) - 0.5) * CONTRAST + OFFSET
       const v = Math.min(1, Math.max(0, cloud + gradient))
-      const [r, g, b] = palette[ditherLevel(v, x, y, palette.length)]
+      const [r, g, b] = palette[ditherLevel(v, x, y, levels)]
       const i = (y * w + x) * 4
       out[i] = r
       out[i + 1] = g
