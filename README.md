@@ -4,18 +4,18 @@
 
 # fabi.xd
 
-Meu site pessoal. É uma página só, feita de janelas retrô sobre um céu pontilhado: quem eu sou, onde trabalho, o que ando fazendo,
-o que eu uso e o que tô ouvindo.
+Meu site pessoal. É uma página só, feita de janelas retrô sobre um céu pontilhado: quem eu sou,
+onde trabalho, o que ando fazendo, o que eu uso e o que tô ouvindo.
 
 Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: apresentação, trabalho e projetos em uma coluna de texto" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: janelas retrô com barra listrada sobre um céu roxo pontilhado" width="72%">
   </picture>
   &nbsp;
-  <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
+  <img src=".github/readme/site-celular.png" alt="a home no celular: as janelas uma embaixo da outra, no tema escuro" width="22%">
 </p>
 
 <p align="center"><sub>o print muda junto com o tema do seu GitHub (escuro ou claro).</sub></p>
@@ -55,7 +55,7 @@ npm install
 npm run dev       # localhost:5173/xd/
 npm run build     # tsc --noEmit && vite build
 npm run preview
-npm test           # testes do céu (node --test)
+npm test          # testes do céu (node --test)
 ```
 
 Se o caminho da pasta tiver `#` (tipo `#Projetos`), o Vite quebra. Aí é só copiar o projeto
