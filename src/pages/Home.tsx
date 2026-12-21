@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PointerEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -13,6 +13,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react'
+import Window from '../components/Window.tsx'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
@@ -27,6 +28,7 @@ const spotify = spotifyJson as SpotifyData
 // só mostra o "ouvindo" com dado de verdade; o mock local não vira conteúdo
 const hasTracks = !spotify.isMocked && spotify.tracks.length > 0
 const navigation = [
+  ['sobre', 'sobre'],
   ['projetos', 'projetos'],
   ['trabalho', 'trabalho'],
   ['stack', 'o que eu uso'],
@@ -43,16 +45,6 @@ const kinds: Record<string, string> = {
   'f.r.i.d.a.y.': 'automação / arquivos',
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} className="block" aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`} className="block-title">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
-}
 function Out({
   href,
   children,
@@ -110,20 +102,6 @@ function ProjectArt({ name }: { name: string }) {
       )}
     </div>
   )
-}
-
-function moveSceneLight(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-  const scene = event.currentTarget
-  const { left, top, width, height } = scene.getBoundingClientRect()
-  scene.style.setProperty('--light-x', `${((event.clientX - left) / width) * 100}%`)
-  scene.style.setProperty('--light-y', `${((event.clientY - top) / height) * 100}%`)
-}
-
-function resetSceneLight(event: PointerEvent<HTMLElement>) {
-  event.currentTarget.style.removeProperty('--light-x')
-  event.currentTarget.style.removeProperty('--light-y')
 }
 
 const featured = ['prism', 'type', 'alt', 'comet', 'axolotl', 'f.r.i.d.a.y.']
@@ -198,15 +176,6 @@ export default function Home() {
         <a href="#" className="top-name">
           fabi<span>.xd</span>
         </a>
-        <nav className="top-nav" aria-label="navegação principal">
-          {navigation
-            .filter(([id]) => ['projetos', 'trabalho', 'contato', 'lab'].includes(id))
-            .map(([id, label]) => (
-              <a key={id} href={`#${id}`}>
-                {label}
-              </a>
-            ))}
-        </nav>
         <div className="top-ctl">
           <button onClick={openPalette} aria-label="buscar e navegar (Ctrl + K)" title="Ctrl + K">
             <Command size={17} />
@@ -230,45 +199,28 @@ export default function Home() {
         </div>
       </header>
       <main id="main">
-        <section
-          className="intro scene"
-          aria-labelledby="intro-title"
-          onPointerMove={moveSceneLight}
-          onPointerLeave={resetSceneLight}
-        >
-          <div className="scene-image">
-            <img
-              src={`${import.meta.env.BASE_URL}assets/perfil.webp`}
-              alt="retrato do fabi em tinta roxa"
-              width={540}
-              height={540}
-              fetchPriority="high"
-            />
+        <Window id="sobre" title="sobre." className="win-sobre">
+          <p className="role">dev e criador</p>
+          <h1>
+            oi, eu sou
+            <br />o <em>fabi.</em>
+          </h1>
+          <p className="lead">
+            faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
+          </p>
+          <p className="community">
+            fundei o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out> em 2020 e cuido dele até hoje.
+          </p>
+          <div className="hero-actions">
+            <a className="action action-primary" href="#projetos">
+              ver projetos <ArrowDownRight aria-hidden="true" size={18} />
+            </a>
+            <button className="action" onClick={terminal}>
+              <Terminal aria-hidden="true" size={17} /> abrir terminal
+            </button>
           </div>
-          <div className="scene-light" aria-hidden="true" />
-          <div className="scene-copy">
-            <p className="scene-role">dev e criador</p>
-            <h1 id="intro-title">
-              oi, eu sou
-              <br />o <em>fabi.</em>
-            </h1>
-            <p className="lead">
-              faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
-            </p>
-            <p className="scene-community">
-              fundei o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out> em 2020 e cuido dele até hoje.
-            </p>
-            <div className="hero-actions">
-              <a className="action action-primary" href="#projetos">
-                ver projetos <ArrowDownRight aria-hidden="true" size={18} />
-              </a>
-              <button className="action" onClick={terminal}>
-                <Terminal aria-hidden="true" size={17} /> abrir terminal
-              </button>
-            </div>
-          </div>
-        </section>
-        <Section id="projetos" title="projetos.">
+        </Window>
+        <Window id="projetos" title="projetos." className="win-projetos">
           {activeProject && (
             <div className="project-browser">
               <fieldset className="project-selector">
@@ -317,8 +269,8 @@ export default function Home() {
               o resto tá no github <ArrowUpRight size={16} aria-hidden="true" />
             </Out>
           </p>
-        </Section>
-        <Section id="trabalho" title="trabalho.">
+        </Window>
+        <Window id="trabalho" title="trabalho." className="win-trabalho">
           <div className="work-grid">
             {experience.map((e) => (
               <article className="work-item" key={e.company}>
@@ -344,9 +296,19 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </Section>
+        </Window>
+        <Window id="stack" title="o que eu uso." className="win-stack">
+          <ul className="stack-grid">
+            {stack.map((s) => (
+              <li key={s.name}>
+                <b>{s.name.toLowerCase()}</b>
+                <span>{s.note}</span>
+              </li>
+            ))}
+          </ul>
+        </Window>
         {hasTracks && (
-          <Section id="ouvindo" title="ouvindo.">
+          <Window id="ouvindo" title="ouvindo." className="win-ouvindo">
             <p className="section-lead">tocadas por último no meu spotify.</p>
             <ul className="track-list">
               {spotify.tracks.slice(0, 3).map((t, i) => (
@@ -367,19 +329,9 @@ export default function Home() {
                 sintonizar papel preto <ArrowUpRight size={16} />
               </button>
             </p>
-          </Section>
+          </Window>
         )}
-        <Section id="stack" title="o que eu uso.">
-          <ul className="stack-grid">
-            {stack.map((s) => (
-              <li key={s.name}>
-                <b>{s.name.toLowerCase()}</b>
-                <span>{s.note}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-        <Section id="contato" title="onde me achar.">
+        <Window id="contato" title="onde me achar." className="win-contato">
           <div className="contact-grid">
             <div>
               <p className="note">
@@ -408,7 +360,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </Section>
+        </Window>
       </main>
       <footer className="foot">
         <span>© {new Date().getFullYear()} fabi.xd</span>
