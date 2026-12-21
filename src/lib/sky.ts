@@ -60,7 +60,7 @@ export function ditherLevel(v: number, x: number, y: number, levels: number): nu
   return Math.min(levels - 1, level)
 }
 
-// preenche RGBA w*h*4; gradiente vertical faz o horizonte mais claro embaixo
+// preenche RGBA w*h*4; gradiente vertical deixa o topo vazio e a base densa
 export function renderSky(
   out: Uint8ClampedArray,
   w: number,
@@ -69,12 +69,13 @@ export function renderSky(
   palette: readonly RGB[],
   seed: number,
 ): void {
-  const scale = 0.06
+  const scale = 0.035
   for (let y = 0; y < h; y++) {
-    const gradient = h > 1 ? (y / (h - 1)) * 0.4 : 0
+    const gradient = h > 1 ? (y / (h - 1)) * 0.9 : 0
     for (let x = 0; x < w; x++) {
-      const cloud = cloudField(x * scale, y * scale, t, seed)
-      const v = Math.min(1, cloud * 0.7 + gradient)
+      // o fbm fica perto de 0.5: estica o contraste pra sobrar céu limpo no topo
+      const cloud = (cloudField(x * scale, y * scale, t, seed) - 0.5) * 3.1 - 0.1
+      const v = Math.min(1, Math.max(0, cloud + gradient))
       const [r, g, b] = palette[ditherLevel(v, x, y, palette.length)]
       const i = (y * w + x) * 4
       out[i] = r
