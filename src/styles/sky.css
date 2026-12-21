@@ -3,13 +3,13 @@
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
 }
 
+/* largura e altura vêm do SkyScene, em múltiplos inteiros da célula */
 .sky canvas {
   display: block;
-  width: 100%;
-  height: 100%;
   image-rendering: pixelated;
 }
 

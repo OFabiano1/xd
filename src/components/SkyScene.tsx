@@ -4,12 +4,13 @@ import type { RGB } from '../lib/sky.ts'
 import { useTheme } from '../hooks/useTheme.tsx'
 import '../styles/sky.css'
 
-// 1 pixel do buffer = 4 px CSS
-const PIXEL = 4
+// célula mínima de 4 px CSS; em tela grande cresce pra ficar perto de 90 mil células
+const MIN_PIXEL = 4
+const MAX_CELLS = 90000
 const SEED = 20
 // ~12 fps
 const FRAME_MS = 83
-const STEP = 0.02
+const STEP = 0.01
 
 // índice 0 é o fundo, o último é a nuvem mais densa
 const PALETTES: Record<'light' | 'dark', readonly RGB[]> = {
@@ -25,21 +26,30 @@ export default function SkyScene() {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const ctx = canvas?.getContext('2d')
+    const ctx = canvas?.getContext('2d', { alpha: false })
     if (!canvas || !ctx) return
     const palette = PALETTES[theme]
+    const root = document.documentElement
     let image = new ImageData(1, 1)
+    let px = MIN_PIXEL
 
+    // tamanho em px CSS inteiros: cada célula vira um quadrado igual, o que sobra a .sky corta
     const fit = () => {
-      const w = Math.max(1, Math.ceil(window.innerWidth / PIXEL))
-      const h = Math.max(1, Math.ceil(window.innerHeight / PIXEL))
+      const cw = root.clientWidth
+      const ch = root.clientHeight
+      px = Math.max(MIN_PIXEL, Math.ceil(Math.sqrt((cw * ch) / MAX_CELLS)))
+      const w = Math.max(1, Math.ceil(cw / px))
+      const h = Math.max(1, Math.ceil(ch / px))
+      canvas.style.width = `${w * px}px`
+      canvas.style.height = `${h * px}px`
       if (w === image.width && h === image.height) return
       canvas.width = w
       canvas.height = h
       image = new ImageData(w, h)
     }
     const draw = () => {
-      renderSky(image.data, image.width, image.height, timeRef.current, palette, SEED)
+      const zoom = px / MIN_PIXEL
+      renderSky(image.data, image.width, image.height, timeRef.current, palette, SEED, zoom)
       ctx.putImageData(image, 0, 0)
     }
 
@@ -53,8 +63,10 @@ export default function SkyScene() {
       timeRef.current += STEP
       draw()
     }
+    // lab e papel preto cobrem tudo e travam o html: o céu para por baixo
+    const locked = () => root.classList.contains('locked')
     const start = () => {
-      if (raf || motion.matches || document.hidden) return
+      if (raf || motion.matches || document.hidden || locked()) return
       last = performance.now()
       raf = requestAnimationFrame(tick)
     }
@@ -64,10 +76,17 @@ export default function SkyScene() {
     }
     const onVisibility = () => (document.hidden ? stop() : start())
     const onMotion = () => (motion.matches ? stop() : start())
+    // várias mudanças de tamanho no mesmo quadro viram um redesenho só
+    let resizeRaf = 0
     const onResize = () => {
-      fit()
-      draw()
+      cancelAnimationFrame(resizeRaf)
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0
+        fit()
+        draw()
+      })
     }
+    const lockObserver = new MutationObserver(() => (locked() ? stop() : start()))
 
     fit()
     draw()
@@ -75,8 +94,11 @@ export default function SkyScene() {
     window.addEventListener('resize', onResize)
     document.addEventListener('visibilitychange', onVisibility)
     motion.addEventListener('change', onMotion)
+    lockObserver.observe(root, { attributes: true, attributeFilter: ['class'] })
     return () => {
       stop()
+      cancelAnimationFrame(resizeRaf)
+      lockObserver.disconnect()
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibility)
       motion.removeEventListener('change', onMotion)
