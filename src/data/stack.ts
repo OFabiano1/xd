@@ -14,6 +14,6 @@ export const stack: StackItem[] = [
   { name: 'JavaScript', note: 'o dia a dia antes do TS' },
   { name: 'React', note: 'o prism é feito nele' },
   { name: 'HTML', note: 'o que sobra quando o css não carrega' },
-  { name: 'CSS', note: 'onde o muro é pintado' },
+  { name: 'CSS', note: 'onde o céu e as janelas ganham cor' },
   { name: 'Git', note: 'commit com o número da versão na frente' },
 ]

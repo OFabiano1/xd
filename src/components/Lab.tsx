@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import ParticlePlayground from './lab/ParticlePlayground.tsx'
 import Pong from './lab/Pong.tsx'
 import Object3D from './lab/Object3D.tsx'
+import { setLocked } from '../lib/lock.ts'
 import '../styles/lab.css'
 
 const tabs = [
@@ -26,7 +27,7 @@ export default function Lab() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('locked', open)
+    setLocked('lab', open)
     const el = dialog.current
     if (open) {
       el?.showModal()
@@ -34,7 +35,7 @@ export default function Lab() {
     }
     return () => {
       el?.close()
-      document.documentElement.classList.remove('locked')
+      setLocked('lab', false)
     }
   }, [open])
 

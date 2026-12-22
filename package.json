@@ -1,12 +1,13 @@
 {
   "name": "fabi.xd",
   "private": true,
-  "version": "7.0.2",
+  "version": "7.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^0.454.0",

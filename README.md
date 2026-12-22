@@ -4,34 +4,34 @@
 
 # fabi.xd
 
-Meu site pessoal. É uma página só, em texto: quem eu sou, onde trabalho, o que ando fazendo,
-o que eu uso e o que tô ouvindo.
+Meu site pessoal. É uma página só, feita de janelas retrô sobre um céu pontilhado: quem eu sou,
+onde trabalho, o que ando fazendo, o que eu uso e o que tô ouvindo.
 
 Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: apresentação, trabalho e projetos em uma coluna de texto" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: janelas retrô com barra listrada sobre um céu roxo pontilhado" width="72%">
   </picture>
   &nbsp;
-  <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
+  <img src=".github/readme/site-celular.png" alt="a home no celular: as janelas uma embaixo da outra, no tema escuro" width="22%">
 </p>
 
 <p align="center"><sub>o print muda junto com o tema do seu GitHub (escuro ou claro).</sub></p>
 
 ## O que tem na página
 
-| seção | o que mostra |
+| janela | o que mostra |
 | --- | --- |
-| apresentação | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
-| 01. trabalho | onde trabalho e onde já trabalhei |
-| 02. projetos | o que eu tenho no GitHub |
-| 03. o que eu uso | linguagens e ferramentas do dia a dia |
-| 04. ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
-| 05. onde me achar | redes e e-mail; vira 04 quando o "ouvindo" some |
+| sobre | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
+| projetos | o que eu tenho no GitHub |
+| trabalho | onde trabalho e onde já trabalhei |
+| o que eu uso | linguagens e ferramentas do dia a dia |
+| ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
+| onde me achar | redes e e-mail |
 
-No topo tem botão pra ligar o som e pra trocar o tema.
+No topo tem a busca (`ctrl + K`) e os botões pra ligar o som e trocar o tema.
 
 Também escondi umas coisas: o terminal (`` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
 mais uma que eu não vou contar.
@@ -40,8 +40,11 @@ mais uma que eu não vou contar.
 
 - React 18, TypeScript e Vite 5
 - [Prism](https://github.com/OFabiano1/prism), o design system do axolotl br, empacotado em
-  `vendor/`. Dele vêm os tokens, os componentes, as fontes (Inter e JetBrains Mono) e os
-  dois temas
+  `vendor/`. Dele vêm os tokens, os componentes e os dois temas
+- fonte: [Paper Mono](https://github.com/paper-design/paper-mono) (licença SIL OFL, em
+  `public/fonts/OFL.txt`), no lugar de Inter e JetBrains Mono na página
+- o céu é um canvas com dithering ordenado (`src/components/SkyScene.tsx`, `src/lib/sky.ts`);
+  fica parado quando o sistema pede menos movimento
 - CSS puro em `src/styles/`; a página inteira tá no `home.css`
 - ícones do Lucide
 
@@ -52,6 +55,7 @@ npm install
 npm run dev       # localhost:5173/xd/
 npm run build     # tsc --noEmit && vite build
 npm run preview
+npm test          # testes do céu (node --test)
 ```
 
 Se o caminho da pasta tiver `#` (tipo `#Projetos`), o Vite quebra. Aí é só copiar o projeto

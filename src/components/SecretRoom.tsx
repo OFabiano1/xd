@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, X } from 'lucide-react'
+import { setLocked } from '../lib/lock.ts'
 import '../styles/secret-room.css'
 
 const base = import.meta.env.BASE_URL
@@ -30,8 +31,12 @@ export default function SecretRoom() {
 
   useEffect(() => {
     const el = dialog.current
+    setLocked('room', open)
     if (open) el?.showModal()
-    return () => el?.close()
+    return () => {
+      el?.close()
+      setLocked('room', false)
+    }
   }, [open])
 
   return (
