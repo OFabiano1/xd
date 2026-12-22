@@ -1,36 +1,19 @@
 /* fabi.xd — pegada do site.
    Cor, tipo, espaço, raio, sombra e movimento vêm do Prism ('prism/styles.css'
    em main.tsx) e o CSS das seções lê os papéis dele direto. Aqui fica só o que
-   o Prism deixa para o app: layout de página, o shell fora do provider e a
-   paleta do muro (o roxo do spray mora em home.css, dentro do provider). Não redeclare --prism-*, --space-*, --text-*, --radius-* nem --font-*. */
+   o Prism deixa para o app: layout de página e o shell fora do provider.
+   Não redeclare --prism-*, --space-*, --text-*, --radius-* nem --font-*. */
 
 :root {
   color-scheme: dark;
 
-  /* shell fora do provider: mesma cor do muro */
-  --shell-bg: #120d18;
+  /* shell fora do provider: espelha --background/--text-primary do Prism */
+  --shell-bg: #09090d;
   --shell-text: #f0f0f4;
-
-  /* muro roxo */
-  --wall: #120d18;
-  --wall-text: #f0f0f4;
-  --wall-muted: #b9b0c6;
-  --wall-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='1' fill='white' fill-opacity='.07'/%3E%3C/svg%3E");
-  --ink: #000000;
-  --paper: #ffffff;
-  --paper-text: #0b0b10;
-  --stamp: #ff3b3b;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --shell-bg: #ecebe6;
+  --shell-bg: #fafafc;
   --shell-text: #0b0b10;
-
-  /* muro caiado */
-  --wall: #ecebe6;
-  --wall-text: #0b0b10;
-  --wall-muted: #46424d;
-  --wall-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='1' fill='black' fill-opacity='.08'/%3E%3C/svg%3E");
-  --stamp: #d40000;
 }
