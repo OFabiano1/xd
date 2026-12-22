@@ -87,7 +87,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v6, uma página só.',
+          'fabi.xd v7, uma página só.',
         ])
         break
       case 'projetos':

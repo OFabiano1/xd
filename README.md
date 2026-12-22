@@ -12,7 +12,7 @@ Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: apresentação, trabalho e projetos em uma coluna de texto" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: close do olho em roxo e a apresentação, em uma coluna" width="72%">
   </picture>
   &nbsp;
   <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
@@ -26,7 +26,7 @@ Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
 | --- | --- |
 | apresentação | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
 | 01. trabalho | onde trabalho e onde já trabalhei |
-| 02. projetos | o que eu tenho no GitHub |
+| 02. projetos | o que eu tenho no GitHub; comet e prism em destaque |
 | 03. o que eu uso | linguagens e ferramentas do dia a dia |
 | 04. ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
 | 05. onde me achar | redes e e-mail; vira 04 quando o "ouvindo" some |
@@ -64,8 +64,8 @@ O texto da página sai dos arquivos em `src/data/`:
 | arquivo | o que tem |
 | --- | --- |
 | `experience.ts` | trabalhos; `status: 'paused'` marca os que já acabaram |
-| `projects.ts` | projetos |
-| `stack.ts` | linguagens e ferramentas, cada uma com uma nota curta |
+| `projects.ts` | projetos; com `image` (arquivo em `public/assets/`) vai pro destaque |
+| `stack.ts` | linguagens e ferramentas que o terminal lista; o resumo da página tá no `Home.tsx` |
 | `socials.ts` | redes e e-mail |
 | `spotify.json` | o deploy gera sozinho, não mexe na mão |
 

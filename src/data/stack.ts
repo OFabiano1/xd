@@ -4,7 +4,7 @@ export interface StackItem {
   note: string
 }
 
-// As dez linguagens/ferramentas que aparecem na home. Sem grupos, sem score.
+// Lista completa, mostrada no terminal (`stack`). O resumo da home é um parágrafo no Home.tsx.
 export const stack: StackItem[] = [
   { name: 'C#', note: 'a principal, pra app e ferramenta' },
   { name: 'Kotlin', note: 'app de desktop e ferramenta pequena; o type é nele' },
@@ -14,6 +14,6 @@ export const stack: StackItem[] = [
   { name: 'JavaScript', note: 'o dia a dia antes do TS' },
   { name: 'React', note: 'o prism é feito nele' },
   { name: 'HTML', note: 'o que sobra quando o css não carrega' },
-  { name: 'CSS', note: 'onde o muro é pintado' },
+  { name: 'CSS', note: 'escrito na mão nesta página' },
   { name: 'Git', note: 'commit com o número da versão na frente' },
 ]
