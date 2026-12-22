@@ -7,7 +7,7 @@
 Meu site pessoal. É uma página só, em texto: quem eu sou, onde trabalho, o que ando fazendo,
 o que eu uso e o que tô ouvindo.
 
-Tá no ar em [ofabiano1.github.io/xd](https://ofabiano1.github.io/xd/).
+Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 
 <p align="center">
   <picture>
@@ -49,7 +49,7 @@ mais uma que eu não vou contar.
 
 ```bash
 npm install
-npm run dev       # localhost:5173/xd/
+npm run dev       # localhost:5173
 npm run build     # tsc --noEmit && vite build
 npm run preview
 ```
@@ -80,7 +80,9 @@ Antes do build, o `scripts/fetch-spotify.mjs` pega as últimas músicas usando o
 `user-read-recently-played`). Se faltar secret ou a API der erro, o script deixa o JSON
 como tá e o deploy continua.
 
-O site fica em `/xd/`, por isso o `vite.config.ts` tem `base: '/xd/'`. Se o repositório
-mudar de nome, troca ali e no `public/404.html`.
+O domínio `fabi.is-a.dev` vem do [is-a.dev](https://github.com/is-a-dev/register) e fica salvo em
+*Settings > Pages > Custom domain*. O site mora na raiz, por isso o `vite.config.ts` tem
+`base: '/'`. Se um dia voltar pra `github.io/xd`, troca ali, no `public/404.html` e no
+`index.html`.
 
 Licença [MIT](LICENSE).
