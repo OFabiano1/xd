@@ -4,7 +4,6 @@ import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
 import { projects } from '../data/projects.ts'
-import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
@@ -13,6 +12,9 @@ import '../styles/home.css'
 const spotify = spotifyJson as SpotifyData
 // só aparece com dado real; o mock local não vira conteúdo
 const listening = !spotify.isMocked && spotify.tracks.length > 0
+
+const featured = projects.filter((p) => p.image).sort((a, b) => a.name.localeCompare(b.name))
+const others = projects.filter((p) => !p.image)
 
 function Section({ n, id, title, children }: { n: string; id: string; title: string; children: ReactNode }) {
   return (
@@ -81,10 +83,10 @@ export default function Home() {
         <section className="intro">
           <img
             className="intro-pic"
-            src={`${import.meta.env.BASE_URL}assets/perfil.webp`}
-            alt="retrato do fabi em tinta roxa"
-            width={64}
-            height={64}
+            src={`${import.meta.env.BASE_URL}assets/olho.webp`}
+            alt="close do olho do fabi, granulado, em tinta roxa"
+            width={1080}
+            height={630}
           />
           <h1>oi, eu sou o fabi.</h1>
           <p>
@@ -116,8 +118,25 @@ export default function Home() {
         </Section>
 
         <Section n="02" id="projetos" title="projetos">
+          {featured.map((p) => (
+            <figure className="feat" key={p.name}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/${p.image?.file}`}
+                  alt={p.image?.alt}
+                  width={p.image?.width}
+                  height={p.image?.height}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <Out href={p.href}>{p.name}</Out>
+                <span className="muted"> · {p.description}</span>
+              </figcaption>
+            </figure>
+          ))}
           <ul className="list">
-            {projects.map((p) => (
+            {others.map((p) => (
               <li key={p.name}>
                 <Out href={p.href}>{p.name}</Out>
                 <span className="muted"> · {p.description}</span>
@@ -130,14 +149,11 @@ export default function Home() {
         </Section>
 
         <Section n="03" id="stack" title="o que eu uso">
-          <ul className="uses">
-            {stack.map((s) => (
-              <li key={s.name}>
-                <span>{s.name.toLowerCase()}</span>
-                <span className="muted">{s.note}</span>
-              </li>
-            ))}
-          </ul>
+          <p>
+            c# é a principal, pra app e ferramenta. kotlin quando é app de desktop, python quando é
+            bot, automação ou script rápido. site é typescript e react, com o css escrito na mão.
+          </p>
+          <p className="muted">elixir é a curiosidade séria de 2026.</p>
         </Section>
 
         {listening && (

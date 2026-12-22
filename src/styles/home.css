@@ -53,7 +53,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 72px;
+  margin-bottom: 40px;
   font-family: var(--font-mono);
   font-size: 13px;
 }
@@ -88,22 +88,22 @@
 
 /* intro */
 .intro-pic {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 24px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 32px;
 }
 
 .intro h1 {
-  font-size: 28px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(32px, 9vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-.intro p + p {
+.intro p + p,
+.block p + p {
   margin-top: 12px;
 }
 
@@ -127,7 +127,6 @@
 }
 
 .list,
-.uses,
 .rows {
   list-style: none;
 }
@@ -136,15 +135,25 @@
   margin-top: 6px;
 }
 
-/* nome numa coluna, nota na outra: dá pra bater o olho */
-.uses li {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 16px;
+/* projeto com imagem */
+.feat {
+  margin-bottom: 32px;
 }
 
-.uses li + li {
-  margin-top: 6px;
+.feat img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: border-color 120ms ease;
+}
+
+.feat a:hover img {
+  border-color: var(--link);
+}
+
+.feat figcaption {
+  margin-top: 12px;
 }
 
 .copy {
@@ -219,7 +228,7 @@
 
 @media (max-width: 480px) {
   .top {
-    margin-bottom: 48px;
+    margin-bottom: 24px;
   }
 
   .rows li {
@@ -242,9 +251,12 @@
     display: none;
   }
 
-  .uses li {
-    grid-template-columns: 6.5rem 1fr;
-    gap: 12px;
+  /* no celular o olho vai de ponta a ponta */
+  .intro-pic {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-inline: -20px;
+    border-radius: 0;
   }
 
   .row-side {
