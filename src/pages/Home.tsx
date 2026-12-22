@@ -326,7 +326,7 @@ export default function Home() {
             </ul>
             <p className="more">
               <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:room:open'))}>
-                sintonizar papel preto <ArrowUpRight size={16} />
+                sintonizar a rádio <ArrowUpRight size={16} />
               </button>
             </p>
           </Window>

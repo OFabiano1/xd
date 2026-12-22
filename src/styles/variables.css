@@ -7,13 +7,13 @@
 :root {
   color-scheme: dark;
 
-  /* shell fora do provider: espelha --background/--text-primary do Prism */
-  --shell-bg: #09090d;
+  /* shell fora do provider: mesma cor de fundo do céu */
+  --shell-bg: #2a004f;
   --shell-text: #f0f0f4;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --shell-bg: #fafafc;
+  --shell-bg: #ffffff;
   --shell-text: #0b0b10;
 }

@@ -63,7 +63,7 @@ export default function SkyScene() {
       timeRef.current += STEP
       draw()
     }
-    // lab e papel preto cobrem tudo e travam o html: o céu para por baixo
+    // lab e sala secreta cobrem tudo e travam o html: o céu para por baixo
     const locked = () => root.classList.contains('locked')
     const start = () => {
       if (raf || motion.matches || document.hidden || locked()) return
