@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Check, Copy, Github, Mail, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
-import Console from '../components/Console.tsx'
+import { ArrowUpRight, Check, Copy, Github, Moon, Sun, Terminal, Volume2, VolumeX } from 'lucide-react'
+import { Button } from 'prism'
+import Recado from '../components/Recado.tsx'
 import Rail from '../components/Rail.tsx'
 import type { RailItem } from '../components/Rail.tsx'
 import { useTheme } from '../hooks/useTheme.tsx'
@@ -45,16 +46,16 @@ function Section({ id, children }: { id: string; children: ReactNode }) {
   )
 }
 
-function Out({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+function Out({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+    <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   )
 }
 
-function CopyEmail({ className }: { className: string }) {
+function CopyEmail() {
   const [state, setState] = useState<'' | 'copiado' | 'não deu'>('')
 
   const copy = async () => {
@@ -69,7 +70,7 @@ function CopyEmail({ className }: { className: string }) {
 
   return (
     <>
-      <button className={className} onClick={copy} aria-label="copiar email" title={state || 'copiar email'}>
+      <button className="row-copy" onClick={copy} aria-label="copiar email" title={state || 'copiar email'}>
         {state === 'copiado' ? <Check size={16} /> : <Copy size={16} />}
         {state && <span className="copy-tip" aria-hidden="true">{state}</span>}
       </button>
@@ -158,36 +159,31 @@ export default function Home() {
 
             <div className="intro-main">
               <h1>oi, eu sou o fabi.</h1>
-              <p className="intro-role">dev e criador</p>
               <div className="intro-text">
                 <p>
-                  faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
-                  tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
-                  que acontece quando alguém clica onde não devia.
+                  sou dev. em 2020 fundei o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, uma
+                  comunidade de quem joga, cria e vive na internet, e cuido dela até hoje.
                 </p>
-                <p className="muted">
-                  boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-                  comunidade que eu fundei em 2020 e cuido até hoje.
+                <p>
+                  faço site, bot e ferramenta, e quase tudo começa por curiosidade. tenho mania de
+                  detalhe: quanto a página demora pra abrir, como ela fica no escuro, o que acontece
+                  quando alguém clica onde não devia.
                 </p>
               </div>
-
+              <Recado />
               <div className="actions">
-                <div className="split">
-                  <a href={`mailto:${contactEmail}`}>
-                    <Mail size={16} aria-hidden="true" /> mandar email
-                  </a>
-                  <CopyEmail className="split-copy" />
-                </div>
-                <Out className="btn" href="https://github.com/OFabiano1">
-                  <Github size={16} aria-hidden="true" /> github
-                </Out>
-                <button className="btn btn-term" onClick={openTerminal}>
-                  <span aria-hidden="true">&gt;_</span> terminal
-                </button>
+                <Button label="github" icon={Github} variant="ghost" size="sm" href="https://github.com/OFabiano1" external />
+                <Button label="terminal" icon={Terminal} variant="ghost" size="sm" onClick={openTerminal} />
               </div>
             </div>
 
-            <Console />
+            <img
+              className="retrato"
+              src={asset('retrato.webp')}
+              alt="meu rosto bem de perto, granulado, em tinta roxa"
+              width={900}
+              height={1320}
+            />
           </section>
 
           <Section id="trabalho">
@@ -227,9 +223,16 @@ export default function Home() {
                 <div>
                   <h3>{p.name}</h3>
                   <p className="muted">{p.description}</p>
-                  <Out className="btn btn-sm" href={p.href}>
-                    ver no github <ArrowUpRight size={14} aria-hidden="true" />
-                  </Out>
+                  <Button
+                    label="ver no github"
+                    ariaLabel={`ver ${p.name} no github, em nova aba`}
+                    icon={ArrowUpRight}
+                    iconPosition="end"
+                    variant="outline"
+                    size="sm"
+                    href={p.href}
+                    external
+                  />
                 </div>
               </article>
             ))}
@@ -252,8 +255,9 @@ export default function Home() {
 
           <Section id="stack">
             <p>
-              c# é a principal, pra app e ferramenta. kotlin quando é app de desktop, python quando é
-              bot, automação ou script rápido. site é typescript e react, com o css escrito na mão.
+              c# é a principal, uso pra app e ferramenta. kotlin entra quando é app de desktop e
+              python quando é bot ou script rápido. site eu faço em typescript e react, com o css
+              escrito na mão.
             </p>
             <Stack />
           </Section>
@@ -283,14 +287,10 @@ export default function Home() {
                 <a href={`mailto:${contactEmail}`}>email</a>
                 <span className="row-side">
                   {contactEmail}
-                  <CopyEmail className="row-copy" />
+                  <CopyEmail />
                 </span>
               </li>
             </ul>
-            <p className="note">
-              se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
-              <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
-            </p>
           </Section>
         </main>
 
