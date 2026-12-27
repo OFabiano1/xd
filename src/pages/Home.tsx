@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowUpRight, Check, Copy, Github, Mail, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
-import EyeBanner from '../components/EyeBanner.tsx'
+import Console from '../components/Console.tsx'
 import Rail from '../components/Rail.tsx'
 import type { RailItem } from '../components/Rail.tsx'
 import { useTheme } from '../hooks/useTheme.tsx'
@@ -78,23 +78,6 @@ function CopyEmail({ className }: { className: string }) {
   )
 }
 
-/** Meu boneco, em pé na borda do banner. Clicou, ele pula. */
-function Chibi() {
-  const [hop, setHop] = useState(false)
-  return (
-    <button className="chibi" onClick={() => setHop(true)} aria-label="boneco do fabi em pixel, clica que ele pula">
-      <img
-        src={asset('chibi.webp')}
-        alt=""
-        width={576}
-        height={792}
-        className={hop ? 'hop' : undefined}
-        onAnimationEnd={() => setHop(false)}
-      />
-    </button>
-  )
-}
-
 function Stack() {
   const [picked, setPicked] = useState('Elixir')
   const note = stack.find((s) => s.name === picked)?.note
@@ -157,14 +140,8 @@ export default function Home() {
       <div className="sheet">
         <main id="main" tabIndex={-1}>
           <section id="inicio" className="intro">
-            <EyeBanner src={asset('olho.webp')} alt="close do olho do fabi, granulado, em tinta roxa" />
-
-            <div className="intro-head">
-              <Chibi />
-              <div className="intro-name">
-                <h1>oi, eu sou o fabi.</h1>
-                <p>dev e criador</p>
-              </div>
+            <div className="intro-bar">
+              <span>fabi.xd</span>
               <div className="intro-ctl">
                 <button onClick={toggleSound} aria-label="som do site" aria-pressed={sound} title={sound ? 'som ligado' : 'som desligado'}>
                   {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
@@ -179,32 +156,38 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="intro-text">
-              <p>
-                faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
-                tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
-                que acontece quando alguém clica onde não devia.
-              </p>
-              <p className="muted">
-                boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-                comunidade que eu fundei em 2020 e cuido até hoje.
-              </p>
+            <div className="intro-main">
+              <h1>oi, eu sou o fabi.</h1>
+              <p className="intro-role">dev e criador</p>
+              <div className="intro-text">
+                <p>
+                  faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade.
+                  tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o
+                  que acontece quando alguém clica onde não devia.
+                </p>
+                <p className="muted">
+                  boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
+                  comunidade que eu fundei em 2020 e cuido até hoje.
+                </p>
+              </div>
+
+              <div className="actions">
+                <div className="split">
+                  <a href={`mailto:${contactEmail}`}>
+                    <Mail size={16} aria-hidden="true" /> mandar email
+                  </a>
+                  <CopyEmail className="split-copy" />
+                </div>
+                <Out className="btn" href="https://github.com/OFabiano1">
+                  <Github size={16} aria-hidden="true" /> github
+                </Out>
+                <button className="btn btn-term" onClick={openTerminal}>
+                  <span aria-hidden="true">&gt;_</span> terminal
+                </button>
+              </div>
             </div>
 
-            <div className="actions">
-              <div className="split">
-                <a href={`mailto:${contactEmail}`}>
-                  <Mail size={16} aria-hidden="true" /> mandar email
-                </a>
-                <CopyEmail className="split-copy" />
-              </div>
-              <Out className="btn" href="https://github.com/OFabiano1">
-                <Github size={16} aria-hidden="true" /> github
-              </Out>
-              <button className="btn btn-term" onClick={openTerminal}>
-                <span aria-hidden="true">&gt;_</span> abrir o terminal
-              </button>
-            </div>
+            <Console />
           </section>
 
           <Section id="trabalho">

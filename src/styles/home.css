@@ -3,7 +3,7 @@
 .page {
   --link: var(--prism-purple-300);
   --pad: 40px;
-  padding: 56px 16px;
+  padding: 40px 16px 56px;
   font-size: 16px;
   line-height: 1.65;
   color: var(--text-primary);
@@ -15,7 +15,7 @@
 
 .sheet {
   position: relative;
-  width: min(780px, 100%);
+  width: min(1000px, 100%);
   margin-inline: auto;
   background: var(--surface);
   border: 1px solid var(--border-default);
@@ -71,7 +71,7 @@
   display: none;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1200px) {
   .rail {
     position: fixed;
     z-index: 5;
@@ -121,84 +121,42 @@
   }
 }
 
-/* abertura */
-.eye {
-  position: relative;
-  height: 260px;
-  background: var(--prism-purple-950);
-}
-
-.eye img,
-.eye canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.eye img {
-  object-fit: cover;
-  object-position: 50% 55%;
-}
-
+/* abertura: texto de um lado, console do outro */
 .intro {
-  padding-bottom: var(--pad);
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(720px, 100svh - 80px);
 }
 
-.intro-head {
+.intro-bar {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
   padding: 20px var(--pad) 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-/* em pé na borda: os pés ficam na linha do banner */
-.chibi {
-  position: absolute;
-  z-index: 1;
-  top: calc(260px - 121px);
-  left: var(--pad);
-  width: 88px;
-  height: 121px;
+.intro-main {
+  grid-row: 2;
+  align-self: center;
+  padding: 24px var(--pad) 72px;
 }
 
-.chibi img {
-  width: 88px;
-  height: 121px;
-  image-rendering: pixelated;
-}
-
-.chibi .hop {
-  animation: hop 420ms var(--ease-standard);
-}
-
-@keyframes hop {
-  0%,
-  100% {
-    transform: none;
-  }
-  45% {
-    transform: translateY(-28px);
-  }
-  85% {
-    transform: scaleY(0.94);
-    transform-origin: bottom;
-  }
-}
-
-.intro-name {
-  flex: 1;
-  min-width: 0;
+.intro .stage {
+  grid-area: 1 / 2 / 3 / 3;
+  border-left: 1px solid var(--border-default);
 }
 
 .intro h1 {
-  font-size: clamp(30px, 6vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
-.intro-name p {
-  margin-top: 4px;
+.intro-role {
+  margin-top: 10px;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text-secondary);
@@ -224,7 +182,7 @@
 }
 
 .intro-text {
-  padding: 20px var(--pad) 0;
+  margin-top: 24px;
 }
 
 .intro-text p + p {
@@ -236,7 +194,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 24px var(--pad) 0;
+  margin-top: 28px;
 }
 
 .btn,
@@ -336,6 +294,11 @@
   color: var(--link);
 }
 
+.block-body > p,
+.job-what > p {
+  max-width: 65ch;
+}
+
 .block-body {
   padding: 32px var(--pad) 48px;
 }
@@ -394,8 +357,8 @@
 /* projetos */
 .feat {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 24px;
+  grid-template-columns: 400px 1fr;
+  gap: 32px;
   align-items: center;
   padding-bottom: 28px;
   margin-bottom: 28px;
@@ -560,29 +523,37 @@
   white-space: nowrap;
 }
 
+/* empilha: o console vem primeiro */
+@media (max-width: 860px) {
+  .intro {
+    grid-template: auto / minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .intro-bar {
+    padding-block: 8px;
+  }
+
+  .intro .stage {
+    grid-area: auto;
+    border-left: 0;
+    border-block: 1px solid var(--border-default);
+  }
+
+  .intro-main {
+    grid-row: 3;
+    padding-block: 32px 40px;
+  }
+
+  .feat {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .page {
     --pad: 20px;
     padding: 12px 12px 32px;
-  }
-
-  .eye {
-    height: 200px;
-  }
-
-  .chibi {
-    top: calc(200px - 99px);
-    width: 72px;
-    height: 99px;
-  }
-
-  .chibi img {
-    width: 72px;
-    height: 99px;
-  }
-
-  .intro-head {
-    gap: 8px;
   }
 
   .split {

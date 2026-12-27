@@ -12,7 +12,7 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: o olho em pixel roxo, o boneco em pé na borda e a apresentação" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: a apresentação e um console roxo com o boneco andando entre os projetos" width="72%">
   </picture>
   &nbsp;
   <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
@@ -24,7 +24,7 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 
 | seção | o que mostra |
 | --- | --- |
-| apresentação | o olho em pixel (passa o mouse), meu boneco (clica nele), quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
+| apresentação | um console que dá pra jogar, com um bloco por projeto, quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
 | 01. trabalho | onde trabalho e onde já trabalhei, o que fiz e com o quê |
 | 02. projetos | o que eu tenho no GitHub; comet e prism em destaque |
 | 03. o que eu uso | linguagens e ferramentas do dia a dia; clica em uma pra ver pra que serve |
@@ -33,6 +33,9 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 
 Do lado do nome tem botão pra ligar o som e pra trocar o tema. Em tela larga, os tracinhos na
 esquerda levam pra cada seção.
+
+No console, as setas andam, `x` pula e `z` abre o projeto no GitHub; no celular é nos botões dele.
+O jogo tá em `src/lib/world.ts`.
 
 Também tem o terminal (botão na abertura ou `` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
 mais uma que eu não vou contar.
@@ -65,7 +68,7 @@ O texto da página sai dos arquivos em `src/data/`:
 | arquivo | o que tem |
 | --- | --- |
 | `experience.ts` | trabalhos, com período, descrição e tecnologias |
-| `projects.ts` | projetos; com `image` (arquivo em `public/assets/`) vai pro destaque |
+| `projects.ts` | projetos; `icon` é o desenho 10x10 do bloco no console, e com `image` (arquivo em `public/assets/`) vai pro destaque |
 | `stack.ts` | linguagens e ferramentas com a nota de cada uma, na página e no terminal; o parágrafo tá no `Home.tsx` |
 | `socials.ts` | redes e e-mail |
 | `spotify.json` | o deploy gera sozinho, não mexe na mão |
