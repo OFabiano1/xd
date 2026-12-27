@@ -1,11 +1,11 @@
 # extras
 
-Arquivos guardados que o site não usa. Ficam aqui fora do `public/` pra não irem junto no
+Arquivos guardados que o site não usa direto. Ficam aqui fora do `public/` pra não irem junto no
 deploy.
 
 | arquivo | o que é |
 | --- | --- |
-| `chibi.png` | meu boneco em pixel, 800×800 |
+| `chibi.png` | meu boneco em pixel, 800×800; o site usa a versão recortada, `public/assets/chibi.webp` |
 | `papelpreto.mp4` | vídeo do papel preto, 3,5 MB |
 | `demo.gif` | gravação da tela da purple (getpurple.sh), uma ferramenta de terminal de outra pessoa |
 

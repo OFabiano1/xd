@@ -4,7 +4,7 @@ export interface StackItem {
   note: string
 }
 
-// Lista completa, mostrada no terminal (`stack`). O resumo da home é um parágrafo no Home.tsx.
+// Lista completa, na home e no terminal (`stack`). O parágrafo da home tá no Home.tsx.
 export const stack: StackItem[] = [
   { name: 'C#', note: 'a principal, pra app e ferramenta' },
   { name: 'Kotlin', note: 'app de desktop e ferramenta pequena; o type é nele' },
