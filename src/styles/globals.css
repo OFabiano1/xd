@@ -11,9 +11,12 @@ html {
   scroll-padding-top: 24px;
 }
 
-html,
-body {
+html {
   overflow-x: hidden;
+}
+
+body {
+  overflow-x: clip; /* hidden viraria outra área de rolagem e quebraria position: sticky */
 }
 
 /* body fica fora do provider: lê o shell. Dentro, quem pinta é o Prism. */

@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Check, Copy, Github, Moon, Sun, Terminal, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
 import { Button } from 'prism'
 import Recado from '../components/Recado.tsx'
-import Rail from '../components/Rail.tsx'
-import type { RailItem } from '../components/Rail.tsx'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
@@ -24,7 +22,7 @@ const listening = !spotify.isMocked && spotify.tracks.length > 0
 const featured = projects.filter((p) => p.image).sort((a, b) => a.name.localeCompare(b.name))
 const others = projects.filter((p) => !p.image)
 
-const sections: RailItem[] = [
+const sections = [
   { id: 'inicio', title: 'início' },
   { id: 'trabalho', title: 'trabalho' },
   { id: 'projetos', title: 'projetos' },
@@ -35,12 +33,20 @@ const sections: RailItem[] = [
 
 function Section({ id, children }: { id: string; children: ReactNode }) {
   const n = sections.findIndex((s) => s.id === id)
+  const next = sections[n + 1]
   return (
     <section id={id} className="block" aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`} className="block-title">
-        <span className="block-n" aria-hidden="true">{String(n).padStart(2, '0')}.</span>
-        {sections[n].title}
-      </h2>
+      {/* a faixa gruda no topo enquanto a seção tá na tela e leva pra próxima */}
+      <div className="block-title">
+        <h2 id={`${id}-t`}>
+          <span className="block-n" aria-hidden="true">{String(n).padStart(2, '0')}.</span>
+          {sections[n].title}
+        </h2>
+        <a href={next ? `#${next.id}` : '#inicio'}>
+          {next ? next.title : 'pro começo'}
+          {next ? <ArrowDown size={14} aria-hidden="true" /> : <ArrowUp size={14} aria-hidden="true" />}
+        </a>
+      </div>
       <div className="block-body">{children}</div>
     </section>
   )
@@ -136,7 +142,6 @@ export default function Home() {
   return (
     <div className="page">
       <a className="skip" href="#main">pular pro conteúdo</a>
-      <Rail items={sections} />
 
       <div className="sheet">
         <main id="main" tabIndex={-1}>
@@ -161,29 +166,41 @@ export default function Home() {
               <h1>oi, eu sou o fabi.</h1>
               <div className="intro-text">
                 <p>
-                  sou dev. em 2020 fundei o <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, uma
-                  comunidade de quem joga, cria e vive na internet, e cuido dela até hoje.
+                  quase tudo que eu faço começa com um "será que dá?". às vezes dá, e vira site, bot
+                  ou ferramenta.
                 </p>
                 <p>
-                  faço site, bot e ferramenta, e quase tudo começa por curiosidade. tenho mania de
-                  detalhe: quanto a página demora pra abrir, como ela fica no escuro, o que acontece
-                  quando alguém clica onde não devia.
+                  em 2020 deu no <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, uma comunidade
+                  de quem joga, cria e vive na internet. cuido dela até hoje.
+                </p>
+                <p>
+                  reparo em coisa que ninguém pediu pra reparar, tipo o segundo a mais que a página
+                  demora ou o clique onde não devia.
                 </p>
               </div>
               <Recado />
-              <div className="actions">
-                <Button label="github" icon={Github} variant="ghost" size="sm" href="https://github.com/OFabiano1" external />
-                <Button label="terminal" icon={Terminal} variant="ghost" size="sm" onClick={openTerminal} />
-              </div>
+              <p className="actions">
+                <Out href="https://github.com/OFabiano1">github</Out>
+                <button onClick={openTerminal}>terminal</button>
+              </p>
             </div>
 
-            <img
-              className="retrato"
-              src={asset('retrato.webp')}
-              alt="meu rosto bem de perto, granulado, em tinta roxa"
-              width={900}
-              height={1320}
-            />
+            {/* a segunda cópia tem o grão fora do lugar; o vai e vem entre as duas mexe a tinta */}
+            <div className="retrato">
+              <svg width="0" height="0" aria-hidden="true">
+                <filter id="grao" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" />
+                  <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </svg>
+              <img
+                src={asset('retrato.webp')}
+                alt="meu rosto bem de perto, granulado, em tinta roxa"
+                width={900}
+                height={1320}
+              />
+              <img className="retrato-grao" src={asset('retrato.webp')} alt="" width={900} height={1320} />
+            </div>
           </section>
 
           <Section id="trabalho">

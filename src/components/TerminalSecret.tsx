@@ -85,7 +85,7 @@ export default function TerminalSecret() {
         break
       case 'whoami':
         print('out', [
-          'fabi, dev. fundei o axolotl br em 2020.',
+          'fabi. fundei o axolotl br em 2020 e cuido dele até hoje.',
           'faço site, bot e ferramenta, quase sempre por curiosidade.',
           'fabi.xd v8, uma página só.',
         ])

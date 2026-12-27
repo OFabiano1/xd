@@ -34,8 +34,11 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 O recado abre no email de quem escreveu, com o texto pronto. Se a pessoa mandar só "oi", o site
 pede a pergunta junto (`src/components/Recado.tsx`).
 
-No topo tem botão pra ligar o som e pra trocar o tema. Em tela larga, os tracinhos na
-esquerda levam pra cada seção.
+O boneco em cima do campo acompanha o que a pessoa digita: olha pro cursor, balança a cada letra,
+pisca quando ela para e pula quando aparece um "?" (`src/components/Boneco.tsx`).
+
+No topo tem botão pra ligar o som e pra trocar o tema. A faixa numerada de cada seção gruda no
+topo enquanto você lê e leva pra próxima.
 
 Também tem o terminal (botão na abertura ou `` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
 mais uma que eu não vou contar.

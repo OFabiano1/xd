@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
 import { Button, Textarea } from 'prism'
+import { useBoneco } from './Boneco.tsx'
 import { contactEmail } from '../data/socials.ts'
 
 // só cumprimento, sem pergunta nenhuma: "oi", "eae mano", "bom dia, tudo bem?"
@@ -30,7 +31,7 @@ export function onlyHello(text: string) {
 export default function Recado() {
   const [text, setText] = useState('')
   const [answer, setAnswer] = useState<ReactNode>(null)
-  const [hop, setHop] = useState(false)
+  const { boneco, watch, hop } = useBoneco()
 
   const send = () => {
     const body = text.trim()
@@ -39,7 +40,7 @@ export default function Recado() {
       return
     }
     if (onlyHello(body)) {
-      setHop(true)
+      hop()
       setAnswer(
         <>
           oi! e a pergunta? manda junto que a gente pula uma mensagem. o{' '}
@@ -54,7 +55,7 @@ export default function Recado() {
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent('recado pelo site')}&body=${encodeURIComponent(body)}`
     setAnswer(
       <>
-        abri seu email com o texto pronto, falta só enviar. se não abriu, meu endereço é <b>{contactEmail}</b>.
+        abri seu email, falta só enviar. se não abriu, manda pra <b>{contactEmail}</b>
       </>,
     )
   }
@@ -62,6 +63,9 @@ export default function Recado() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     send()
+  }
+  const onInput = (e: FormEvent) => {
+    watch(e.target as HTMLTextAreaElement, (e.nativeEvent as InputEvent).data)
   }
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
@@ -71,17 +75,12 @@ export default function Recado() {
   }
 
   return (
-    <form className="recado" onSubmit={onSubmit} onKeyDown={onKeyDown}>
-      <img
-        src={`${import.meta.env.BASE_URL}assets/chibi.webp`}
-        alt=""
-        width={48}
-        height={66}
-        className={hop ? 'recado-eu hop' : 'recado-eu'}
-        onAnimationEnd={() => setHop(false)}
-      />
+    <form className="recado" onSubmit={onSubmit} onInput={onInput} onKeyDown={onKeyDown}>
+      {boneco}
+      <p className="recado-title" aria-hidden="true">manda um recado</p>
       <Textarea
         label="manda um recado"
+        hideLabel
         value={text}
         onChange={setText}
         rows={3}
