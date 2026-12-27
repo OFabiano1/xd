@@ -168,6 +168,7 @@ export default function TerminalSecret() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
+      e.preventDefault() // senão o mesmo enter clica no botão de fechar da sala
       run(value)
       setValue('')
       setHistIdx(-1)
