@@ -4,15 +4,15 @@
 
 # fabi.xd
 
-Meu site pessoal. É uma página só, em texto: quem eu sou, onde trabalho, o que ando fazendo,
-o que eu uso e o que tô ouvindo.
+Meu site pessoal. É uma página só: quem eu sou, onde trabalho, o que ando fazendo, o que eu uso
+e o que tô ouvindo.
 
 Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: close do olho em roxo e a apresentação, em uma coluna" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: a apresentação com o campo de recado, e do lado meu rosto granulado em tinta roxa" width="72%">
   </picture>
   &nbsp;
   <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
@@ -24,16 +24,23 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 
 | seção | o que mostra |
 | --- | --- |
-| apresentação | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
-| 01. trabalho | onde trabalho e onde já trabalhei |
+| apresentação | minha foto, quem eu sou, um campo pra me mandar recado e o [axolotl br](https://dsc.gg/axolotlbr) |
+| 01. trabalho | onde trabalho e onde já trabalhei, o que fiz e com o quê |
 | 02. projetos | o que eu tenho no GitHub; comet e prism em destaque |
-| 03. o que eu uso | linguagens e ferramentas do dia a dia |
+| 03. o que eu uso | linguagens e ferramentas do dia a dia; clica em uma pra ver pra que serve |
 | 04. ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
 | 05. onde me achar | redes e e-mail; vira 04 quando o "ouvindo" some |
 
-No topo tem botão pra ligar o som e pra trocar o tema.
+O recado abre no email de quem escreveu, com o texto pronto. Se a pessoa mandar só "oi", o site
+pede a pergunta junto (`src/components/Recado.tsx`).
 
-Também escondi umas coisas: o terminal (`` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
+O boneco em cima do campo acompanha o que a pessoa digita: olha pro cursor, balança a cada letra,
+pisca quando ela para e pula quando aparece um "?" (`src/components/Boneco.tsx`).
+
+No topo tem botão pra ligar o som e pra trocar o tema. A faixa numerada de cada seção gruda no
+topo enquanto você lê e leva pra próxima.
+
+Também tem o terminal (botão na abertura ou `` ctrl + ` ``), o lab (`#lab`, sai com `esc`) e
 mais uma que eu não vou contar.
 
 ## Stack
@@ -63,9 +70,9 @@ O texto da página sai dos arquivos em `src/data/`:
 
 | arquivo | o que tem |
 | --- | --- |
-| `experience.ts` | trabalhos; `status: 'paused'` marca os que já acabaram |
+| `experience.ts` | trabalhos, com período, descrição e tecnologias |
 | `projects.ts` | projetos; com `image` (arquivo em `public/assets/`) vai pro destaque |
-| `stack.ts` | linguagens e ferramentas que o terminal lista; o resumo da página tá no `Home.tsx` |
+| `stack.ts` | linguagens e ferramentas com a nota de cada uma, na página e no terminal; o parágrafo tá no `Home.tsx` |
 | `socials.ts` | redes e e-mail |
 | `spotify.json` | o deploy gera sozinho, não mexe na mão |
 

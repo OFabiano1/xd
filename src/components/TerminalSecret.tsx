@@ -15,7 +15,7 @@ export default function TerminalSecret() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal v7' },
+    { kind: 'sys', text: 'fabi.xd terminal v8' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -85,9 +85,9 @@ export default function TerminalSecret() {
         break
       case 'whoami':
         print('out', [
-          'fabi, developer & creator.',
-          'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v7, uma página só.',
+          'fabi. fundei o axolotl br em 2020 e cuido dele até hoje.',
+          'faço site, bot e ferramenta, quase sempre por curiosidade.',
+          'fabi.xd v8, uma página só.',
         ])
         break
       case 'projetos':
@@ -168,6 +168,7 @@ export default function TerminalSecret() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
+      e.preventDefault() // senão o mesmo enter clica no botão de fechar da sala
       run(value)
       setValue('')
       setHistIdx(-1)

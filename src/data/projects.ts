@@ -10,12 +10,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'alt',
-    description: 'o bot que faz o discord do axolotl br funcionar.',
+    description: 'o bot do discord do axolotl br. tem nível, loja, aposta com diamante de mentira e dá um oi por dia pra cada pessoa.',
     href: 'https://github.com/OFabiano1/AltX',
   },
   {
     name: 'prism',
-    description: 'o design system do axolotl br. este site é feito com ele.',
+    description: 'o design system do axolotl br. tem cor, componente e até regra de como escrever. este site segue.',
     href: 'https://github.com/OFabiano1/prism',
     image: {
       file: 'prism.webp',
@@ -26,12 +26,12 @@ export const projects: Project[] = [
   },
   {
     name: 'type',
-    description: 'um editor de texto quieto pra windows, em kotlin e compose desktop.',
+    description: 'editor de nota pra windows. abre, escreve, fecha. sem conta e sem nuvem: cada nota é um .md numa pasta sua.',
     href: 'https://github.com/OFabiano1/type',
   },
   {
     name: 'comet',
-    description: 'baixa vídeo do youtube, x, tiktok, pinterest e instagram. é colar o link e apertar enter.',
+    description: 'cola o link e ele baixa o vídeo. pega do youtube, x, tiktok, pinterest e instagram, e gif do x sai .gif de verdade.',
     href: 'https://github.com/OFabiano1/comet',
     image: {
       file: 'comet.webp',
@@ -42,12 +42,12 @@ export const projects: Project[] = [
   },
   {
     name: 'axolotl',
-    description: '"axolotl" escrito em tudo que é linguagem de programação.',
+    description: 'hello world, só que com axolote. tem em assembly, em brainfuck e em mais umas trinta linguagens.',
     href: 'https://github.com/OFabiano1/Axolotl',
   },
   {
     name: 'f.r.i.d.a.y.',
-    description: 'organiza, indexa e arquiva sozinho os arquivos do computador.',
+    description: 'arruma pasta bagunçada. separa por tipo e por projeto, acha duplicado e mostra tudo antes de mexer. não gostou, desfaz.',
     href: 'https://github.com/OFabiano1/F.R.I.D.A.Y.',
   },
 ]
