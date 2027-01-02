@@ -243,3 +243,15 @@ button.lab-chip:hover {
 .lab::backdrop {
   background: var(--background);
 }
+
+.lab-tag svg {
+  display: block;
+  height: 21px;
+  width: auto;
+}
+
+/* mesmo preto da home */
+.lab.prism-root {
+  --background: #000;
+  --surface: #000;
+}

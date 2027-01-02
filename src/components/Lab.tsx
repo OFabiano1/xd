@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import ParticlePlayground from './lab/ParticlePlayground.tsx'
 import Pong from './lab/Pong.tsx'
 import Object3D from './lab/Object3D.tsx'
-import { DotText } from '../panel/Panel.tsx'
+import { PixelText } from '../pixel/Pixels.tsx'
 import '../styles/lab.css'
 
 const tabs = [
@@ -53,7 +53,7 @@ export default function Lab() {
     <dialog ref={dialog} className="prism-root lab" data-theme="dark" aria-label="lab do fabi.xd" onCancel={closeLab}>
       <header className="lab-head">
         <span className="lab-tag">
-          <DotText text="lab" />
+          <PixelText text="lab" />
         </span>
 
         <nav className="lab-tabs" aria-label="Brinquedos do lab">

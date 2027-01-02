@@ -5,6 +5,7 @@ deploy.
 
 | arquivo | o que é |
 | --- | --- |
+| `logo.svg`, `logo.png` | a estrela em pixel, sozinha e com o nome embaixo |
 | `perfil.jpg` | a foto inteira do olho, 1080×1920; até a v7 era a imagem de compartilhamento |
 | `comet.webp`, `prism.webp` | os prints dos projetos que ficavam na home até a v7 |
 | `chibi.png` | meu boneco em pixel, 800×800 |

@@ -1,5 +1,5 @@
 import { textColumns } from './font'
-import { bot, file, folderBack, folderFront, gem, head, type Sprite } from './sprites'
+import { bot, file, folderBack, folderFront, gem, type Sprite } from './sprites'
 
 /** Tela de pontos: cada célula vai de 0 (apagada) a 1 (acesa). */
 export class Dots {
@@ -167,129 +167,12 @@ const friday: Scene = (d, t) => {
   d.sprite(folderFront, x, y + 1, 1)
 }
 
-const logo: Scene = (d, t) => {
-  const s = d.w >= 60 && d.h >= 52 ? 2 : 1
-  const x = Math.round((d.w - 27 * s) / 2)
-  const y = Math.round((d.h - 21 * s) / 2)
-  d.sprite(head, x, y, 1, s)
-  const shut = t % 3.4 > 3.25
-  for (const ex of [8, 16])
-    for (let i = 0; i < 3 * s; i++)
-      for (let j = shut ? 2 * s : 0; j < (shut ? 3 * s : 5 * s); j++) {
-        const corner = (i === 0 || i === 3 * s - 1) && (j === 0 || j === 5 * s - 1)
-        if (!corner) d.set(x + ex * s + i, y + 12 * s + j, 0)
-      }
+/** Uma cena por projeto. A chave é o `name` em src/data/projects.ts; `still` é o instante da foto parada. */
+export const scenes: Record<string, { draw: Scene; still: number }> = {
+  comet: { draw: comet, still: 1.1 },
+  prism: { draw: prism, still: 0.4 },
+  type: { draw: typing, still: 1 },
+  alt: { draw: alt, still: 0.5 },
+  axolotl: { draw: code, still: 2.2 },
+  'f.r.i.d.a.y.': { draw: friday, still: 0.72 },
 }
-
-const equalizer: Scene = (d, t) => {
-  const n = Math.floor((d.w - 8) / 4)
-  const x0 = Math.round((d.w - n * 4 + 1) / 2)
-  const base = Math.round(d.h / 2 + 15)
-  for (let i = 0; i < n; i++) {
-    const v = Math.abs(Math.sin(t * 2.3 + i * 0.7) * Math.sin(t * 3.7 + i * 1.3) + 0.4 * Math.sin(t * 5.1 + i * 2.1))
-    const hgt = Math.round(2 + v * 24)
-    for (let y = 0; y < hgt; y += 1) for (let x = 0; x < 3; x++) d.set(x0 + i * 4 + x, base - y, y > hgt - 3 ? 1 : 0.45)
-  }
-}
-
-/** Fogos com o ano no meio. `calm` = quadro parado, pra quem pediu menos movimento. */
-const fireworks =
-  (label: string): Scene =>
-  (d, t) => {
-    for (let k = 0; k < 7; k++) {
-      const period = 2.2
-      const local = t + k * 0.47
-      const round = Math.floor(local / period)
-      const p = (local % period) / period
-      const seed = round * 11 + k * 3
-      const cx = d.w * (0.1 + hash(seed) * 0.8)
-      const cy = d.h * (0.08 + hash(seed + 1) * 0.68)
-      if (p < 0.3) {
-        const y = d.h - (d.h - cy) * (p / 0.3)
-        for (let i = 0; i < 4; i++) d.set(cx, y + i, 0.7 - i * 0.16)
-        continue
-      }
-      const q = (p - 0.3) / 0.7
-      const r = (7 + hash(seed + 2) * 9) * (1 - (1 - q) ** 3)
-      for (let a = 0; a < 18; a++) {
-        const ang = (a / 18) * Math.PI * 2
-        for (let i = 0; i < 3; i++) d.set(cx + Math.cos(ang) * (r - i), cy + Math.sin(ang) * (r - i) + q * q * 5, (1 - q) * (1 - i * 0.3))
-      }
-    }
-    const cols = textColumns(label)
-    const s = cols.length * 2 + 4 <= d.w ? 2 : 1
-    const x = Math.round((d.w - cols.length * s) / 2)
-    const y = Math.round(d.h / 2 - 4 * s)
-    for (let i = -2; i < cols.length * s + 2; i++) for (let j = -2; j < 7 * s + 2; j++) d.set(x + i, y + j, 0)
-    d.text(cols, x, y, 1, s)
-  }
-
-/** Cabe na tela: fica parado no meio. Não cabe: corre como letreiro. */
-export const marquee = (text: string): Scene => {
-  const cols = textColumns(text)
-  return (d, t) => {
-    const s = cols.length <= d.w * 2 || cols.length * 2 <= d.w ? 2 : 1
-    const scale = cols.length * 2 <= d.w - 4 ? 2 : cols.length <= d.w - 4 ? 1 : s
-    const w = cols.length * scale
-    const y = d.h / 2 - 4 * scale
-    if (w <= d.w - 4) d.text(cols, (d.w - w) / 2, y, 1, scale)
-    else d.text(cols, d.w * 0.6 - ((t * 34) % (w + d.w)), y, 1, scale)
-  }
-}
-
-/** Foto em pontos. Carrega só quando alguém chama. */
-const photo = (src: string): Scene => {
-  let img: HTMLImageElement | null = null
-  let cache: { w: number; h: number; lum: Float32Array } | null = null
-  return (d, t) => {
-    if (!img) {
-      img = new Image()
-      img.src = src
-    }
-    if (!img.complete || !img.naturalWidth) return
-    if (!cache || cache.w !== d.w || cache.h !== d.h) {
-      const c = document.createElement('canvas')
-      c.width = d.w
-      c.height = d.h
-      const g = c.getContext('2d', { willReadFrequently: true })
-      if (!g) return
-      // enquadra no olho, que fica à direita da foto
-      const k = Math.max(d.w / img.naturalWidth, d.h / img.naturalHeight) * 1.05
-      const w = img.naturalWidth * k
-      const h = img.naturalHeight * k
-      const x = Math.min(0, Math.max(d.w - w, d.w * 0.5 - w * 0.7))
-      g.imageSmoothingQuality = 'high'
-      g.drawImage(img, x, (d.h - h) / 2, w, h)
-      const px = g.getImageData(0, 0, d.w, d.h).data
-      const lum = new Float32Array(d.w * d.h)
-      for (let i = 0; i < lum.length; i++) lum[i] = (px[i * 4] * 0.5 + px[i * 4 + 1] * 0.4 + px[i * 4 + 2] * 0.1) / 255
-      const sorted = Float32Array.from(lum).sort()
-      const lo = sorted[Math.floor(lum.length * 0.1)]
-      const hi = sorted[Math.floor(lum.length * 0.985)]
-      for (let i = 0; i < lum.length; i++) lum[i] = Math.min(1, Math.max(0, (lum[i] - lo) / (hi - lo))) ** 1.25
-      cache = { w: d.w, h: d.h, lum }
-    }
-    const f = Math.floor(t * 9)
-    for (let i = 0; i < cache.lum.length; i++) {
-      const v = cache.lum[i]
-      d.data[i] = v < 0.06 ? 0 : v * (0.82 + 0.18 * hash(i + f * 7))
-    }
-  }
-}
-
-export const year = new Date().getFullYear()
-
-export const scenes = {
-  comet,
-  prism,
-  type: typing,
-  alt,
-  axolotl: code,
-  'f.r.i.d.a.y.': friday,
-  'axolotl br': logo,
-  ouvindo: equalizer,
-  fogos: fireworks(String(year)),
-  olho: photo(`${import.meta.env.BASE_URL}assets/olho.webp`),
-} satisfies Record<string, Scene>
-
-export type SceneName = keyof typeof scenes

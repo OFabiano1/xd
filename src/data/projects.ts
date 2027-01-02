@@ -5,7 +5,7 @@ export interface Project {
 }
 
 // Repositórios públicos reais em github.com/OFabiano1. Sem estrela nem contador.
-// O `name` também acha o ícone (src/panel/sprites.ts) e a cena do painel (src/panel/scenes.ts).
+// O `name` também acha o desenho do catálogo, em src/pixel/scenes.ts.
 export const projects: Project[] = [
   {
     name: 'comet',

@@ -3,7 +3,7 @@ import { useTheme } from '../hooks/useTheme.tsx'
 import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
-import { panel } from '../panel/engine.ts'
+import { pond } from '../pixel/pond.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
@@ -16,7 +16,7 @@ export default function TerminalSecret() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal v8' },
+    { kind: 'sys', text: 'fabi.xd terminal v9' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -77,10 +77,9 @@ export default function TerminalSecret() {
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
-          'cutuca      acorda o axolote. de novo, e ele ri',
-          'comida      joga comida no painel',
-          'painel <x>  escreve o que você quiser no painel',
-          'fogos       solta fogos',
+          'cutuca      cutuca um axolote',
+          'comida      joga comida no lago',
+          'escreve <x> escreve o que você quiser no fundo do lago',
           'lab         abre o lab (partículas, pong, objeto 3d)',
           'sala        a sala secreta (dica: ctrl + alt + shift + w)',
           'caos        não pergunta, só digita',
@@ -92,7 +91,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v8, uma página só e um axolote.',
+          'fabi.xd v9, uma página só e um lago de axolotes.',
         ])
         break
       case 'projetos':
@@ -139,18 +138,15 @@ export default function TerminalSecret() {
         break
       }
       case 'cutuca':
-        showPanel(() => panel.poke())
+        toPond(() => pond.poke())
         break
       case 'comida':
-        showPanel(() => panel.feed())
+        toPond(() => pond.feed())
         break
-      case 'fogos':
-        showPanel(() => panel.show('fogos', 8))
-        break
-      case 'painel': {
-        const text = raw.trim().slice('painel'.length).trim().slice(0, 80)
-        if (!text) print('sys', 'uso: painel <o que você quiser escrever>')
-        else showPanel(() => panel.show(text, 6 + text.length * 0.2))
+      case 'escreve': {
+        const text = raw.trim().slice('escreve'.length).trim().slice(0, 80)
+        if (!text) print('sys', 'uso: escreve <o que você quiser>')
+        else toPond(() => pond.say(text, 6 + text.length * 0.2))
         break
       }
       case 'caos':
@@ -186,8 +182,8 @@ export default function TerminalSecret() {
 
   const close = () => setOpen(false)
 
-  // no celular o painel fica lá em cima, então sobe a página junto
-  const showPanel = (act: () => void) => {
+  // o lago fica no topo, então sobe a página junto
+  const toPond = (act: () => void) => {
     close()
     window.scrollTo({ top: 0 })
     act()
@@ -209,8 +205,7 @@ export default function TerminalSecret() {
         'som',
         'cutuca',
         'comida',
-        'painel ',
-        'fogos',
+        'escreve ',
         'lab',
         'sala',
         'caos',

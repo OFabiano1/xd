@@ -11,7 +11,7 @@ html {
   scroll-padding-top: 24px;
 }
 
-/* clip e não hidden: hidden cria outra área de rolagem e solta o painel sticky */
+/* clip e não hidden: hidden cria outra área de rolagem e quebra position: sticky */
 html,
 body {
   overflow-x: clip;
