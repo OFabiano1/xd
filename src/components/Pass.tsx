@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { barcode } from '../pixel/barcode.ts'
-import { Pixels, PixelText } from '../pixel/Pixels.tsx'
-import { axolotl } from '../pixel/sprites.ts'
+import { PixelText } from '../pixel/Pixels.tsx'
 
 const code = barcode('FABI.XD')
 
@@ -92,7 +91,7 @@ export default function Pass({ photo, playing }: { photo: string; playing: boole
             axolotl br, 2020
           </p>
           <div>
-            <Pixels sprite={axolotl} />
+            <img className="pass-head" src={`${import.meta.env.BASE_URL}assets/head.svg`} alt="" width={28} height={25} draggable={false} />
             <svg viewBox={`0 0 ${code.width} 1`} preserveAspectRatio="none">
               <path d={code.d} fill="currentColor" shapeRendering="crispEdges" />
             </svg>

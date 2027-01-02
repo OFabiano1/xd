@@ -1,11 +1,9 @@
 import { useRef, useState } from 'react'
-import { Pixels } from '../pixel/Pixels.tsx'
-import { axolotl } from '../pixel/sprites.ts'
 import { play } from '../lib/sounds.ts'
 
 type Bubble = { id: number; x: number; drift: number; size: number; time: number }
 
-/** A logo viva: cutucou, ela amassa e solta bolha. */
+/** Minha cabeça do minecraft, de ladinho: cutucou, ela amassa e solta bolha. */
 export default function Pet() {
   const [bubbles, setBubbles] = useState<Bubble[]>([])
   const next = useRef(0)
@@ -23,8 +21,8 @@ export default function Pet() {
   }
 
   return (
-    <button className="pet" onClick={poke} aria-label="cutucar o axolote">
-      <Pixels sprite={axolotl} />
+    <button className="pet" onClick={poke} aria-label="cutucar minha cabeça">
+      <img src={`${import.meta.env.BASE_URL}assets/head.svg`} alt="" width={96} height={85} draggable={false} />
       {bubbles.map((b) => (
         <i
           key={b.id}

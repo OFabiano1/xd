@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/readme/banner-v9.png" alt="linhas roxas onduladas no preto, com a cara de um axolote em pixel e o nome fabi.xd num bloco embaixo" width="100%">
+  <img src=".github/readme/banner-v9.png" alt="linhas roxas onduladas no preto, com a minha cabeça do minecraft e o nome fabi.xd num bloco embaixo" width="100%">
 </p>
 
 # fabi.xd
@@ -46,7 +46,7 @@ O resto do desenho tá em `src/pixel/`:
 
 | arquivo | o que tem |
 | --- | --- |
-| `sprites.ts` | o axolote (a logo), o `[xD]` do rodapé e os ícones, em texto; `icons` é o dos projetos |
+| `sprites.ts` | o axolote que vai antes do nome do axolotl br, o `[xD]` do rodapé e os ícones, em texto; `icons` é o dos projetos |
 | `Pixels.tsx` | transforma esse texto em SVG, de quadradinho ou de bolinha |
 | `pond.ts` | o lago: nado, comida e o que ele escreve no fundo |
 | `barcode.ts` | o código de barras do rodapé (Code 39, diz FABI.XD) |
@@ -59,6 +59,9 @@ O selo é o `public/assets/88x31.png`. Pra usar:
 ```html
 <a href="https://fabi.is-a.dev"><img src="https://fabi.is-a.dev/assets/88x31.png" width="88" height="31" alt="fabi.xd"></a>
 ```
+
+A logo é a minha cabeça do Minecraft, de ladinho: `public/assets/head.svg`, desenhada em cima da
+skin. Trocou de skin, tem que gerar de novo.
 
 ## O que tem na página
 

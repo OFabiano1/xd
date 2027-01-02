@@ -1,7 +1,7 @@
 // '#' cheio, '.' vazio.
 export type Sprite = string[]
 
-/** A marca: a cara do axolote em silhueta, com as guelras e os olhos vazados. 21x18 */
+/** A cara do axolote em silhueta: vai antes do nome do axolotl br. 21x18 */
 export const axolotl: Sprite = [
   '..##.............##..',
   '..###...........###..',
