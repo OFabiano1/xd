@@ -16,6 +16,8 @@
   --foot-paper: #ebebf5;
   --foot-soft: #55555f;
   --edge: clamp(20px, 3.4vw, 56px);
+  --unlit: #5f5f6b;
+  --chip: #17171c;
   --slab: 48rem;
   --pad: clamp(20px, 4vw, 40px);
   position: relative;
@@ -29,6 +31,8 @@
   --ink: #000;
   --paper: #fff;
   --soft: #55555f;
+  --unlit: #8b8b96;
+  --chip: #ececf0;
   --foot-ink: #fff;
   --foot-paper: #000;
   --foot-soft: #90909d;
@@ -113,15 +117,35 @@
 
 .top > * {
   display: flex;
+  align-items: center;
 }
 
-.page .top a,
-.top button {
-  padding: 10px;
+.top nav {
+  padding-left: 10px;
+}
+
+.page .top a {
+  padding-block: 10px;
   color: var(--soft);
   text-decoration: none;
 }
 
+.top nav span {
+  margin-right: 0.6ch;
+}
+
+.top button {
+  padding: 12px;
+  color: var(--soft);
+}
+
+.top svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.page .top a[aria-current],
 .page .top a:hover,
 .top button:hover {
   color: var(--ink);
@@ -131,14 +155,14 @@
 .page main {
   display: grid;
   gap: 128px;
-  width: min(var(--slab), 100%);
-  margin-inline: auto;
   padding-bottom: 128px;
 }
 
 .page main > section {
   position: relative;
+  width: min(var(--slab), 100%);
   min-width: 0;
+  margin-inline: auto;
   padding: 40px var(--pad) 48px;
   background: var(--paper);
   scroll-margin-top: 96px;
@@ -146,6 +170,170 @@
 
 .page main > .hero {
   padding-top: 20px;
+  scroll-margin-top: 160px;
+}
+
+/* segunda tela: o painel de led de um lado, o texto do outro, de ponta a ponta */
+.page main > .split {
+  --bar: 58px;
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  width: 100%;
+  min-height: calc(100svh - var(--bar));
+  padding: 0;
+  /* o html já desconta 24px */
+  scroll-margin-top: calc(var(--bar) - 24px);
+}
+
+/* é um led: fica escuro nos dois temas */
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: var(--prism-neutral-950);
+  color: var(--prism-neutral-400);
+}
+
+.panel canvas {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.panel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 10px var(--edge);
+}
+
+/* as fases dele em fila; só a de agora tem nome */
+.moods {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--prism-neutral-100);
+}
+
+.moods i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--prism-neutral-700);
+}
+
+.panel-ctl {
+  display: flex;
+  gap: 20px;
+}
+
+.panel-ctl button {
+  padding-block: 10px;
+  color: var(--prism-neutral-100);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.panel-ctl button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.lit {
+  align-self: center;
+  max-width: 21ch;
+  padding: 48px clamp(28px, 5vw, 88px);
+  box-sizing: content-box;
+  color: var(--unlit);
+  font-size: clamp(28px, 3.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+
+.lit span {
+  transition: color 200ms;
+}
+
+.lit .on {
+  color: var(--ink);
+}
+
+/* crachá: pendurado no pé do painel, no meio do que sobra à esquerda da coluna */
+.pass {
+  position: absolute;
+  top: 100%;
+  left: calc((100% - var(--slab)) / 4);
+  z-index: 1;
+  width: 0;
+  color: var(--foot-ink);
+}
+
+.pass > div {
+  width: 184px;
+  margin-left: -92px;
+  padding-top: 72px;
+  transform-origin: top;
+  background: linear-gradient(var(--foot-paper) 0 0) top / 10px 80px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pass > div:active {
+  cursor: grabbing;
+}
+
+.pass-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: var(--foot-paper);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* o furo por onde passa a fita */
+.pass-card::before {
+  content: '';
+  width: 40px;
+  height: 8px;
+  margin-inline: auto;
+  background: var(--foot-ink);
+}
+
+.pass-name {
+  width: 100%;
+}
+
+.pass img {
+  display: block;
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  object-position: 80% 50%;
+}
+
+.pass-card > div {
+  display: flex;
+  gap: 10px;
+}
+
+.pass-card > div svg {
+  height: 24px;
+}
+
+.pass-card > div svg:last-child {
+  flex: 1;
+  width: 0;
 }
 
 /* primeira tela */
@@ -224,6 +412,14 @@
 
 .bio {
   margin-top: 24px;
+}
+
+/* a cara do axolote no meio da frase */
+.inline {
+  height: 1em;
+  width: auto;
+  color: var(--ink);
+  vertical-align: -0.1em;
 }
 
 .commits {
@@ -376,13 +572,35 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  margin-bottom: 12px;
   image-rendering: pixelated;
   filter: invert(1);
 }
 
 [data-theme='light'] .item-art {
   filter: none;
+}
+
+.item-pic {
+  position: relative;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.item-go {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.shop a:hover .item-go,
+.shop a:focus-visible .item-go {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .item-desc {
@@ -498,7 +716,7 @@
 
 .face {
   flex: 0 1 auto;
-  width: min(44vw, 580px);
+  width: min(44vw, 260px);
 }
 
 .clock {
@@ -510,6 +728,95 @@
   width: 232px;
   height: 64px;
   margin-left: auto;
+}
+
+.swap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 48px;
+}
+
+.swap img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 24px;
+}
+
+.keys ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.keys .off {
+  text-decoration: line-through;
+}
+
+.keys kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  border: 1px solid currentColor;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* sem teclado não tem o que mostrar */
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+/* o nome gigante afundando no fim da página, cada letra borrada pra um lado */
+.word {
+  display: flex;
+  justify-content: space-between;
+  height: 0.9em;
+  margin: 24px calc(-1 * var(--edge)) -24px;
+  padding: 0.16em 0.06em 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 22.6vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.word span {
+  --x: 0;
+  --y: -1;
+  rotate: var(--r);
+  text-shadow:
+    calc(var(--x) * 0.02em) calc(var(--y) * 0.02em) 0.015em #1d3fd0,
+    calc(var(--x) * 0.045em) calc(var(--y) * 0.045em) 0.03em #6500fe,
+    calc(var(--x) * 0.075em) calc(var(--y) * 0.075em) 0.05em #b062ff,
+    calc(var(--x) * 0.11em) calc(var(--y) * 0.11em) 0.08em #ff9ae6;
+  transition: rotate 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.word span:nth-child(1) { --r: -9deg; --x: -0.9; }
+.word span:nth-child(2) { --r: 6deg; --x: 0.3; --y: -1.1; }
+.word span:nth-child(3) { --r: -4deg; --x: 0.8; }
+.word span:nth-child(4) { --r: 11deg; --x: -0.4; --y: -1.2; }
+.word span:nth-child(5) { --r: 0deg; --x: 0.5; }
+.word span:nth-child(6) { --r: -12deg; --x: 1; --y: -0.6; }
+.word span:nth-child(7) { --r: 7deg; --x: 0.7; --y: -1; }
+
+.word span:hover {
+  rotate: 0deg;
 }
 
 .fine {
@@ -544,11 +851,13 @@
   }
 
   .face {
-    width: 100%;
+    flex: none;
+    width: 62%;
+    margin-right: 30%;
   }
 }
 
-/* sem lado sobrando: o adesivo desce pro vão entre os blocos */
+/* sem lado sobrando: o adesivo e o crachá descem pro vão entre os blocos */
 @media (max-width: 1300px) {
   .page main {
     gap: 176px;
@@ -560,6 +869,14 @@
     bottom: -168px;
     width: 190px;
   }
+
+  .page main > .split {
+    margin-bottom: 232px;
+  }
+
+  .pass {
+    left: 30%;
+  }
 }
 
 @media (max-width: 760px) {
@@ -570,6 +887,26 @@
 
   .page main {
     padding-top: 72px;
+  }
+
+  .page main > .split {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .panel {
+    height: min(62svh, 480px);
+    min-height: 340px;
+  }
+
+  .pass {
+    left: 50%;
+  }
+
+  .lit {
+    max-width: none;
+    padding: 48px var(--pad) 56px;
+    box-sizing: border-box;
   }
 
   .who {
@@ -609,8 +946,13 @@
   }
 }
 
-@media (max-width: 385px) {
-  .top nav a:first-child {
+@media (max-width: 389px) {
+  .top button {
+    padding-inline: 8px;
+  }
+
+  .top nav a:first-child,
+  .top nav a:first-child + span {
     display: none;
   }
 }

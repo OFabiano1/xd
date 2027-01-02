@@ -27,7 +27,7 @@ em blocos chapados. Ele fica em `public/assets/`, em três versões: `fundo.webm
 `fundo.mp4` (H.264, 2,7 MB, pra quem não abre AV1) e `fundo.webp`, o quadro que aparece antes de
 carregar.
 
-Dá pra parar no menu, e a faixa de texto em cima do rodapé para junto. Pra quem pede menos movimento no sistema, ele já começa
+Dá pra parar no menu, e o resto que se mexe para junto. Pra quem pede menos movimento no sistema, ele já começa
 parado e nem baixa o vídeo. Pra trocar:
 
 ```bash
@@ -52,14 +52,24 @@ O resto do desenho tá em `src/pixel/`:
 | `barcode.ts` | o código de barras do rodapé (Code 39, diz FABI.XD) |
 | `font.ts` | a letra 5×7 |
 
+O painel fica em `src/panel/`: `engine.ts` é o bicho e o led, `sprites.ts` o corpo dele,
+`scenes.ts` os fogos (1 a 7 de janeiro) e o letreiro. Pelo terminal dá pra escrever nele: `painel oi`.
+
+O selo é o `public/assets/88x31.png`. Pra usar:
+
+```html
+<a href="https://fabi.is-a.dev"><img src="https://fabi.is-a.dev/assets/88x31.png" width="88" height="31" alt="fabi.xd"></a>
+```
+
 ## O que tem na página
 
 | seção | o que mostra |
 | --- | --- |
 | primeira tela | quem eu sou, as fotos, os commits do último ano, trabalho e o que eu uso |
+| axolote | um painel de led com um axolote dentro: dorme, acorda, come e ri. Do lado, um texto que acende na rolagem e um crachá que dá pra puxar |
 | projetos | o que eu tenho no GitHub; passa o mouse que o desenho anda |
 | ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
-| contato | e-mail, redes e que horas são aqui |
+| contato | e-mail, redes, que horas são aqui, as teclas e o meu selo de 88x31 |
 
 O site abre escuro; o botão no topo troca pro claro e ele lembra. O som liga no rodapé.
 

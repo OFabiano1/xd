@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { useKeys } from '../hooks/useKeys.ts'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
@@ -8,11 +9,14 @@ import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
 import Commits from '../components/Commits.tsx'
+import Lit from '../components/Lit.tsx'
+import Pass from '../components/Pass.tsx'
 import Pet from '../components/Pet.tsx'
 import Sticker from '../components/Sticker.tsx'
+import Panel from '../panel/Panel.tsx'
 import { barcode } from '../pixel/barcode.ts'
 import { Item, Pixels } from '../pixel/Pixels.tsx'
-import { face } from '../pixel/sprites.ts'
+import { arrow, axolotl, face, moon, pause, resume, sun } from '../pixel/sprites.ts'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
@@ -24,6 +28,34 @@ const assets = `${import.meta.env.BASE_URL}assets/`
 const code = barcode('FABI.XD')
 // par, pra metade da faixa emendar na outra metade; comprida o bastante pra tela de 4k
 const tape = 'clica onde não devia * '.repeat(40)
+
+const sections = [
+  ['inicio', 'início'],
+  ['axolote', 'axolote'],
+  ['projetos', 'projetos'],
+  ['contato', 'contato'],
+] as const
+
+// o selinho de 88x31 que um site bota no rodapé do outro
+const badge = '<a href="https://fabi.is-a.dev"><img src="https://fabi.is-a.dev/assets/88x31.png" width="88" height="31" alt="fabi.xd"></a>'
+
+const goTo = (id: string) => document.getElementById(id)?.scrollIntoView()
+
+/** Em que seção a pessoa tá: a última que já passou da metade de cima da tela. */
+function useCurrent() {
+  const [current, setCurrent] = useState('inicio')
+  useEffect(() => {
+    const update = () => {
+      const passed = sections.filter(([id]) => document.getElementById(id)!.getBoundingClientRect().top < window.innerHeight * 0.45)
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setCurrent(end ? 'contato' : (passed[passed.length - 1]?.[0] ?? 'inicio'))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  return current
+}
 
 function Out({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -47,7 +79,10 @@ function Product({ project }: { project: Project }) {
         onFocus={() => setOn(true)}
         onBlur={() => setOn(false)}
       >
-        <Item name={project.name} playing={on} />
+        <span className="item-pic">
+          <Item name={project.name} playing={on} />
+          <Pixels sprite={arrow} className="item-go" />
+        </span>
         <b>{project.name}</b>
         <span className="item-desc">{project.description}</span>
         <span className="sr-only"> (abre em nova aba)</span>
@@ -93,8 +128,9 @@ export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
   const [tab, setTab] = useState<'trabalho' | 'stack'>('trabalho')
-  const [copied, setCopied] = useState('')
+  const [copied, setCopied] = useState({ what: '', note: '' })
   const copyTimer = useRef(0)
+  const current = useCurrent()
   const [moving, setMoving] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // o terminal também liga e desliga o som
@@ -109,16 +145,24 @@ export default function Home() {
     if (!sound) play('blip')
   }
 
-  const copyEmail = async () => {
+  const copy = async (what: 'email' | 'selo', text: string) => {
+    let note = 'copiado'
     try {
-      await navigator.clipboard.writeText(contactEmail)
-      setCopied('copiado')
+      await navigator.clipboard.writeText(text)
     } catch {
-      setCopied('não deu')
+      note = 'não deu'
     }
+    setCopied({ what, note })
     window.clearTimeout(copyTimer.current)
-    copyTimer.current = window.setTimeout(() => setCopied(''), 2000)
+    copyTimer.current = window.setTimeout(() => setCopied({ what: '', note: '' }), 2000)
   }
+
+  const [keys, setKeys] = useKeys({
+    ...Object.fromEntries(sections.map(([id], i) => [String(i + 1), () => goTo(id)])),
+    p: () => setMoving(!moving),
+    t: toggleTheme,
+    s: toggleSound,
+  })
 
   return (
     <div className="page">
@@ -128,23 +172,25 @@ export default function Home() {
 
       <header className="top">
         <nav aria-label="seções">
-          <a href="#">início</a>
-          <a href="#projetos">projetos</a>
-          <a href="#contato">contato</a>
+          {sections.map(([id, name], i) => (
+            <Fragment key={id}>
+              <a href={`#${id}`} aria-current={current === id || undefined}>{name}</a>
+              {i < sections.length - 1 && <span aria-hidden="true">,</span>}
+            </Fragment>
+          ))}
         </nav>
         <div>
-          <button onClick={() => setMoving(!moving)}>
-            {moving ? 'parar' : 'mexer'}
-            <span className="sr-only"> o fundo</span>
+          <button onClick={() => setMoving(!moving)} aria-label={moving ? 'parar as animações' : 'ligar as animações'} title={moving ? 'parar' : 'mexer'}>
+            <Pixels sprite={moving ? pause : resume} />
           </button>
-          <button onClick={toggleTheme} aria-label={`mudar pro tema ${theme === 'dark' ? 'claro' : 'escuro'}`}>
-            {theme === 'dark' ? 'claro' : 'escuro'}
+          <button onClick={toggleTheme} aria-label={`mudar pro tema ${theme === 'dark' ? 'claro' : 'escuro'}`} title={theme === 'dark' ? 'claro' : 'escuro'}>
+            <Pixels sprite={theme === 'dark' ? moon : sun} />
           </button>
         </div>
       </header>
 
       <main id="main" tabIndex={-1}>
-        <section className="hero" aria-labelledby="nome">
+        <section className="hero" id="inicio" aria-labelledby="nome">
           <div className="who">
             <div>
               <Pet />
@@ -166,7 +212,8 @@ export default function Home() {
 
           <p className="bio">
             faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade. boa parte disso sai
-            do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu fundei em 2020 e cuido até
+            do <Pixels sprite={axolotl} className="inline" />{' '}
+            <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu fundei em 2020 e cuido até
             hoje.
           </p>
 
@@ -208,6 +255,12 @@ export default function Home() {
             </p>
           )}
           <Sticker src={`${assets}bomb.webp`} />
+        </section>
+
+        <section className="split" id="axolote" aria-label="o painel do axolote">
+          <Panel playing={moving} />
+          <Lit text="oi, eu sou o fabi. tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o que acontece quando alguém clica onde não devia." />
+          <Pass photo={`${assets}olho.webp`} playing={moving} />
         </section>
 
         <section id="projetos" aria-labelledby="projetos-t">
@@ -255,8 +308,8 @@ export default function Home() {
               </Fragment>
             ))}
           </a>
-          <button onClick={copyEmail}>{copied || 'copiar email'}</button>
-          <span className="sr-only" role="status">{copied}</span>
+          <button onClick={() => copy('email', contactEmail)}>{copied.what === 'email' ? copied.note : 'copiar email'}</button>
+          <span className="sr-only" role="status">{copied.note}</span>
         </div>
 
         <ul className="links">
@@ -280,12 +333,40 @@ export default function Home() {
           </svg>
         </div>
 
+        <div className="swap">
+          <img src={`${assets}88x31.png`} alt="selo do fabi.xd" width={88} height={31} />
+          <p>
+            bota meu selo no teu site.{' '}
+            <button onClick={() => copy('selo', badge)}>{copied.what === 'selo' ? copied.note : 'copiar o código'}</button>
+          </p>
+        </div>
+
+        <div className="keys">
+          <ul className={keys ? undefined : 'off'}>
+            {sections.map(([id, name], i) => (
+              <li key={id}>
+                <kbd>{i + 1}</kbd> {name}
+              </li>
+            ))}
+            <li><kbd>p</kbd> {moving ? 'parar' : 'mexer'}</li>
+            <li><kbd>t</kbd> tema</li>
+            <li><kbd>s</kbd> som</li>
+          </ul>
+          <button onClick={() => setKeys(!keys)}>teclas: {keys ? 'on' : 'off'}</button>
+        </div>
+
         <div className="fine">
           <span>© {new Date().getFullYear()} fabi.xd</span>
           <button onClick={toggleSound}>som: {sound ? 'on' : 'off'}</button>
           <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))}>terminal (ctrl + `)</button>
           <a href="#lab">lab</a>
         </div>
+
+        <p className="word" aria-hidden="true">
+          {[...'fabi.xd'].map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </p>
       </footer>
     </div>
   )
