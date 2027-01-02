@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 12 * * *' # 1x por dia, 9h de Brasília; atualiza o "currently listening" sem commit
+    - cron: '0 12 * * *' # 1x por dia, 9h de Brasília; atualiza o "ouvindo" e os commits sem commit
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,11 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+
+      - name: Fetch GitHub
+        run: node scripts/fetch-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build
         run: npm run build

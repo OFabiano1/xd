@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/readme/banner-v9.png" alt="linhas roxas onduladas no preto, com a estrela em pixel e o nome fabi.xd num bloco embaixo" width="100%">
+  <img src=".github/readme/banner-v9.png" alt="linhas roxas onduladas no preto, com a cara de um axolote em pixel e o nome fabi.xd num bloco embaixo" width="100%">
 </p>
 
 # fabi.xd
@@ -12,7 +12,7 @@ Tá no ar em [fabi.is-a.dev](https://fabi.is-a.dev/).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/site-claro.png">
-    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: linhas roxas onduladas no fundo e a apresentação num bloco preto" width="72%">
+    <img src=".github/readme/site-escuro.png" alt="a home do fabi.xd: uma coluna preta com fotos, commits e trabalhos em cima de linhas roxas onduladas" width="72%">
   </picture>
   &nbsp;
   <img src=".github/readme/site-celular.png" alt="a mesma página no celular" width="22%">
@@ -27,7 +27,7 @@ em blocos chapados. Ele fica em `public/assets/`, em três versões: `fundo.webm
 `fundo.mp4` (H.264, 2,7 MB, pra quem não abre AV1) e `fundo.webp`, o quadro que aparece antes de
 carregar.
 
-Dá pra parar no botão da primeira tela. Pra quem pede menos movimento no sistema, ele já começa
+Dá pra parar no menu. Pra quem pede menos movimento no sistema, ele já começa
 parado e nem baixa o vídeo. Pra trocar:
 
 ```bash
@@ -46,9 +46,9 @@ O resto do desenho tá em `src/pixel/`:
 
 | arquivo | o que tem |
 | --- | --- |
-| `sprites.ts` | a estrela (a logo) e o `[xD]` do rodapé, em texto |
-| `Pixels.tsx` | transforma esse texto em SVG |
-| `Eye.tsx` | a foto do olho em pontos |
+| `sprites.ts` | o axolote (a logo), o `[xD]` do rodapé e as peças das cenas, em texto |
+| `scenes.ts` | a cena de cada projeto; a chave é o nome do projeto |
+| `Pixels.tsx` | transforma esse texto em SVG, e o canvas de cada projeto |
 | `barcode.ts` | o código de barras do rodapé (Code 39, diz FABI.XD) |
 | `font.ts` | a letra 5×7 |
 
@@ -56,10 +56,8 @@ O resto do desenho tá em `src/pixel/`:
 
 | seção | o que mostra |
 | --- | --- |
-| abertura | quem eu sou e o [axolotl br](https://dsc.gg/axolotlbr) |
-| projetos | o que eu tenho no GitHub |
-| trabalho | onde trabalho e onde já trabalhei |
-| o que eu uso | linguagens do dia a dia |
+| primeira tela | quem eu sou, as fotos, os commits do último ano, trabalho e o que eu uso |
+| projetos | o que eu tenho no GitHub; passa o mouse que o desenho anda |
 | ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
 | contato | e-mail, redes e que horas são aqui |
 
@@ -95,21 +93,25 @@ O texto da página sai dos arquivos em `src/data/`:
 | arquivo | o que tem |
 | --- | --- |
 | `experience.ts` | trabalhos; `status: 'paused'` marca os que já acabaram |
-| `projects.ts` | projetos; com `image`, o projeto ganha o print grande; sem, vai pra lista |
+| `projects.ts` | projetos; projeto novo também pede uma cena em `src/pixel/scenes.ts` |
 | `stack.ts` | linguagens e ferramentas que o terminal lista; o resumo da página tá no `Home.tsx` |
 | `socials.ts` | redes e e-mail |
 | `spotify.json` | o deploy gera sozinho, não mexe na mão |
+| `github.json` | o calendário de commits; o deploy gera sozinho. A cópia do repositório (`sample: true`) só aparece no `npm run dev` |
 
 ## Deploy
 
 O `.github/workflows/deploy.yml` builda e publica o `dist/` no GitHub Pages. Ele roda a
-cada push na `main`, todo dia às 12:00 UTC (9h de Brasília) pra atualizar o "ouvindo" sem
-commit, e quando alguém clica em *Run workflow* no Actions.
+cada push na `main`, todo dia às 12:00 UTC (9h de Brasília) pra atualizar o "ouvindo" e os
+commits, e quando alguém clica em *Run workflow* no Actions.
 
 Antes do build, o `scripts/fetch-spotify.mjs` pega as últimas músicas usando os secrets
 `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` (com o scope
 `user-read-recently-played`). Se faltar secret ou a API der erro, o script deixa o JSON
 como tá e o deploy continua.
+
+O `scripts/fetch-github.mjs` faz o mesmo com os commits e usa o token que o Actions já dá, sem
+secret novo. Se a API falhar, o calendário some da página até o próximo deploy.
 
 O domínio `fabi.is-a.dev` vem do [is-a.dev](https://github.com/is-a-dev/register) e fica salvo em
 *Settings > Pages > Custom domain*. O site mora na raiz, por isso o `vite.config.ts` tem

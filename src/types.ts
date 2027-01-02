@@ -19,3 +19,13 @@ export interface SpotifyData {
   updated: number
   tracks: SpotifyTrack[]
 }
+
+export interface GithubData {
+  /** true = cópia local só pro `npm run dev`; no ar entra o que o deploy busca */
+  sample: boolean
+  /** contribuições no último ano, do jeito que o GitHub conta */
+  total: number
+  /** primeiro dia de `counts`, sempre um domingo */
+  from: string
+  counts: number[]
+}

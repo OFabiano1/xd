@@ -72,7 +72,7 @@ export default function TerminalSecret() {
           'whoami      quem eu sou, versão curta',
           'projetos    meus projetos',
           'stack       o que eu uso no dia a dia',
-          'ir <seção>  vai pra projetos, trabalho, stack, ouvindo ou contato',
+          'ir <seção>  vai pra projetos, trabalho, ouvindo ou contato',
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
@@ -123,8 +123,8 @@ export default function TerminalSecret() {
       }
       case 'ir': {
         const target = cmd.split(/\s+/)[1]
-        if (!['projetos', 'trabalho', 'stack', 'ouvindo', 'contato'].includes(target)) {
-          print('sys', 'uso: ir projetos | trabalho | stack | ouvindo | contato')
+        if (!['projetos', 'trabalho', 'ouvindo', 'contato'].includes(target)) {
+          print('sys', 'uso: ir projetos | trabalho | ouvindo | contato')
         } else if (!document.getElementById(target)) {
           print('sys', `${target} não tá na página agora.`)
         } else {

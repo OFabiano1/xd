@@ -3,14 +3,15 @@ import type { ReactNode } from 'react'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
-import { projects } from '../data/projects.ts'
+import { projects, type Project } from '../data/projects.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
+import Commits from '../components/Commits.tsx'
+import Pet from '../components/Pet.tsx'
 import { barcode } from '../pixel/barcode.ts'
-import { Eye } from '../pixel/Eye.tsx'
-import { Pixels } from '../pixel/Pixels.tsx'
-import { face, star } from '../pixel/sprites.ts'
+import { Item, Pixels } from '../pixel/Pixels.tsx'
+import { face } from '../pixel/sprites.ts'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
@@ -18,8 +19,6 @@ const spotify = spotifyJson as SpotifyData
 const listening = !spotify.isMocked && spotify.tracks.length > 0
 
 const assets = `${import.meta.env.BASE_URL}assets/`
-const featured = projects.filter((p) => p.image).sort((a, b) => a.name.localeCompare(b.name))
-const others = projects.filter((p) => !p.image)
 
 const code = barcode('FABI.XD')
 
@@ -29,6 +28,28 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
       {children}
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
+  )
+}
+
+function Product({ project }: { project: Project }) {
+  const [on, setOn] = useState(false)
+  return (
+    <li>
+      <a
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(true)}
+        onPointerLeave={() => setOn(false)}
+        onFocus={() => setOn(true)}
+        onBlur={() => setOn(false)}
+      >
+        <Item name={project.name} playing={on} />
+        <b>{project.name}</b>
+        <span className="item-desc">{project.description}</span>
+        <span className="sr-only"> (abre em nova aba)</span>
+      </a>
+    </li>
   )
 }
 
@@ -68,6 +89,7 @@ function Clock() {
 export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
+  const [tab, setTab] = useState<'trabalho' | 'stack'>('trabalho')
   const [copied, setCopied] = useState('')
   const copyTimer = useRef(0)
   const [moving, setMoving] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -101,96 +123,99 @@ export default function Home() {
 
       <Backdrop playing={moving} />
 
-      <div className="hero">
-        <header className="top">
-          <a href="#" className="brand" aria-label="fabi.xd, voltar pro topo">
-            <Pixels sprite={star} />
-            <span>fabi.xd</span>
-          </a>
-          <nav aria-label="seções">
-            <a href="#projetos">projetos</a>
-            <a href="#trabalho">trabalho</a>
-            <a href="#contato">contato</a>
-            <button onClick={toggleTheme} aria-label={`mudar pro tema ${theme === 'dark' ? 'claro' : 'escuro'}`}>
-              {theme === 'dark' ? 'claro' : 'escuro'}
-            </button>
-          </nav>
-        </header>
-
-        <div className="intro">
-          <h1>oi, eu sou o fabi.</h1>
-          <p>
-            sou dev e criador. faço site, bot, ferramenta e uns experimentos que quase sempre nascem de
-            curiosidade. tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o que
-            acontece quando alguém clica onde não devia.
-          </p>
-          <p>
-            boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu
-            fundei em 2020 e cuido até hoje.
-          </p>
+      <header className="top">
+        <nav aria-label="seções">
+          <a href="#">início</a>
+          <a href="#projetos">projetos</a>
+          <a href="#contato">contato</a>
+        </nav>
+        <div>
+          <button onClick={() => setMoving(!moving)}>
+            {moving ? 'parar' : 'mexer'}
+            <span className="sr-only"> o fundo</span>
+          </button>
+          <button onClick={toggleTheme} aria-label={`mudar pro tema ${theme === 'dark' ? 'claro' : 'escuro'}`}>
+            {theme === 'dark' ? 'claro' : 'escuro'}
+          </button>
         </div>
-        <button className="still" onClick={() => setMoving(!moving)}>
-          {moving ? 'parar o fundo' : 'mexer o fundo'}
-        </button>
-      </div>
+      </header>
 
       <main id="main" tabIndex={-1}>
+        <section className="hero" aria-labelledby="nome">
+          <div className="who">
+            <div>
+              <Pet />
+              <h1 id="nome">fabi</h1>
+              <p>dev, criador, brasil</p>
+              <ul className="go">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <Out href={s.href}>{s.label}</Out>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="photos">
+              <img src={`${assets}olho.webp`} alt="close do olho do fabi, granulado em roxo" width={1080} height={630} />
+              <img src={`${assets}flash.webp`} alt="foto estourada em roxo e azul, com um olho aceso no meio" width={560} height={560} />
+            </div>
+          </div>
+
+          <p className="bio">
+            faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade. boa parte disso sai
+            do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu fundei em 2020 e cuido até
+            hoje.
+          </p>
+
+          <Commits />
+
+          <div className="tabs" id="trabalho">
+            <button aria-pressed={tab === 'trabalho'} onClick={() => setTab('trabalho')}>trabalho</button>
+            <span aria-hidden="true">/</span>
+            <button aria-pressed={tab === 'stack'} onClick={() => setTab('stack')}>o que eu uso</button>
+          </div>
+          {tab === 'trabalho' ? (
+            <ul className="jobs">
+              {experience.map((e) => (
+                <li key={e.company}>
+                  <details>
+                    <summary>
+                      <b>{e.company.toLowerCase()}</b>
+                      <span>{e.role}</span>
+                      <span>{e.period}</span>
+                    </summary>
+                    <p>
+                      {e.description}
+                      {e.href && (
+                        <>
+                          {' '}
+                          <Out href={e.href}>entrar</Out>
+                        </>
+                      )}
+                    </p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="stack">
+              <b>c#</b> é a principal, pra app e ferramenta. <b>kotlin</b> quando é app de desktop, <b>python</b>{' '}
+              quando é bot, automação ou script rápido. site é <b>typescript</b> e <b>react</b>, com o css escrito na
+              mão. <b>elixir</b> é a curiosidade séria.
+            </p>
+          )}
+          <img className="bomb" src={`${assets}bomb.webp`} alt="" width={440} height={403} />
+        </section>
+
         <section id="projetos" aria-labelledby="projetos-t">
           <h2 id="projetos-t">projetos</h2>
-          {featured.map((p) => (
-            <figure className="feat" key={p.name}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-                <img
-                  src={`${assets}${p.image?.file}`}
-                  alt={p.image?.alt}
-                  width={p.image?.width}
-                  height={p.image?.height}
-                  loading="lazy"
-                />
-              </a>
-              <figcaption>
-                <Out href={p.href}>{p.name}</Out>
-                <span>{p.description}</span>
-              </figcaption>
-            </figure>
-          ))}
-          <ul className="list">
-            {others.map((p) => (
-              <li key={p.name}>
-                <Out href={p.href}>{p.name}</Out>
-                <span>{p.description}</span>
-              </li>
+          <ul className="shop">
+            {projects.map((p) => (
+              <Product key={p.name} project={p} />
             ))}
           </ul>
           <p className="rest">
             <Out href="https://github.com/OFabiano1?tab=repositories">o resto tá no github</Out>
-          </p>
-        </section>
-
-        <section id="trabalho" aria-labelledby="trabalho-t">
-          <Eye theme={theme} />
-          <h2 id="trabalho-t">trabalho</h2>
-          <ul className="jobs">
-            {experience.map((e) => (
-              <li key={e.company}>
-                <div className="job-head">
-                  <b>{e.href ? <Out href={e.href}>{e.company.toLowerCase()}</Out> : e.company.toLowerCase()}</b>
-                  <span>{e.period}</span>
-                </div>
-                <p>
-                  {e.role}. {e.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="stack" aria-labelledby="stack-t">
-          <h2 id="stack-t">o que eu uso</h2>
-          <p>
-            <b>c#</b> é a principal, pra app e ferramenta. <b>kotlin</b> quando é app de desktop, <b>python</b>{' '}
-            quando é bot, automação ou script rápido. site é <b>typescript</b> e <b>react</b>, com o css escrito
-            na mão. <b>elixir</b> é a curiosidade séria.
           </p>
         </section>
 
