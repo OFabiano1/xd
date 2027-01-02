@@ -31,11 +31,7 @@ html.locked {
 }
 
 .lab-tag {
-  font-size: 0.74rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--prism-primary-hover);
-  white-space: nowrap;
+  color: var(--text-primary);
 }
 
 .lab-tabs {
@@ -47,11 +43,11 @@ html.locked {
 
 .lab-tab {
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--prism-primary-border);
   color: var(--text-secondary);
-  font-size: 0.76rem;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  letter-spacing: 0;
   transition:
     color var(--motion-fast) var(--ease-standard),
     border-color var(--motion-fast) var(--ease-standard),
@@ -67,7 +63,6 @@ html.locked {
   color: var(--prism-on-primary);
   background: var(--prism-primary-hover);
   border-color: var(--prism-primary-hover);
-  box-shadow: var(--shadow-2);
 }
 
 .lab-close {
@@ -75,7 +70,7 @@ html.locked {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--prism-primary-border);
   color: var(--text-secondary);
   transition:
@@ -102,9 +97,9 @@ html.locked {
 .lab-foot {
   padding: 12px 16px;
   text-align: center;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--text-secondary);
   border-top: 1px solid var(--prism-primary-border);
 }
 
@@ -123,7 +118,6 @@ html.locked {
   border-radius: var(--radius-lg);
   border: 1px solid var(--prism-primary-border);
   background: var(--background);
-  box-shadow: var(--shadow-2);
   touch-action: none;
 }
 
@@ -146,11 +140,11 @@ html.locked {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--prism-primary-border);
   color: var(--text-secondary);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  letter-spacing: 0;
   transition:
     color var(--motion-fast) var(--ease-standard),
     border-color var(--motion-fast) var(--ease-standard),
@@ -169,9 +163,9 @@ button.lab-chip:hover {
 }
 
 .lab-caption {
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--text-secondary);
 }
 
 /* ——— objeto 3d ——— */
@@ -205,7 +199,7 @@ button.lab-chip:hover {
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 1.05rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
 
   backface-visibility: visible;
 }
@@ -214,7 +208,6 @@ button.lab-chip:hover {
   background: var(--prism-primary);
   color: var(--prism-on-primary);
   font-weight: 700;
-  box-shadow: var(--shadow-2);
 }
 
 .obj3d-face-ink::before {
@@ -249,4 +242,16 @@ button.lab-chip:hover {
 }
 .lab::backdrop {
   background: var(--background);
+}
+
+.lab-tag svg {
+  display: block;
+  height: 21px;
+  width: auto;
+}
+
+/* mesmo preto da home */
+.lab.prism-root {
+  --background: #000;
+  --surface: #000;
 }

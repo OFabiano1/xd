@@ -1,7 +1,7 @@
 {
   "name": "fabi.xd",
   "private": true,
-  "version": "7.4.1",
+  "version": "9.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/commit-mono": "^6.0.3",
     "lucide-react": "^0.454.0",
     "prism": "file:vendor/prism-1.1.0.tgz",
     "react": "^18.3.1",

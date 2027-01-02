@@ -7,13 +7,13 @@
 :root {
   color-scheme: dark;
 
-  /* shell fora do provider: espelha --background/--text-primary do Prism */
-  --shell-bg: #09090d;
-  --shell-text: #f0f0f4;
+  /* shell fora do provider: preto e branco puros, iguais aos da home */
+  --shell-bg: #000;
+  --shell-text: #fff;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --shell-bg: #fafafc;
-  --shell-text: #0b0b10;
+  --shell-bg: #fff;
+  --shell-text: #000;
 }
