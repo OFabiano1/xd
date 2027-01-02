@@ -3,20 +3,23 @@ import type { ReactNode } from 'react'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
-import { projects, type Project } from '../data/projects.ts'
+import { projects } from '../data/projects.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
 import { barcode } from '../pixel/barcode.ts'
-import { Eye, Horizon } from '../pixel/Dither.tsx'
-import { Item, Pixels } from '../pixel/Pixels.tsx'
-import { pond } from '../pixel/pond.ts'
+import { Eye } from '../pixel/Eye.tsx'
+import { Pixels } from '../pixel/Pixels.tsx'
 import { face, star } from '../pixel/sprites.ts'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
 // só aparece com dado real; o mock local não vira conteúdo
 const listening = !spotify.isMocked && spotify.tracks.length > 0
+
+const assets = `${import.meta.env.BASE_URL}assets/`
+const featured = projects.filter((p) => p.image).sort((a, b) => a.name.localeCompare(b.name))
+const others = projects.filter((p) => !p.image)
 
 const code = barcode('FABI.XD')
 
@@ -29,25 +32,20 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-function Product({ project }: { project: Project }) {
-  const [on, setOn] = useState(false)
+/** O fundo da página inteira. Começa parado pra quem pede menos movimento. */
+function Backdrop({ playing }: { playing: boolean }) {
+  const video = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const el = video.current!
+    el.muted = true // o react não escreve o atributo, e sem ele o autoplay é barrado
+    if (playing) void el.play().catch(() => {}) // modo de pouca energia: fica no quadro parado
+    else el.pause()
+  }, [playing])
   return (
-    <li>
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(true)}
-        onPointerLeave={() => setOn(false)}
-        onFocus={() => setOn(true)}
-        onBlur={() => setOn(false)}
-      >
-        <Item name={project.name} playing={on} />
-        <b>{project.name}</b>
-        <span className="item-desc">{project.description}</span>
-        <span className="sr-only"> (abre em nova aba)</span>
-      </a>
-    </li>
+    <video ref={video} className="backdrop" poster={`${assets}fundo.webp`} loop muted playsInline preload={playing ? 'auto' : 'none'} aria-hidden="true" tabIndex={-1}>
+      <source src={`${assets}fundo.webm`} type='video/webm; codecs="av01.0.08M.08"' />
+      <source src={`${assets}fundo.mp4`} type="video/mp4" />
+    </video>
   )
 }
 
@@ -72,17 +70,7 @@ export default function Home() {
   const [sound, setSound] = useState(soundEnabled)
   const [copied, setCopied] = useState('')
   const copyTimer = useRef(0)
-  const water = useRef<HTMLCanvasElement>(null)
-  const hero = useRef<HTMLDivElement>(null)
-
-  useEffect(() => pond.setTheme(theme), [theme])
-  useEffect(() => {
-    const off = pond.mount(water.current!, [...hero.current!.querySelectorAll<HTMLElement>('.brand, nav, .intro > *, .feed')])
-    const d = new Date()
-    // primeira semana do ano: o número novo aparece no fundo do lago
-    if (d.getMonth() === 0 && d.getDate() <= 7) pond.say(String(d.getFullYear()), 7)
-    return off
-  }, [])
+  const [moving, setMoving] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // o terminal também liga e desliga o som
   useEffect(() => {
@@ -111,13 +99,9 @@ export default function Home() {
     <div className="page">
       <a className="skip" href="#main">pular pro conteúdo</a>
 
-      <div className="hero" ref={hero}>
-        <canvas
-          ref={water}
-          className="water"
-          role="img"
-          aria-label="um lago escuro visto de cima, com axolotes em pixel nadando"
-        />
+      <Backdrop playing={moving} />
+
+      <div className="hero">
         <header className="top">
           <a href="#" className="brand" aria-label="fabi.xd, voltar pro topo">
             <Pixels sprite={star} />
@@ -145,15 +129,37 @@ export default function Home() {
             fundei em 2020 e cuido até hoje.
           </p>
         </div>
-        <button className="feed" onClick={() => pond.feed()}>jogar comida</button>
+        <button className="still" onClick={() => setMoving(!moving)}>
+          {moving ? 'parar o fundo' : 'mexer o fundo'}
+        </button>
       </div>
 
       <main id="main" tabIndex={-1}>
         <section id="projetos" aria-labelledby="projetos-t">
           <h2 id="projetos-t">projetos</h2>
-          <ul className="shop">
-            {projects.map((p) => (
-              <Product key={p.name} project={p} />
+          {featured.map((p) => (
+            <figure className="feat" key={p.name}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                <img
+                  src={`${assets}${p.image?.file}`}
+                  alt={p.image?.alt}
+                  width={p.image?.width}
+                  height={p.image?.height}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <Out href={p.href}>{p.name}</Out>
+                <span>{p.description}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <ul className="list">
+            {others.map((p) => (
+              <li key={p.name}>
+                <Out href={p.href}>{p.name}</Out>
+                <span>{p.description}</span>
+              </li>
             ))}
           </ul>
           <p className="rest">
@@ -161,52 +167,46 @@ export default function Home() {
           </p>
         </section>
 
-        <div className="about">
+        <section id="trabalho" aria-labelledby="trabalho-t">
           <Eye theme={theme} />
-          <div>
-            <section id="trabalho" aria-labelledby="trabalho-t">
-              <h2 id="trabalho-t">trabalho</h2>
-              <ul className="jobs">
-                {experience.map((e) => (
-                  <li key={e.company}>
-                    <div className="job-head">
-                      <b>{e.href ? <Out href={e.href}>{e.company.toLowerCase()}</Out> : e.company.toLowerCase()}</b>
-                      <span>{e.period}</span>
-                    </div>
-                    <p>
-                      {e.role}. {e.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+          <h2 id="trabalho-t">trabalho</h2>
+          <ul className="jobs">
+            {experience.map((e) => (
+              <li key={e.company}>
+                <div className="job-head">
+                  <b>{e.href ? <Out href={e.href}>{e.company.toLowerCase()}</Out> : e.company.toLowerCase()}</b>
+                  <span>{e.period}</span>
+                </div>
+                <p>
+                  {e.role}. {e.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            <section id="stack" aria-labelledby="stack-t">
-              <h2 id="stack-t">o que eu uso</h2>
-              <p>
-                <b>c#</b> é a principal, pra app e ferramenta. <b>kotlin</b> quando é app de desktop, <b>python</b>{' '}
-                quando é bot, automação ou script rápido. site é <b>typescript</b> e <b>react</b>, com o css escrito
-                na mão. <b>elixir</b> é a curiosidade séria.
-              </p>
-            </section>
+        <section id="stack" aria-labelledby="stack-t">
+          <h2 id="stack-t">o que eu uso</h2>
+          <p>
+            <b>c#</b> é a principal, pra app e ferramenta. <b>kotlin</b> quando é app de desktop, <b>python</b>{' '}
+            quando é bot, automação ou script rápido. site é <b>typescript</b> e <b>react</b>, com o css escrito
+            na mão. <b>elixir</b> é a curiosidade séria.
+          </p>
+        </section>
 
-            {listening && (
-              <section id="ouvindo" aria-labelledby="ouvindo-t">
-                <h2 id="ouvindo-t">ouvindo</h2>
-                <ul className="tracks">
-                  {spotify.tracks.slice(0, 3).map((t, i) => (
-                    <li key={`${t.name}-${i}`}>
-                      <Out href={t.url}>{t.name.toLowerCase()}</Out>, {t.artist.toLowerCase()}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-        </div>
+        {listening && (
+          <section id="ouvindo" aria-labelledby="ouvindo-t">
+            <h2 id="ouvindo-t">ouvindo</h2>
+            <ul className="tracks">
+              {spotify.tracks.slice(0, 3).map((t, i) => (
+                <li key={`${t.name}-${i}`}>
+                  <Out href={t.url}>{t.name.toLowerCase()}</Out>, {t.artist.toLowerCase()}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
-
-      <Horizon theme={theme} />
 
       <footer className="foot" id="contato">
         <div className="mail">

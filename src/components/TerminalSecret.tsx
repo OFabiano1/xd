@@ -3,7 +3,6 @@ import { useTheme } from '../hooks/useTheme.tsx'
 import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
-import { pond } from '../pixel/pond.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
@@ -77,9 +76,6 @@ export default function TerminalSecret() {
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
-          'cutuca      cutuca um axolote',
-          'comida      joga comida no lago',
-          'escreve <x> escreve o que você quiser no fundo do lago',
           'lab         abre o lab (partículas, pong, objeto 3d)',
           'sala        a sala secreta (dica: ctrl + alt + shift + w)',
           'caos        não pergunta, só digita',
@@ -91,7 +87,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v9, uma página só e um lago de axolotes.',
+          'fabi.xd v9, uma página só em cima de um fundo que não para.',
         ])
         break
       case 'projetos':
@@ -137,18 +133,6 @@ export default function TerminalSecret() {
         }
         break
       }
-      case 'cutuca':
-        toPond(() => pond.poke())
-        break
-      case 'comida':
-        toPond(() => pond.feed())
-        break
-      case 'escreve': {
-        const text = raw.trim().slice('escreve'.length).trim().slice(0, 80)
-        if (!text) print('sys', 'uso: escreve <o que você quiser>')
-        else toPond(() => pond.say(text, 6 + text.length * 0.2))
-        break
-      }
       case 'caos':
         print('sys', 'o caos chegou por 8 segundos. bug benigno.')
         document.body.classList.add('chaos')
@@ -182,13 +166,6 @@ export default function TerminalSecret() {
 
   const close = () => setOpen(false)
 
-  // o lago fica no topo, então sobe a página junto
-  const toPond = (act: () => void) => {
-    close()
-    window.scrollTo({ top: 0 })
-    act()
-  }
-
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       run(value)
@@ -203,9 +180,6 @@ export default function TerminalSecret() {
         'social',
         'tema',
         'som',
-        'cutuca',
-        'comida',
-        'escreve ',
         'lab',
         'sala',
         'caos',

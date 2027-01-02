@@ -1,5 +1,5 @@
-/* home — preto seco, bicho em pixel, rodapé invertido.
-   Espaço, raio, movimento e os roxos vêm do Prism; preto e branco puros são deste site. */
+/* home — o vídeo fica fixo atrás de tudo e o texto vem em blocos chapados por cima.
+   Preto e branco puros são deste site; cinzas e fontes base vêm do Prism. */
 
 @font-face {
   font-family: 'Commit Mono';
@@ -16,8 +16,8 @@
   --foot-paper: #ebebf5;
   --foot-soft: #55555f;
   --edge: clamp(20px, 3.4vw, 56px);
+  --slab: min(46rem, 74vw);
   position: relative;
-  background: var(--paper);
   color: var(--soft);
   font-family: 'Commit Mono', var(--font-mono);
   font-size: 15px;
@@ -80,61 +80,68 @@
   transform: none;
 }
 
-/* lago */
-.hero {
+/* fundo */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  object-fit: cover;
+  background: #000;
+}
+
+.hero,
+.page main,
+.foot {
   position: relative;
+}
+
+.hero {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: flex-start;
+  min-height: 100vh;
   min-height: 100svh;
 }
 
-.water {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-/* o texto fica em cima da água sem roubar o clique dela */
-.top,
-.intro {
-  position: relative;
-  pointer-events: none;
-}
-
-.top a,
-.top button,
-.intro a {
-  pointer-events: auto;
+/* todo texto em cima do vídeo tem chão liso embaixo */
+.brand,
+.top nav,
+.intro,
+.still,
+.page main > section {
+  background: var(--paper);
 }
 
 .top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   gap: 16px;
-  padding: 16px var(--edge);
+  width: 100%;
 }
 
 .page .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding: 12px 20px 12px var(--edge);
   font-weight: 600;
   text-decoration: none;
 }
 
 .brand svg {
-  width: 42px;
-  height: 42px;
+  width: 51px;
+  height: 48px;
 }
 
 .top nav {
   display: flex;
-  margin-right: -10px;
+  align-items: center;
+  padding: 0 calc(var(--edge) - 10px) 0 10px;
 }
 
 .page nav a,
@@ -145,115 +152,100 @@
 }
 
 .page nav a:hover,
-.top nav button:hover {
+.top nav button:hover,
+.still:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 .intro {
-  max-width: calc(35rem + 2 * var(--edge));
+  width: min(var(--slab), 100%);
   margin-top: 40vh;
-  padding: 0 var(--edge) 32px;
+  padding: 32px var(--edge) 36px;
   color: var(--ink);
 }
 
 .intro p {
+  max-width: 35rem;
   margin-top: 12px;
 }
 
-.feed {
+.still {
   position: absolute;
-  right: calc(var(--edge) - 10px);
-  bottom: 24px;
-  padding: 10px;
-  color: var(--soft);
-}
-
-.feed:hover {
+  right: 0;
+  bottom: 0;
+  padding: 12px var(--edge) 12px 20px;
   color: var(--ink);
 }
 
-/* catálogo */
-.page main > section,
-.about {
-  padding-inline: var(--edge);
-}
-
+/* blocos */
 .page main {
-  padding-top: 112px;
+  display: grid;
+  gap: 128px;
+  padding-block: 128px;
 }
 
-.shop {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 72px clamp(24px, 5vw, 88px);
+.page main > section {
+  width: min(var(--slab), 100%);
+  padding: 40px var(--edge) 48px;
+  scroll-margin-top: 48px;
+}
+
+.feat {
+  margin-top: 24px;
+}
+
+.feat + .feat,
+.list {
   margin-top: 40px;
 }
 
-.page .shop a {
-  display: block;
-  color: var(--soft);
-  text-decoration: none;
-}
-
-.item-art {
+.feat img {
   display: block;
   width: 100%;
-  max-width: 300px;
-  aspect-ratio: 1;
-  margin: 0 auto 20px;
-  image-rendering: pixelated;
-  filter: invert(1);
+  height: auto;
 }
 
-[data-theme='light'] :is(.item-art, .eye) {
-  filter: none;
+.feat figcaption {
+  margin-top: 12px;
 }
 
-.item-desc {
+.feat figcaption > span,
+.list li > span {
   display: block;
-  max-width: 36ch;
 }
 
-.shop a:hover b,
-.shop a:focus-visible b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.feat figcaption > a,
+.list a {
+  font-weight: 600;
+}
+
+.list li + li {
+  margin-top: 16px;
 }
 
 .rest {
-  margin-top: 64px;
-}
-
-/* olho + trabalho */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px clamp(40px, 7vw, 120px);
-  align-items: center;
-  margin-top: 128px;
-  padding-bottom: 96px;
+  margin-top: 40px;
 }
 
 .eye {
   display: block;
-  width: 100%;
+  width: calc(100% + 2 * var(--edge));
+  margin: -40px calc(-1 * var(--edge)) 32px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 62%;
   image-rendering: pixelated;
   filter: invert(1);
 }
 
-.about > div {
-  max-width: 34rem;
-}
-
-.about section + section {
-  margin-top: 48px;
+[data-theme='light'] .eye {
+  filter: none;
 }
 
 .jobs,
-.about h2 + p,
+.page main h2 + p,
 .tracks {
   margin-top: 12px;
 }
@@ -269,14 +261,7 @@
   gap: 0 16px;
 }
 
-/* rodapé: a página vira do avesso */
-.horizon {
-  display: block;
-  width: 100%;
-  height: clamp(240px, 42vh, 400px);
-  image-rendering: pixelated;
-}
-
+/* rodapé: do avesso do resto */
 .page .foot {
   --ink: var(--foot-ink);
   --soft: var(--foot-soft);
@@ -374,24 +359,6 @@
 }
 
 @media (max-width: 860px) {
-  .shop {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 56px 24px;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    margin-top: 96px;
-  }
-
-  .eye {
-    width: calc(100% + 2 * var(--edge));
-    max-width: none;
-    margin-inline: calc(-1 * var(--edge));
-    aspect-ratio: 1;
-    object-fit: cover;
-  }
-
   .links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -406,6 +373,35 @@
   }
 }
 
+@media (max-width: 767px) {
+  .page {
+    --slab: 100%;
+  }
+
+  .page main {
+    gap: 96px;
+    padding-block: 96px;
+  }
+
+  /* sem espaço do lado do texto: o botão vai pra cima do bloco */
+  .still {
+    position: static;
+    order: 1;
+    margin-top: auto;
+    align-self: flex-end;
+    padding-right: 20px;
+  }
+
+  .intro {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .top {
+    margin-bottom: 30vh;
+  }
+}
+
 @media (max-width: 560px) {
   .page,
   .page h1,
@@ -413,12 +409,25 @@
     font-size: 14px;
   }
 
+  .page .brand {
+    padding: 8px 12px 8px var(--edge);
+  }
+
+  .brand svg {
+    width: 34px;
+    height: 32px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
   .top {
-    gap: 8px;
+    gap: 0;
   }
 
   .top nav {
-    margin-right: -5px;
+    padding: 0 15px 0 5px;
   }
 
   .page nav a,
@@ -428,27 +437,6 @@
 
   .page .mail-to {
     font-size: 7.3vw;
-  }
-
-  .brand span {
-    display: none;
-  }
-
-  .intro {
-    margin-top: 44svh;
-    padding-bottom: 8px;
-  }
-
-  .feed {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    align-self: flex-start;
-    margin: 0 0 16px calc(var(--edge) - 10px);
-  }
-
-  .item-art {
-    margin-bottom: 12px;
   }
 
   .bars {
