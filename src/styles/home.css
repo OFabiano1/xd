@@ -16,7 +16,6 @@
   --foot-paper: #ebebf5;
   --foot-soft: #55555f;
   --edge: clamp(20px, 3.4vw, 56px);
-  --unlit: #5f5f6b;
   --chip: #17171c;
   --slab: 48rem;
   --pad: clamp(20px, 4vw, 40px);
@@ -31,7 +30,6 @@
   --ink: #000;
   --paper: #fff;
   --soft: #55555f;
-  --unlit: #8b8b96;
   --chip: #ececf0;
   --foot-ink: #fff;
   --foot-paper: #000;
@@ -173,11 +171,12 @@
   scroll-margin-top: 160px;
 }
 
-/* segunda tela: o painel de led de um lado, o texto do outro, de ponta a ponta */
-.page main > .split {
+/* segunda tela: o lago, de ponta a ponta, com o texto boiando */
+.page main > .lake {
   --bar: 58px;
-  display: grid;
-  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   width: 100%;
   min-height: calc(100svh - var(--bar));
   padding: 0;
@@ -185,88 +184,62 @@
   scroll-margin-top: calc(var(--bar) - 24px);
 }
 
-/* é um led: fica escuro nos dois temas */
-.panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 420px;
-  background: var(--prism-neutral-950);
-  color: var(--prism-neutral-400);
-}
-
-.panel canvas {
-  display: block;
-  flex: 1 1 0;
+.lake canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 0;
-  min-height: 0;
+  height: 100%;
   cursor: pointer;
   touch-action: manipulation;
 }
 
-.panel-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px 20px;
-  padding: 10px var(--edge);
+/* o texto fica em cima da água sem roubar o clique dela */
+.intro {
+  position: relative;
+  max-width: calc(36rem + 2 * var(--edge));
+  padding: 40vh var(--edge) 40px;
+  pointer-events: none;
 }
 
-/* as fases dele em fila; só a de agora tem nome */
-.moods {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--prism-neutral-100);
+.intro a {
+  pointer-events: auto;
 }
 
-.moods i {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  background: var(--prism-neutral-700);
+.page .intro h2 {
+  width: fit-content;
+  padding-bottom: 24px;
+  font-size: clamp(36px, 4.3vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
 }
 
-.panel-ctl {
-  display: flex;
-  gap: 20px;
-}
-
-.panel-ctl button {
-  padding-block: 10px;
-  color: var(--prism-neutral-100);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-.panel-ctl button:hover {
-  text-decoration-thickness: 2px;
-}
-
-.lit {
-  align-self: center;
-  max-width: 21ch;
-  padding: 48px clamp(28px, 5vw, 88px);
-  box-sizing: content-box;
-  color: var(--unlit);
-  font-size: clamp(28px, 3.3vw, 56px);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.05em;
+.lit + .lit {
+  padding-top: 16px;
 }
 
 .lit span {
-  transition: color 200ms;
+  opacity: 0.3;
+  transition: opacity 200ms;
 }
 
-.lit .on {
+.lit .on,
+.lit .sr-only {
+  opacity: 1;
+}
+
+.feed {
+  position: absolute;
+  right: calc(var(--edge) - 10px);
+  bottom: 30px;
+  padding: 10px;
+  color: var(--soft);
+}
+
+.feed:hover {
   color: var(--ink);
 }
 
-/* crachá: pendurado no pé do painel, no meio do que sobra à esquerda da coluna */
+/* crachá: pendurado no pé do lago, no meio do que sobra à esquerda da coluna */
 .pass {
   position: absolute;
   top: 100%;
@@ -410,10 +383,6 @@
   object-position: 80% 50%;
 }
 
-.bio {
-  margin-top: 24px;
-}
-
 /* a cara do axolote no meio da frase */
 .inline {
   height: 1em;
@@ -555,67 +524,54 @@
 }
 
 /* projetos */
-.shop {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 32px;
-  margin-top: 24px;
+.page #projetos h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
 }
 
-.page .shop a {
-  display: block;
+/* a linha inteira é o link */
+.projects {
+  margin: 12px -12px 0;
+}
+
+.page .projects a {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 14px;
+  gap: 20px;
+  align-items: start;
+  padding: 12px;
   color: var(--soft);
   text-decoration: none;
 }
 
-.item-art {
+.projects b {
   display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  image-rendering: pixelated;
-  filter: invert(1);
 }
 
-[data-theme='light'] .item-art {
-  filter: none;
+.dot-icon {
+  width: 48px;
+  height: 48px;
+  margin-top: 3px;
 }
 
-.item-pic {
-  position: relative;
-  display: block;
-  margin-bottom: 12px;
+.out {
+  width: 14px;
+  height: 14px;
+  margin-top: 6px;
 }
 
-.item-go {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 28px;
-  height: 28px;
-  padding: 7px;
+.projects a:hover,
+.projects a:focus-visible {
   background: var(--chip);
+}
+
+.projects a:hover svg,
+.projects a:focus-visible svg {
   color: var(--ink);
 }
 
-.shop a:hover .item-go,
-.shop a:focus-visible .item-go {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.item-desc {
-  display: block;
-}
-
-.shop a:hover b,
-.shop a:focus-visible b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
 .rest {
-  margin-top: 40px;
+  margin-top: 24px;
 }
 
 .tracks {
@@ -870,7 +826,7 @@
     width: 190px;
   }
 
-  .page main > .split {
+  .page main > .lake {
     margin-bottom: 232px;
   }
 
@@ -889,24 +845,20 @@
     padding-top: 72px;
   }
 
-  .page main > .split {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+  .intro {
+    padding-bottom: 8px;
   }
 
-  .panel {
-    height: min(62svh, 480px);
-    min-height: 340px;
+  .feed {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-start;
+    margin: 0 calc(var(--edge) - 10px) 24px;
   }
 
   .pass {
     left: 50%;
-  }
-
-  .lit {
-    max-width: none;
-    padding: 48px var(--pad) 56px;
-    box-sizing: border-box;
   }
 
   .who {
@@ -929,11 +881,6 @@
   .jobs summary span:nth-child(2) {
     grid-row: 2;
     grid-column: 1 / -1;
-  }
-
-  .shop {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 24px;
   }
 
   .page .mail-to {

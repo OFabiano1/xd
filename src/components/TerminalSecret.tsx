@@ -3,7 +3,7 @@ import { useTheme } from '../hooks/useTheme.tsx'
 import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
-import { panel } from '../panel/engine.ts'
+import { pond } from '../pixel/pond.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
@@ -73,14 +73,13 @@ export default function TerminalSecret() {
           'whoami      quem eu sou, versão curta',
           'projetos    meus projetos',
           'stack       o que eu uso no dia a dia',
-          'ir <seção>  vai pra axolote, projetos, trabalho, ouvindo ou contato',
+          'ir <seção>  vai pra lago, projetos, trabalho, ouvindo ou contato',
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
-          'cutuca      acorda o axolote. de novo, e ele ri',
-          'comida      joga comida no painel',
-          'painel <x>  escreve o que você quiser no painel',
-          'fogos       solta fogos',
+          'cutuca      cutuca um axolote',
+          'comida      joga comida no lago',
+          'escreve <x> escreve o que você quiser no fundo do lago',
           'lab         abre o lab (partículas, pong, objeto 3d)',
           'sala        a sala secreta (dica: ctrl + alt + shift + w)',
           'caos        não pergunta, só digita',
@@ -92,7 +91,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v9, uma página só em cima de um fundo que não para.',
+          'fabi.xd v9, uma página só e um lago de axolotes.',
         ])
         break
       case 'projetos':
@@ -128,8 +127,8 @@ export default function TerminalSecret() {
       }
       case 'ir': {
         const target = cmd.split(/\s+/)[1]
-        if (!['axolote', 'projetos', 'trabalho', 'ouvindo', 'contato'].includes(target)) {
-          print('sys', 'uso: ir axolote | projetos | trabalho | ouvindo | contato')
+        if (!['lago', 'projetos', 'trabalho', 'ouvindo', 'contato'].includes(target)) {
+          print('sys', 'uso: ir lago | projetos | trabalho | ouvindo | contato')
         } else if (!document.getElementById(target)) {
           print('sys', `${target} não tá na página agora.`)
         } else {
@@ -139,18 +138,15 @@ export default function TerminalSecret() {
         break
       }
       case 'cutuca':
-        showPanel(() => panel.poke())
+        toPond(() => pond.poke())
         break
       case 'comida':
-        showPanel(() => panel.feed())
+        toPond(() => pond.feed())
         break
-      case 'fogos':
-        showPanel(() => panel.show('fogos', 8))
-        break
-      case 'painel': {
-        const text = raw.trim().slice('painel'.length).trim().slice(0, 80)
-        if (!text) print('sys', 'uso: painel <o que você quiser escrever>')
-        else showPanel(() => panel.show(text, 6 + text.length * 0.2))
+      case 'escreve': {
+        const text = raw.trim().slice('escreve'.length).trim().slice(0, 80)
+        if (!text) print('sys', 'uso: escreve <o que você quiser>')
+        else toPond(() => pond.say(text, 6 + text.length * 0.2))
         break
       }
       case 'caos':
@@ -186,10 +182,10 @@ export default function TerminalSecret() {
 
   const close = () => setOpen(false)
 
-  // o painel é a segunda seção: leva a página até ele antes
-  const showPanel = (act: () => void) => {
+  // o lago é a segunda seção: leva a página até ele antes
+  const toPond = (act: () => void) => {
     close()
-    document.getElementById('axolote')?.scrollIntoView()
+    document.getElementById('lago')?.scrollIntoView()
     act()
   }
 
@@ -209,14 +205,13 @@ export default function TerminalSecret() {
         'som',
         'cutuca',
         'comida',
-        'painel ',
-        'fogos',
+        'escreve ',
         'lab',
         'sala',
         'caos',
         'clear',
         'exit',
-        'ir axolote',
+        'ir lago',
         'ir projetos',
         'ir trabalho',
         'ir ouvindo',

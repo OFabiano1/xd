@@ -4,7 +4,7 @@ import { useKeys } from '../hooks/useKeys.ts'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import { experience } from '../data/experience.ts'
-import { projects, type Project } from '../data/projects.ts'
+import { projects } from '../data/projects.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
@@ -13,10 +13,10 @@ import Lit from '../components/Lit.tsx'
 import Pass from '../components/Pass.tsx'
 import Pet from '../components/Pet.tsx'
 import Sticker from '../components/Sticker.tsx'
-import Panel from '../panel/Panel.tsx'
 import { barcode } from '../pixel/barcode.ts'
-import { Item, Pixels } from '../pixel/Pixels.tsx'
-import { arrow, axolotl, face, moon, pause, resume, sun } from '../pixel/sprites.ts'
+import { Dots, Pixels } from '../pixel/Pixels.tsx'
+import { pond } from '../pixel/pond.ts'
+import { arrow, axolotl, face, icons, moon, pause, resume, sun } from '../pixel/sprites.ts'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
@@ -31,7 +31,7 @@ const tape = 'clica onde não devia * '.repeat(40)
 
 const sections = [
   ['inicio', 'início'],
-  ['axolote', 'axolote'],
+  ['lago', 'lago'],
   ['projetos', 'projetos'],
   ['contato', 'contato'],
 ] as const
@@ -66,28 +66,34 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-function Product({ project }: { project: Project }) {
-  const [on, setOn] = useState(false)
+/** O lago: o mesmo texto da primeira versão, com os axolotes nadando atrás. */
+function Lake({ theme, playing }: { theme: 'dark' | 'light'; playing: boolean }) {
+  const water = useRef<HTMLCanvasElement>(null)
+  const text = useRef<HTMLDivElement>(null)
+  useEffect(() => pond.setTheme(theme), [theme])
+  useEffect(() => pond.pause(!playing), [playing])
+  // em cima de cada bloco de texto o bicho passa apagado
+  useEffect(() => pond.mount(water.current!, [...text.current!.children] as HTMLElement[]), [])
   return (
-    <li>
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(true)}
-        onPointerLeave={() => setOn(false)}
-        onFocus={() => setOn(true)}
-        onBlur={() => setOn(false)}
-      >
-        <span className="item-pic">
-          <Item name={project.name} playing={on} />
-          <Pixels sprite={arrow} className="item-go" />
-        </span>
-        <b>{project.name}</b>
-        <span className="item-desc">{project.description}</span>
-        <span className="sr-only"> (abre em nova aba)</span>
-      </a>
-    </li>
+    <section className="lake" id="lago" aria-labelledby="lago-t">
+      <canvas ref={water} role="img" aria-label="um lago visto de cima, com axolotes em pixel nadando" />
+      <div className="intro" ref={text}>
+        <h2 id="lago-t">
+          oi, eu sou <br />o fabi.
+        </h2>
+        <Lit>
+          sou <b>dev e criador</b>. faço <b>site</b>, <b>bot</b>, <b>ferramenta</b> e uns experimentos que quase sempre
+          nascem de curiosidade. tenho <b>mania de detalhe</b>: quanto a página demora pra abrir, como ela fica no
+          escuro, o que acontece quando alguém clica onde não devia.
+        </Lit>
+        <Lit>
+          boa parte disso sai do <Pixels sprite={axolotl} className="inline" />{' '}
+          <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu fundei em 2020 e cuido até hoje.
+        </Lit>
+      </div>
+      <button className="feed" onClick={() => pond.feed()}>jogar comida</button>
+      <Pass photo={`${assets}olho.webp`} playing={playing} />
+    </section>
   )
 }
 
@@ -210,13 +216,6 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="bio">
-            faço site, bot, ferramenta e uns experimentos que quase sempre nascem de curiosidade. boa parte disso sai
-            do <Pixels sprite={axolotl} className="inline" />{' '}
-            <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a comunidade que eu fundei em 2020 e cuido até
-            hoje.
-          </p>
-
           <Commits />
 
           <div className="tabs" id="trabalho">
@@ -257,17 +256,23 @@ export default function Home() {
           <Sticker src={`${assets}bomb.webp`} />
         </section>
 
-        <section className="split" id="axolote" aria-label="o painel do axolote">
-          <Panel playing={moving} />
-          <Lit text="oi, eu sou o fabi. tenho mania de detalhe: quanto a página demora pra abrir, como ela fica no escuro, o que acontece quando alguém clica onde não devia." />
-          <Pass photo={`${assets}olho.webp`} playing={moving} />
-        </section>
+        <Lake theme={theme} playing={moving} />
 
         <section id="projetos" aria-labelledby="projetos-t">
           <h2 id="projetos-t">projetos</h2>
-          <ul className="shop">
+          <ul className="projects">
             {projects.map((p) => (
-              <Product key={p.name} project={p} />
+              <li key={p.name}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer">
+                  <Dots sprite={icons[p.name]} className="dot-icon" />
+                  <span>
+                    <b>{p.name}</b>
+                    {p.description}
+                  </span>
+                  <Pixels sprite={arrow} className="out" />
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </li>
             ))}
           </ul>
           <p className="rest">

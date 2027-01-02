@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { Children, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 
-/** Texto que acende palavra por palavra conforme a página rola. */
-export default function Lit({ text }: { text: string }) {
+/** Parágrafo que acende palavra por palavra conforme entra na tela. Negrito e link acendem inteiros. */
+export default function Lit({ children }: { children: ReactNode }) {
   const el = useRef<HTMLParagraphElement>(null)
-  const words = text.split(' ')
+  const parts = Children.toArray(children).flatMap((c): ReactNode[] => (typeof c === 'string' ? (c.match(/\S+\s*|\s+/g) ?? []) : [c]))
+  const total = parts.length
   const [lit, setLit] = useState(0)
 
   useEffect(() => {
-    const total = text.split(' ').length
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setLit(total)
     const update = () => {
       const r = el.current!.getBoundingClientRect()
       const vh = window.innerHeight
-      // começa quando o texto entra e termina quando o pé dele passa de 88% da tela
-      const from = vh * 0.95
-      const to = vh * 0.88 - r.height
-      setLit(Math.round(total * Math.min(1, Math.max(0, (from - r.top) / (from - to)))))
+      // começa quando o topo aparece e termina com o pé um pouco acima da borda de baixo
+      const done = (vh - r.top) / (r.height + vh * 0.03)
+      setLit(Math.round(total * Math.min(1, Math.max(0, done))))
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -24,13 +24,13 @@ export default function Lit({ text }: { text: string }) {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [text])
+  }, [total])
 
   return (
     <p className="lit" ref={el}>
-      {words.map((w, i) => (
+      {parts.map((part, i) => (
         <span key={i} className={i < lit ? 'on' : undefined}>
-          {w}{' '}
+          {part}
         </span>
       ))}
     </p>

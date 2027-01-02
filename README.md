@@ -46,14 +46,13 @@ O resto do desenho tá em `src/pixel/`:
 
 | arquivo | o que tem |
 | --- | --- |
-| `sprites.ts` | o axolote (a logo), o `[xD]` do rodapé e as peças das cenas, em texto |
-| `scenes.ts` | a cena de cada projeto; a chave é o nome do projeto |
-| `Pixels.tsx` | transforma esse texto em SVG, e o canvas de cada projeto |
+| `sprites.ts` | o axolote (a logo), o `[xD]` do rodapé e os ícones, em texto; `icons` é o dos projetos |
+| `Pixels.tsx` | transforma esse texto em SVG, de quadradinho ou de bolinha |
+| `pond.ts` | o lago: nado, comida e o que ele escreve no fundo |
 | `barcode.ts` | o código de barras do rodapé (Code 39, diz FABI.XD) |
 | `font.ts` | a letra 5×7 |
 
-O painel fica em `src/panel/`: `engine.ts` é o bicho e o led, `sprites.ts` o corpo dele,
-`scenes.ts` os fogos (1 a 7 de janeiro) e o letreiro. Pelo terminal dá pra escrever nele: `painel oi`.
+Pelo terminal dá pra escrever no fundo do lago: `escreve oi`.
 
 O selo é o `public/assets/88x31.png`. Pra usar:
 
@@ -65,9 +64,9 @@ O selo é o `public/assets/88x31.png`. Pra usar:
 
 | seção | o que mostra |
 | --- | --- |
-| primeira tela | quem eu sou, as fotos, os commits do último ano, trabalho e o que eu uso |
-| axolote | um painel de led com um axolote dentro: dorme, acorda, come e ri. Do lado, um texto que acende na rolagem e um crachá que dá pra puxar |
-| projetos | o que eu tenho no GitHub; passa o mouse que o desenho anda |
+| primeira tela | as fotos, as redes, os commits do último ano, trabalho e o que eu uso |
+| lago | quem eu sou, com axolotes nadando atrás; clica na água que cai comida. Embaixo tem um crachá que dá pra puxar |
+| projetos | o que eu tenho no GitHub |
 | ouvindo | as 3 últimas músicas que tocaram no meu Spotify; só aparece quando tem dado de verdade |
 | contato | e-mail, redes, que horas são aqui, as teclas e o meu selo de 88x31 |
 
@@ -103,7 +102,7 @@ O texto da página sai dos arquivos em `src/data/`:
 | arquivo | o que tem |
 | --- | --- |
 | `experience.ts` | trabalhos; `status: 'paused'` marca os que já acabaram |
-| `projects.ts` | projetos; projeto novo também pede uma cena em `src/pixel/scenes.ts` |
+| `projects.ts` | projetos; projeto novo também pede um desenho em `icons`, no `src/pixel/sprites.ts` |
 | `stack.ts` | linguagens e ferramentas que o terminal lista; o resumo da página tá no `Home.tsx` |
 | `socials.ts` | redes e e-mail |
 | `spotify.json` | o deploy gera sozinho, não mexe na mão |
