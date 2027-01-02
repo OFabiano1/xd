@@ -342,9 +342,20 @@
   position: absolute;
   left: calc(100% - 40px);
   bottom: -96px;
+  z-index: 1;
   width: 300px;
   height: auto;
-  pointer-events: none;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .bomb {
+    cursor: grab;
+  }
+
+  .bomb:active {
+    cursor: grabbing;
+  }
 }
 
 /* projetos */
@@ -391,6 +402,38 @@
 
 .tracks {
   margin-top: 12px;
+}
+
+/* faixa dupla: a de cima vai de cabeça pra baixo e na contramão */
+.tape {
+  position: relative;
+  overflow: hidden;
+  padding-block: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(20px, 2.4vw, 32px);
+  line-height: 1.25;
+}
+
+.tape p {
+  width: max-content;
+  white-space: pre;
+  animation: tape 160s linear infinite;
+}
+
+.tape p:first-child {
+  scale: 1 -1;
+  animation-direction: reverse;
+}
+
+.tape.still p {
+  animation-play-state: paused;
+}
+
+@keyframes tape {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* rodapé: do avesso do resto */

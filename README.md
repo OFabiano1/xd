@@ -27,7 +27,7 @@ em blocos chapados. Ele fica em `public/assets/`, em três versões: `fundo.webm
 `fundo.mp4` (H.264, 2,7 MB, pra quem não abre AV1) e `fundo.webp`, o quadro que aparece antes de
 carregar.
 
-Dá pra parar no menu. Pra quem pede menos movimento no sistema, ele já começa
+Dá pra parar no menu, e a faixa de texto em cima do rodapé para junto. Pra quem pede menos movimento no sistema, ele já começa
 parado e nem baixa o vídeo. Pra trocar:
 
 ```bash

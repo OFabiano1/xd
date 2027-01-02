@@ -9,6 +9,7 @@ import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
 import Commits from '../components/Commits.tsx'
 import Pet from '../components/Pet.tsx'
+import Sticker from '../components/Sticker.tsx'
 import { barcode } from '../pixel/barcode.ts'
 import { Item, Pixels } from '../pixel/Pixels.tsx'
 import { face } from '../pixel/sprites.ts'
@@ -21,6 +22,8 @@ const listening = !spotify.isMocked && spotify.tracks.length > 0
 const assets = `${import.meta.env.BASE_URL}assets/`
 
 const code = barcode('FABI.XD')
+// par, pra metade da faixa emendar na outra metade; comprida o bastante pra tela de 4k
+const tape = 'clica onde não devia * '.repeat(40)
 
 function Out({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -204,7 +207,7 @@ export default function Home() {
               mão. <b>elixir</b> é a curiosidade séria.
             </p>
           )}
-          <img className="bomb" src={`${assets}bomb.webp`} alt="" width={440} height={403} />
+          <Sticker src={`${assets}bomb.webp`} />
         </section>
 
         <section id="projetos" aria-labelledby="projetos-t">
@@ -232,6 +235,11 @@ export default function Home() {
           </section>
         )}
       </main>
+
+      <div className={moving ? 'tape' : 'tape still'} aria-hidden="true">
+        <p>{tape}</p>
+        <p>{tape}</p>
+      </div>
 
       <footer className="foot" id="contato">
         <div className="mail">
