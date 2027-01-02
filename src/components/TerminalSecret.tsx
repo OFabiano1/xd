@@ -3,6 +3,7 @@ import { useTheme } from '../hooks/useTheme.tsx'
 import { projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
 import { socials, contactEmail } from '../data/socials.ts'
+import { panel } from '../panel/engine.ts'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
 import '../styles/terminal.css'
 
@@ -15,7 +16,7 @@ export default function TerminalSecret() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [lines, setLines] = useState<Line[]>([
-    { kind: 'sys', text: 'fabi.xd terminal v7' },
+    { kind: 'sys', text: 'fabi.xd terminal v8' },
     { kind: 'sys', text: 'digita "help" pra ver os comandos.' },
   ])
   const [value, setValue] = useState('')
@@ -76,6 +77,10 @@ export default function TerminalSecret() {
           'social      onde me achar (' + contactEmail + ')',
           'tema        troca entre escuro e claro',
           'som         liga e desliga o som do site',
+          'cutuca      acorda o axolote. de novo, e ele ri',
+          'comida      joga comida no painel',
+          'painel <x>  escreve o que você quiser no painel',
+          'fogos       solta fogos',
           'lab         abre o lab (partículas, pong, objeto 3d)',
           'sala        a sala secreta (dica: ctrl + alt + shift + w)',
           'caos        não pergunta, só digita',
@@ -87,7 +92,7 @@ export default function TerminalSecret() {
         print('out', [
           'fabi, developer & creator.',
           'code <-> design, automação no meio, curiosidade sobrando.',
-          'fabi.xd v7, uma página só.',
+          'fabi.xd v8, uma página só e um axolote.',
         ])
         break
       case 'projetos':
@@ -133,6 +138,21 @@ export default function TerminalSecret() {
         }
         break
       }
+      case 'cutuca':
+        showPanel(() => panel.poke())
+        break
+      case 'comida':
+        showPanel(() => panel.feed())
+        break
+      case 'fogos':
+        showPanel(() => panel.show('fogos', 8))
+        break
+      case 'painel': {
+        const text = raw.trim().slice('painel'.length).trim().slice(0, 80)
+        if (!text) print('sys', 'uso: painel <o que você quiser escrever>')
+        else showPanel(() => panel.show(text, 6 + text.length * 0.2))
+        break
+      }
       case 'caos':
         print('sys', 'o caos chegou por 8 segundos. bug benigno.')
         document.body.classList.add('chaos')
@@ -166,6 +186,13 @@ export default function TerminalSecret() {
 
   const close = () => setOpen(false)
 
+  // no celular o painel fica lá em cima, então sobe a página junto
+  const showPanel = (act: () => void) => {
+    close()
+    window.scrollTo({ top: 0 })
+    act()
+  }
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       run(value)
@@ -180,6 +207,10 @@ export default function TerminalSecret() {
         'social',
         'tema',
         'som',
+        'cutuca',
+        'comida',
+        'painel ',
+        'fogos',
         'lab',
         'sala',
         'caos',
@@ -218,7 +249,7 @@ export default function TerminalSecret() {
   if (!open) return null
 
   return (
-    <dialog ref={dialog} className="terminal" aria-label="Terminal do fabi.xd" onCancel={close}>
+    <dialog ref={dialog} className="prism-root terminal" data-theme="dark" aria-label="Terminal do fabi.xd" onCancel={close}>
       <div className="terminal-frame">
         <button className="terminal-close" onClick={close} aria-label="Fechar terminal" title="esc">
           ✕

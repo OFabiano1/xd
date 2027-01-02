@@ -5,6 +5,8 @@ deploy.
 
 | arquivo | o que é |
 | --- | --- |
+| `perfil.jpg` | a foto inteira do olho, 1080×1920; até a v7 era a imagem de compartilhamento |
+| `comet.webp`, `prism.webp` | os prints dos projetos que ficavam na home até a v7 |
 | `chibi.png` | meu boneco em pixel, 800×800 |
 | `papelpreto.mp4` | vídeo do papel preto, 3,5 MB |
 | `demo.gif` | gravação da tela da purple (getpurple.sh), uma ferramenta de terminal de outra pessoa |

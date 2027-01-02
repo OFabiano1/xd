@@ -9,7 +9,7 @@ export const stack: StackItem[] = [
   { name: 'C#', note: 'a principal, pra app e ferramenta' },
   { name: 'Kotlin', note: 'app de desktop e ferramenta pequena; o type é nele' },
   { name: 'Python', note: 'bot, automação e script rápido' },
-  { name: 'Elixir', note: 'curiosidade séria de 2026' },
+  { name: 'Elixir', note: 'a curiosidade séria' },
   { name: 'TypeScript', note: 'este site inteiro' },
   { name: 'JavaScript', note: 'o dia a dia antes do TS' },
   { name: 'React', note: 'o prism é feito nele' },

@@ -11,9 +11,10 @@ html {
   scroll-padding-top: 24px;
 }
 
+/* clip e não hidden: hidden cria outra área de rolagem e solta o painel sticky */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* body fica fora do provider: lê o shell. Dentro, quem pinta é o Prism. */

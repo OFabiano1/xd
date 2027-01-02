@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import ParticlePlayground from './lab/ParticlePlayground.tsx'
 import Pong from './lab/Pong.tsx'
 import Object3D from './lab/Object3D.tsx'
+import { DotText } from '../panel/Panel.tsx'
 import '../styles/lab.css'
 
 const tabs = [
@@ -49,9 +50,11 @@ export default function Lab() {
   if (!open) return null
 
   return (
-    <dialog ref={dialog} className="lab" aria-label="lab do fabi.xd" onCancel={closeLab}>
+    <dialog ref={dialog} className="prism-root lab" data-theme="dark" aria-label="lab do fabi.xd" onCancel={closeLab}>
       <header className="lab-head">
-        <span className="lab-tag mono">lab::00</span>
+        <span className="lab-tag">
+          <DotText text="lab" />
+        </span>
 
         <nav className="lab-tabs" aria-label="Brinquedos do lab">
           {tabs.map((t) => (
@@ -77,7 +80,7 @@ export default function Lab() {
         {tab === 'obj3d' && <Object3D />}
       </div>
 
-      <footer className="lab-foot mono">feito em casa · sem dependências · esc fecha</footer>
+      <footer className="lab-foot mono">feito em casa, sem dependências. esc fecha.</footer>
     </dialog>
   )
 }

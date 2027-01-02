@@ -46,7 +46,7 @@ export default function SecretRoom() {
       {open && (
         <dialog
           ref={dialog}
-          className="room"
+          className="prism-root room" data-theme="dark"
           aria-label="sala secreta"
           onCancel={() => setOpen(false)}
         >
@@ -59,7 +59,7 @@ export default function SecretRoom() {
           </button>
 
           <div className="room-stage">
-            <span className="room-tag mono">:: canal reservado</span>
+            <span className="room-tag mono">canal reservado</span>
             <h2 className="room-title">
               PAPEL
               <br />
@@ -83,7 +83,7 @@ export default function SecretRoom() {
             )}
 
             <div className="room-hint mono">
-              esc fecha · código de entrada: ctrl + alt + shift + w
+              esc fecha. pra voltar: ctrl + alt + shift + w
             </div>
           </div>
         </dialog>

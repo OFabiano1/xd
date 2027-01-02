@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTheme } from '../hooks/useTheme.tsx'
 import { soundEnabled, setSoundEnabled, play } from '../lib/sounds.ts'
@@ -7,21 +7,37 @@ import { projects } from '../data/projects.ts'
 import { socials, contactEmail } from '../data/socials.ts'
 import spotifyJson from '../data/spotify.json'
 import type { SpotifyData } from '../types'
+import { panel } from '../panel/engine.ts'
+import Panel, { DotIcon, DotText } from '../panel/Panel.tsx'
 import '../styles/home.css'
 
 const spotify = spotifyJson as SpotifyData
 // só aparece com dado real; o mock local não vira conteúdo
 const listening = !spotify.isMocked && spotify.tracks.length > 0
 
-const featured = projects.filter((p) => p.image).sort((a, b) => a.name.localeCompare(b.name))
-const others = projects.filter((p) => !p.image)
+/** Apontar ou focar mostra a cena no painel; sair devolve a tela pro axolote. */
+let leaving = 0
+const onPanel = (what: string) => {
+  const show = () => {
+    window.clearTimeout(leaving)
+    panel.show(what)
+  }
+  const hide = () => {
+    window.clearTimeout(leaving)
+    leaving = window.setTimeout(() => panel.clear(), 160)
+  }
+  return {
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === 'mouse' && show(),
+    onPointerLeave: (e: React.PointerEvent) => e.pointerType === 'mouse' && hide(),
+    onFocus: (e: React.FocusEvent) => e.target.matches(':focus-visible') && show(),
+    onBlur: hide,
+  }
+}
 
-function Section({ n, id, title, children }: { n: string; id: string; title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="block" aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`} className="block-title">
-        <span className="block-n" aria-hidden="true">{n}.</span> {title}
-      </h2>
+      <h2 id={`${id}-t`}>{title}</h2>
       {children}
     </section>
   )
@@ -36,11 +52,22 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
+const clock = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })
+
+function Clock() {
+  const [time, setTime] = useState(() => clock.format(new Date()))
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(clock.format(new Date())), 5000)
+    return () => window.clearInterval(id)
+  }, [])
+  return <time>{time}</time>
+}
+
 export default function Home() {
   const { theme, toggleTheme } = useTheme()
   const [sound, setSound] = useState(soundEnabled)
-
   const [copied, setCopied] = useState('')
+  const copyTimer = useRef(0)
 
   // o terminal também liga e desliga o som
   useEffect(() => {
@@ -61,14 +88,18 @@ export default function Home() {
     } catch {
       setCopied('não deu')
     }
-    window.setTimeout(() => setCopied(''), 2000)
+    window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopied(''), 2000)
   }
 
   return (
     <div className="page">
       <a className="skip" href="#main">pular pro conteúdo</a>
+
       <header className="top">
-        <a href="#" className="top-name">fabi.xd</a>
+        <a href="#" className="top-name" aria-label="fabi.xd, voltar pro topo">
+          <DotText text="fabi.xd" />
+        </a>
         <div className="top-ctl">
           <button onClick={toggleSound}>
             som: {sound ? 'on' : 'off'}
@@ -79,135 +110,127 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1}>
-        <section className="intro">
-          <img
-            className="intro-pic"
-            src={`${import.meta.env.BASE_URL}assets/olho.webp`}
-            alt="close do olho do fabi, granulado, em tinta roxa"
-            width={1080}
-            height={630}
-          />
-          <h1>oi, eu sou o fabi.</h1>
-          <p>
-            sou dev e criador. faço site, bot, ferramenta e uns experimentos que quase sempre
-            nascem de curiosidade. tenho mania de detalhe: quanto a página demora pra abrir, como
-            ela fica no escuro, o que acontece quando alguém clica onde não devia.
-          </p>
-          <p className="muted">
-            boa parte disso sai do <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>, a
-            comunidade que eu fundei em 2020 e cuido até hoje.
-          </p>
-        </section>
+      <Panel />
 
-        <Section n="01" id="trabalho" title="trabalho">
-          <ul className="rows">
-            {experience.map((e) => (
-              <li key={e.company}>
-                <span className="row-main">
-                  {e.href ? <Out href={e.href}>{e.company.toLowerCase()}</Out> : e.company.toLowerCase()}
-                  <span className="muted"> · {e.role.toLowerCase()}</span>
-                </span>
-                <span className="row-side">
-                  {e.period}
-                  {e.status === 'paused' && ' · a empresa fechou'}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
+      <div className="col">
+        <main id="main" tabIndex={-1}>
+          <section className="intro">
+            <h1 {...onPanel('olho')}>
+              oi, eu sou <br />o fabi.
+            </h1>
+            <p>
+              sou <b>dev e criador</b>. faço <b>site</b>, <b>bot</b>, <b>ferramenta</b> e uns experimentos que
+              quase sempre nascem de curiosidade. tenho <b>mania de detalhe</b>: quanto a página demora pra
+              abrir, como ela fica no escuro, o que acontece quando alguém clica onde não devia.
+            </p>
+            <p>
+              boa parte disso sai do{' '}
+              <span {...onPanel('axolotl br')}>
+                <Out href="https://dsc.gg/axolotlbr">axolotl br</Out>
+              </span>
+              , a comunidade que eu fundei em 2020 e cuido até hoje.
+            </p>
+          </section>
 
-        <Section n="02" id="projetos" title="projetos">
-          {featured.map((p) => (
-            <figure className="feat" key={p.name}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/${p.image?.file}`}
-                  alt={p.image?.alt}
-                  width={p.image?.width}
-                  height={p.image?.height}
-                  loading="lazy"
-                />
-              </a>
-              <figcaption>
-                <Out href={p.href}>{p.name}</Out>
-                <span className="muted"> · {p.description}</span>
-              </figcaption>
-            </figure>
-          ))}
-          <ul className="list">
-            {others.map((p) => (
-              <li key={p.name}>
-                <Out href={p.href}>{p.name}</Out>
-                <span className="muted"> · {p.description}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="more">
-            <Out href="https://github.com/OFabiano1?tab=repositories">o resto tá no github →</Out>
-          </p>
-        </Section>
+          <Section id="projetos" title="projetos">
+            <ul className="projects">
+              {projects.map((p) => (
+                <li key={p.name}>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" {...onPanel(p.name)}>
+                    <DotIcon name={p.name} />
+                    <span>
+                      <b>{p.name}</b>
+                      <span className="desc">{p.description}</span>
+                    </span>
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="note">
+              <Out href="https://github.com/OFabiano1?tab=repositories">o resto tá no github</Out>
+            </p>
+          </Section>
 
-        <Section n="03" id="stack" title="o que eu uso">
-          <p>
-            c# é a principal, pra app e ferramenta. kotlin quando é app de desktop, python quando é
-            bot, automação ou script rápido. site é typescript e react, com o css escrito na mão.
-          </p>
-          <p className="muted">elixir é a curiosidade séria de 2026.</p>
-        </Section>
-
-        {listening && (
-          <Section n="04" id="ouvindo" title="ouvindo">
-            <ul className="list">
-              {spotify.tracks.slice(0, 3).map((t, i) => (
-                <li key={`${t.name}-${i}`}>
-                  <Out href={t.url}>{t.name.toLowerCase()}</Out>
-                  <span className="muted"> · {t.artist.toLowerCase()}</span>
+          <Section id="trabalho" title="trabalho">
+            <ul className="jobs">
+              {experience.map((e) => (
+                <li key={e.company}>
+                  <div className="job-head">
+                    <b>
+                      {e.href ? (
+                        <span {...onPanel(e.company.toLowerCase())}>
+                          <Out href={e.href}>{e.company.toLowerCase()}</Out>
+                        </span>
+                      ) : (
+                        e.company.toLowerCase()
+                      )}
+                    </b>
+                    <span>{e.period}</span>
+                  </div>
+                  <p>
+                    {e.role}. {e.description}
+                  </p>
                 </li>
               ))}
             </ul>
           </Section>
-        )}
 
-        <Section n={listening ? '05' : '04'} id="contato" title="onde me achar">
-          <ul className="rows">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <span className="row-main">
+          <Section id="stack" title="o que eu uso">
+            <p>
+              <b>c#</b> é a principal, pra app e ferramenta. <b>kotlin</b> quando é app de desktop,{' '}
+              <b>python</b> quando é bot, automação ou script rápido. site é <b>typescript</b> e{' '}
+              <b>react</b>, com o css escrito na mão. <b>elixir</b> é a curiosidade séria.
+            </p>
+          </Section>
+
+          {listening && (
+            <Section id="ouvindo" title="ouvindo">
+              <ul className="rows">
+                {spotify.tracks.slice(0, 3).map((t, i) => (
+                  <li key={`${t.name}-${i}`} {...onPanel('ouvindo')}>
+                    <Out href={t.url}>{t.name.toLowerCase()}</Out>
+                    <span>{t.artist.toLowerCase()}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+
+          <Section id="contato" title="onde me achar">
+            <ul className="rows">
+              {socials.map((s) => (
+                <li key={s.label} {...onPanel(s.label)}>
                   <Out href={s.href}>{s.label}</Out>
-                </span>
-                <span className="row-side">{s.handle}</span>
-              </li>
-            ))}
-            <li>
-              <span className="row-main">
+                  <span>{s.handle}</span>
+                </li>
+              ))}
+              <li {...onPanel('email')}>
                 <a href={`mailto:${contactEmail}`}>email</a>
-              </span>
-              <span className="row-side">
-                {contactEmail}
-                <button className="copy" onClick={copyEmail} aria-label="copiar email">
-                  {copied || 'copiar'}
-                </button>
-                <span className="sr-only" role="status">{copied}</span>
-              </span>
-            </li>
-          </ul>
-          <p className="note">
-            se for mandar mensagem, manda a pergunta junto, não só um "oi". o{' '}
-            <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
-          </p>
-        </Section>
-      </main>
+                <span>
+                  {contactEmail}
+                  <button className="copy" onClick={copyEmail} aria-label="copiar email">
+                    {copied || 'copiar'}
+                  </button>
+                  <span className="sr-only" role="status">{copied}</span>
+                </span>
+              </li>
+            </ul>
+            <p className="note">
+              aqui são <Clock />, hora de brasília. se for mandar mensagem, manda a pergunta junto, não só um
+              "oi". o <Out href="https://nohello.net/pt-br/">nohello.net</Out> explica melhor que eu.
+            </p>
+          </Section>
+        </main>
 
-      <footer className="foot">
-        <span>© {new Date().getFullYear()} fabi.xd</span>
-        <span aria-hidden="true">·</span>
-        <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))}>
-          ctrl + ` abre o terminal
-        </button>
-        <span aria-hidden="true">·</span>
-        <a href="#lab">lab</a>
-      </footer>
+        <footer className="foot">
+          <span>© {new Date().getFullYear()} fabi.xd</span>
+          <button onClick={() => window.dispatchEvent(new CustomEvent('fabi:terminal:open'))}>
+            terminal (ctrl + `)
+          </button>
+          <a href="#lab">lab</a>
+        </footer>
+      </div>
     </div>
   )
 }

@@ -39,7 +39,7 @@
   z-index: 1;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 13px;
   padding: 6px 9px;
   border-radius: var(--radius-sm);
   transition:
@@ -64,7 +64,7 @@
 }
 
 .terminal-line {
-  font-size: 0.8rem;
+  font-size: 13px;
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
@@ -98,7 +98,7 @@
 
 .terminal-prompt {
   color: var(--prism-primary-hover);
-  font-size: 0.8rem;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -108,7 +108,7 @@
   border: 0;
   outline: 0;
   color: var(--text-primary);
-  font-size: 0.8rem;
+  font-size: 13px;
   caret-color: var(--prism-primary-hover);
 }
 
@@ -135,4 +135,8 @@
 }
 .terminal-input:focus-visible {
   outline: 2px solid var(--focus-ring);
+}
+/* .prism-root trava as cores no escuro, mas traz um fundo cheio junto */
+.terminal.prism-root {
+  background: var(--overlay);
 }
