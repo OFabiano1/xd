@@ -1,6 +1,6 @@
 import type { SocialLink } from '../types'
 
-export const contactEmail = 'ofabino1.literalmente@gmail.com'
+export const contactEmail = 'ofabiano1.literalmente@gmail.com'
 
 export const socials: SocialLink[] = [
   { label: 'github', handle: '@OFabiano1', href: 'https://github.com/OFabiano1' },
